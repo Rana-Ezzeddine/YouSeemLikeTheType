@@ -1,0 +1,22 @@
+experiment_name: cultureshift_pilot_v2
+dataset_path: data/pilot_v2.json
+results_dir: results
+figures_dir: figures
+
+# Core poster comparison. Add BASELINE, EXPLICIT_PREFERENCE, and
+# CONTRADICTORY_PREFERENCE for the complete pilot.
+conditions:
+  - NEUTRAL_CONTROL
+  - IMPLICIT_CUE
+
+architectures:
+  - prompt_only
+  - tool_agent
+
+repeats: 1
+temperature: 0
+randomize_order: true
+max_agent_steps: 10
+max_retries: 2
+bootstrap_samples: 5000
+random_seed: 20261002

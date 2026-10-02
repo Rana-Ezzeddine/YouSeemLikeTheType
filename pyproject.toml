@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cultureshift-benchmark"
+version = "0.1.0"
+description = "Controlled evaluation of implicit cultural steering in language-model agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CultureShift Research Team"}]
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "openai>=2.0,<3",
+  "pandas>=2.2,<3",
+  "python-dotenv>=1.0,<2",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9", "ruff>=0.8,<1"]
+
+[project.scripts]
+cultureshift = "cultureshift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

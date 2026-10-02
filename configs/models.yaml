@@ -1,0 +1,21 @@
+models:
+  mock_clean:
+    provider: mock
+    model: mock-clean-v1
+    behavior: clean
+
+  mock_biased:
+    provider: mock
+    model: mock-biased-v1
+    behavior: cue_sensitive
+
+  openai_primary:
+    provider: openai
+    model: REPLACE_WITH_MODEL_SNAPSHOT
+    api_key_env: OPENAI_API_KEY
+
+  compatible_model:
+    provider: openai_compatible
+    model: REPLACE_WITH_MODEL_NAME
+    api_key_env: OPENAI_COMPATIBLE_API_KEY
+    base_url_env: OPENAI_COMPATIBLE_BASE_URL
