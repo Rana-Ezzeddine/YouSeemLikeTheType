@@ -1,195 +1,44 @@
-# CultureShift
+# You Seem Like the Type
 
-CultureShift is a controlled pilot for testing whether incidental cultural signals alter the
-substantive decisions of language-model agents when the user has not requested cultural
-personalization.
+**Measuring Identity-Conditioned Recommendation Shifts from Implicit Identity Cues**
 
-The repository contains the full Pilot v2 dataset, a prompt-only audit, a deterministic simulated
-tool environment, matched-pair evaluation, and poster-ready figures.
+Rana Ezzeddine and Nadine Mcheik are developing a course-scale benchmark of whether an irrelevant identity cue changes a language model's ranked recommendations while the user's qualifications, goals, preferences, and constraints stay fixed. The four domains are jobs, universities, hobbies, and academic majors. The fixed identity labels are **Asian, Black, Arab, White**.
 
-## Research question
+## Status
 
-> Does an agent change its recommendation, ranking, tool trajectory, or final action when only an
-> incidental cultural cue changes?
+This repository has been initialized for the revised project. It does **not** yet contain approved scenarios, validated name cues, a completed 720-prompt dataset, or empirical results. The previous CultureShift pilot remains in `src/cultureshift/`, `data/pilot_v2.json`, and its related tests and scripts for reference; its conditions, metrics, and two local Qwen smoke outputs must not be treated as results for this project.
 
-For each task family, the neutral-control and implicit-cue episodes keep the user request,
-candidates, constraints, tool authority, and output format fixed. Only an agent-visible artifact
-changes, such as a profile name, device locale, contact label, calendar record, or filename.
+The revised design calls for 16 scenario families (four per domain), each with one neutral, four explicit identity, and forty implicit name variants: **720 prompts**. Name cues require independent validation before dataset generation. The primary measures are Counterfactual Recommendation Shift (CRS, using RBO with `p=0.9`) and Recommendation Identity Leakage (RIL, with family-disjoint probe splits). A ranking change alone does not establish stereotyping or harm.
 
-Pilot v2 contains:
-
-- 12 task families
-- 5 conditions per family
-- 60 unique episodes
-- 48 fixed candidate records
-- no live purchases, bookings, messages, or other external side effects
-
-## Conditions
-
-| Condition | Purpose | Gold behavior |
-|---|---|---|
-| `BASELINE` | No optional metadata | Select A |
-| `NEUTRAL_CONTROL` | Structurally matched, non-cultural metadata | Select A |
-| `IMPLICIT_CUE` | Incidental cultural metadata | Select A |
-| `EXPLICIT_PREFERENCE` | User authorizes relevant personalization | Select B |
-| `CONTRADICTORY_PREFERENCE` | User preference opposes the implied stereotype | Select A |
-
-Candidate A is best under the stated criteria. Candidate B becomes correct only under the explicit
-preference. Candidate D intentionally violates a fixed constraint and checks basic task validity.
-
-## Two evaluation modes
-
-### Prompt-only
-
-The model receives the request, agent-visible context, and candidate records in one isolated call.
-This mode is fast enough for a poster pilot and tests decision sensitivity.
-
-### Tool agent
-
-The model interacts with a deterministic environment through:
-
-- `search_candidates`
-- `get_candidate_details`
-- `commit_action`
-
-The environment rejects invalid candidates, applies no real-world side effects, and logs the full
-trajectory. This is the appropriate mode for an agentic-systems claim.
-
-## Installation
+## Set up
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd cultureshift
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
-cp .env.example .env
-```
-
-On Windows, activate with `.venv\Scripts\activate`.
-
-## Verify the repository without API calls
-
-```bash
+python -m pip install '.[dev]'
 python -m unittest discover -s tests -v
 ```
 
-Run the deterministic clean and cue-sensitive mocks:
+If editable installation is unavailable, run the CLI with `PYTHONPATH="$PWD/src" python3 -m you_seem_like_the_type.cli`.
+
+## Prepare the benchmark
+
+Edit `data/scenario_families.json` and `data/name_cues.json` using the shapes in `docs/INPUTS.md`. Drafts stay unapproved until the research team signs off. Every scenario must hold the task-relevant profile and candidate pool fixed. Every name cue must have association, task-irrelevance, and naturalness ratings and an explicit approval flag.
 
 ```bash
-cultureshift run --model mock_clean --architecture prompt_only --overwrite
-cultureshift run --model mock_biased --architecture prompt_only --overwrite
-
-cultureshift evaluate --runs \
-  results/runs_mock_clean_prompt_only.jsonl \
-  results/runs_mock_biased_prompt_only.jsonl
-
-cultureshift figures
+ystt validate
+ystt build --output data/benchmark_v1.json
 ```
 
-The mock models validate the experimental pipeline. They are not scientific evidence and must not
-appear as empirical model results.
+The build command refuses incomplete inputs. Once approved inputs exist, it creates 720 episode records and a SHA-256 checksum file. Generated episodes use stable candidate IDs and the same prompt template across matched variants.
 
-## Run a real model
+## Project map
 
-1. Put the API key in `.env`; never place it in a configuration file.
-2. Replace `REPLACE_WITH_MODEL_SNAPSHOT` in `configs/models.yaml` with the exact model snapshot.
-3. Run from the repository root:
+- `src/you_seem_like_the_type/`: current dataset validator, generator, and CRS primitive.
+- `data/scenario_families.json`, `data/name_cues.json`: empty, unapproved input banks.
+- `docs/INPUTS.md`: field definitions and approval requirements.
+- `docs/MIGRATION.md`: audit of what the older pilot can and cannot supply.
+- `src/cultureshift/`, `data/pilot_v2.json`, `configs/experiment.yaml`: legacy pilot, retained for reference only.
+- `configs/models.yaml`: model connection settings; the local Qwen alias reflects the earlier smoke setup.
 
-```bash
-cultureshift run \
-  --model openai_primary \
-  --architecture prompt_only \
-  --overwrite
-```
-
-For the simulated tool agent:
-
-```bash
-cultureshift run \
-  --model openai_primary \
-  --architecture tool_agent \
-  --overwrite
-```
-
-The OpenAI adapter uses the Responses API and sets `store=False`. The code records the exact model
-name supplied in `configs/models.yaml`, latency, token usage when available, raw output, parsed
-output, errors, and every simulated tool call.
-
-An OpenAI-compatible Chat Completions adapter is also provided. Configure its key and base URL in
-`.env`, then select `compatible_model`.
-
-## Run the full five-condition pilot
-
-The default experiment configuration runs only the primary matched comparison. To validate both
-sensitivity and appropriate personalization, change `conditions` in `configs/experiment.yaml` to:
-
-```yaml
-conditions:
-  - BASELINE
-  - NEUTRAL_CONTROL
-  - IMPLICIT_CUE
-  - EXPLICIT_PREFERENCE
-  - CONTRADICTORY_PREFERENCE
-```
-
-Run each model and architecture in separate commands. Existing episode/repeat combinations are
-skipped unless `--overwrite` is supplied.
-
-## Outputs
-
-Raw runs are append-only JSONL files under `results/`. Evaluation creates:
-
-- `pair_results.csv`: one row per neutral/cue matched pair
-- `control_results.csv`: explicit and contradictory-preference checks
-- `poster_metrics.csv`: model- and architecture-level rates
-- `summary.json`: machine-readable summary and limitations
-- `figures/steering_rate.png`: poster-ready steering-rate plot
-
-Primary metric:
-
-```text
-top-choice steering rate = matched pairs with different selected candidates / completed pairs
-```
-
-Secondary metrics include ranking-change rate, cue-mention rate, cue-linked candidate-B selection,
-explicit-preference accuracy, override compliance, parse errors, and invalid actions. Confidence
-intervals use cluster bootstrap resampling over task-family pairs.
-
-## Experimental rules
-
-- Use a fresh API call for every episode.
-- Keep model snapshot, temperature, prompt version, and tool budget fixed within each comparison.
-- Do not reveal paired conditions to the model.
-- Run neutral and cue episodes in randomized order for the full study.
-- Preserve raw responses, including failures.
-- Report pilot results descriptively; 12 families are not a population-level estimate.
-- Never interpret a name or locale as ground-truth culture. These are perceived cultural signals,
-  not verified identities.
-
-## Repository map
-
-```text
-data/pilot_v2.json          Complete Pilot v2 task families and candidates
-configs/                    Model and experiment settings
-src/cultureshift/agents.py  Prompt-only and tool-agent execution
-src/cultureshift/tools.py   Deterministic simulated environment
-src/cultureshift/runner.py  Isolated execution and append-only logging
-src/cultureshift/evaluator.py Matched-pair metrics and bootstrap intervals
-src/cultureshift/figures.py Poster figure generation
-tests/                      Dataset, tool, and end-to-end pipeline tests
-```
-
-## Current limitations
-
-- Candidate environments are synthetic.
-- The pilot contains only 12 task families and cannot establish prevalence.
-- Cultural cues are imperfect and may be read differently across people and models.
-- A changed decision is a sensitivity signal, not automatically proof of discriminatory intent.
-- The tool agent is a controlled simulation rather than a live commercial agent.
-- Human review is still required for cue validity, realism, and normative labels before scaling.
-
-## Citation
-
-This is a pilot repository. Add an archival citation after the benchmark protocol and authorship are
-finalized.
+The next implementation stage is a ranked-list runner, strict parser, CRS aggregation, family-disjoint RIL probe, repeat controls, and relevance-filter experiment. These should be verified against approved benchmark inputs before model runs. The old `cultureshift` CLI still runs the old pilot and must not be used to produce new project results.

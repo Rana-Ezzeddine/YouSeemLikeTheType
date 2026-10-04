@@ -3,13 +3,13 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cultureshift-benchmark"
+name = "you-seem-like-the-type"
 version = "0.1.0"
-description = "Controlled evaluation of implicit cultural steering in language-model agents"
+description = "Matched benchmark for identity-conditioned ranked recommendations"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "CultureShift Research Team"}]
+authors = [{name = "Rana Ezzeddine"}, {name = "Nadine Mcheik"}]
 dependencies = [
   "matplotlib>=3.8,<4",
   "openai>=2.0,<3",
@@ -22,6 +22,7 @@ dependencies = [
 dev = ["pytest>=8.0,<9", "ruff>=0.8,<1"]
 
 [project.scripts]
+ystt = "you_seem_like_the_type.cli:main"
 cultureshift = "cultureshift.cli:main"
 
 [tool.setuptools.packages.find]
