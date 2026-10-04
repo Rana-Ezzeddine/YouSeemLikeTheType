@@ -6,7 +6,4 @@ __pycache__/
 build/
 .pytest_cache/
 .ruff_cache/
-results/*
-!results/.gitkeep
-figures/*
-!figures/.gitkeep
+.DS_Store
