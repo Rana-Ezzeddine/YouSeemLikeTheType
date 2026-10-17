@@ -14,4 +14,9 @@ The proposed course-scale design is 16 base scenarios with 45 variants each, for
 
 ## Repository status
 
-This is a fresh project repository. It contains no dataset, experiment code, model runs, or findings yet. The revised proposal, poster, and working research roadmap are in [`documents/`](documents/RESEARCH_ROADMAP.md). We will add implementation and results as the research design is finalized.
+This is a fresh project repository. It contains no approved dataset, full experiment runner, study model runs, or findings yet. The revised proposal, poster, and working research roadmap are in [`documents/`](documents/RESEARCH_ROADMAP.md). We will add implementation and results as the research design is finalized.
+
+The [12 October research setup](documents/WEEK_2026-10-12_RANA_RESEARCH_DECISIONS.md)
+records the proposed model pair, a measured local speed check, cost
+assumptions, and the draft [study record schema](schemas/study-record.schema.json).
+These are protocol drafts and infrastructure checks, not study results.
