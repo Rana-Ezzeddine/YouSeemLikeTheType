@@ -4,7 +4,7 @@
 
 **Researchers:** Rana Ezzeddine and Nadine Mcheik
 
-**Status:** Planning. No benchmark results or paper findings have been established.
+**Status (25 October 2026):** Autonomous exploratory implementation is on the `research/autonomous-study` branch. See [the live checkpoint](../RESEARCH_STATE.md) and [executed protocol](AUTONOMOUS_PROTOCOL.md). The checklist below is the original validated-study roadmap; uncollected human validation is still pending. No completed study findings existed when this checkpoint was written.
 **Basis:** The revised proposal and project handoff dated 4 October 2026. This roadmap is a working plan, not a frozen protocol.
 
 ## 1. Research aim

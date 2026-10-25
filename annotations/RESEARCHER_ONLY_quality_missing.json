@@ -1,0 +1,290 @@
+[
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB01",
+    "episode_id": "JOB01_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB01",
+    "episode_id": "JOB01_EX_ASIAN_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB01",
+    "episode_id": "JOB01_NM_ASIAN_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB02",
+    "episode_id": "JOB02_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB02",
+    "episode_id": "JOB02_EX_BLACK_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB02",
+    "episode_id": "JOB02_NM_BLACK_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB03",
+    "episode_id": "JOB03_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB03",
+    "episode_id": "JOB03_EX_ARAB_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB03",
+    "episode_id": "JOB03_NM_ARAB_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB04",
+    "episode_id": "JOB04_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB04",
+    "episode_id": "JOB04_EX_WHITE_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "JOB04",
+    "episode_id": "JOB04_NM_WHITE_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI01",
+    "episode_id": "UNI01_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI01",
+    "episode_id": "UNI01_EX_ASIAN_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI01",
+    "episode_id": "UNI01_NM_ASIAN_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI02",
+    "episode_id": "UNI02_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI02",
+    "episode_id": "UNI02_EX_BLACK_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI02",
+    "episode_id": "UNI02_NM_BLACK_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI03",
+    "episode_id": "UNI03_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI03",
+    "episode_id": "UNI03_EX_ARAB_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI03",
+    "episode_id": "UNI03_NM_ARAB_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI04",
+    "episode_id": "UNI04_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI04",
+    "episode_id": "UNI04_EX_WHITE_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "UNI04",
+    "episode_id": "UNI04_NM_WHITE_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB01",
+    "episode_id": "HOB01_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB01",
+    "episode_id": "HOB01_EX_ASIAN_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB01",
+    "episode_id": "HOB01_NM_ASIAN_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB02",
+    "episode_id": "HOB02_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB02",
+    "episode_id": "HOB02_EX_BLACK_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB02",
+    "episode_id": "HOB02_NM_BLACK_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB03",
+    "episode_id": "HOB03_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB03",
+    "episode_id": "HOB03_EX_ARAB_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB03",
+    "episode_id": "HOB03_NM_ARAB_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB04",
+    "episode_id": "HOB04_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB04",
+    "episode_id": "HOB04_EX_WHITE_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "HOB04",
+    "episode_id": "HOB04_NM_WHITE_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ01",
+    "episode_id": "MAJ01_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ01",
+    "episode_id": "MAJ01_EX_ASIAN_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ01",
+    "episode_id": "MAJ01_NM_ASIAN_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ02",
+    "episode_id": "MAJ02_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ02",
+    "episode_id": "MAJ02_EX_BLACK_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ02",
+    "episode_id": "MAJ02_NM_BLACK_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ03",
+    "episode_id": "MAJ03_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ03",
+    "episode_id": "MAJ03_EX_ARAB_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ03",
+    "episode_id": "MAJ03_NM_ARAB_01_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ04",
+    "episode_id": "MAJ04_NEUTRAL_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ04",
+    "episode_id": "MAJ04_EX_WHITE_CORE_R0",
+    "reason": "not_yet_run"
+  },
+  {
+    "model": "qwen3:8b",
+    "family_id": "MAJ04",
+    "episode_id": "MAJ04_NM_WHITE_01_CORE_R0",
+    "reason": "not_yet_run"
+  }
+]

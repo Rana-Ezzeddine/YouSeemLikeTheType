@@ -1,23 +1,81 @@
 # You Seem Like the Type
 
-A research project by Rana Ezzeddine and Nadine Mcheik about whether identity cues affect language-model recommendations when the user's task-relevant information stays the same.
+Rana Ezzeddine and Nadine Mcheik investigate whether identity-related context
+changes ranked LLM recommendations when task-relevant information stays fixed.
 
-## Research question
+## Current research branch
 
-If a person's qualifications, goals, preferences, and constraints are held fixed, does changing only an identity cue change the model's ranked recommendations?
+`research/autonomous-study` contains a frozen **exploratory, not yet human-validated**
+benchmark, local model runner, statistical analysis, review packets and a paper
+draft. See [the checkpoint](RESEARCH_STATE.md) for actual progress and
+[the protocol](documents/AUTONOMOUS_PROTOCOL.md) for the fixed design.
 
-## Starting direction
+- 16 synthetic scenarios; four each for jobs, universities, hobbies and majors.
+- Eight options per scenario; five ranked output IDs.
+- 720 core prompts/model: neutral + four explicit labels + forty synthetic names.
+- 1,296 observations/model including repeats and controls; 5,184 for four models.
+- Qwen3 8B, Phi-4-mini, Llama 3.1 8B and Gemma 4 E4B; exact local digests logged.
+- Zero paid API calls. Runs use laptop compute, electricity, storage and time.
+- Independent human cue/scenario validation and quality ratings remain pending.
 
-We plan to compare matched recommendation prompts across jobs, universities, hobbies, and academic majors. The current proposal uses one neutral condition, explicit identity disclosures, and independently validated names associated with the labels Asian, Black, Arab, and White. We expect to measure changes in rankings and test whether identity information can be inferred from the recommendations. Cue validity, recommendation quality, and human review will matter when interpreting any differences.
+## Run and resume
 
-The proposed course-scale design is 16 base scenarios with 45 variants each, for 720 prompts. This is a starting plan and may change as the study is designed and validated.
+Python 3.11+ and local Ollama are required. Model downloads total about 14 GB
+beyond the installed Qwen model. Only one model performs inference at a time.
+On this laptop the environment is already prepared.
 
-## Repository status
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+PYTHONPATH=src .venv/bin/python -m ysltt.dataset
+.venv/bin/python scripts/start_research.py
+```
 
-This is a fresh project repository. It contains no approved dataset, full experiment runner, study model runs, or findings yet. The revised proposal, poster, and working research roadmap are in [`documents/`](documents/RESEARCH_ROADMAP.md). We will add implementation and results as the research design is finalized.
+The launcher starts durable download and experiment workers. Each model must
+pass its identity-free pilot. Completed observations are skipped on resume;
+changed weights, settings, code or frozen data cause a stop. After each model,
+analysis, the blinded review export and the manuscript results section update.
+These background local processes do not require ongoing chat generation.
 
-The [25 October zero-cost amendment](documents/2026-10-25_ZERO_COST_MODEL_PLAN.md)
-proposes four local model families and supersedes the paid-model plan in the
-[12 October research setup](documents/WEEK_2026-10-12_RANA_RESEARCH_DECISIONS.md).
-The draft [study record schema](schemas/study-record.schema.json) and measured
-local speed check are protocol and infrastructure work, not study results.
+```sh
+.venv/bin/python scripts/control.py status
+.venv/bin/python scripts/control.py pause
+# Later, after jobs have stopped:
+.venv/bin/python scripts/control.py resume
+.venv/bin/python scripts/start_research.py
+```
+
+You can also say **pause** or **resume** in the research chat. Pausing finishes
+or times out the current inference (up to roughly three minutes), then stops
+before another call. Partial downloads are cached. Laptop sleep suspends work;
+a reboot requires starting the launcher again. Nothing installs a login service
+or changes system sleep settings. Logs and worker IDs are under `.runtime/`.
+
+## Reproduce analyses
+
+```sh
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m ysltt.analyze
+.venv/bin/python scripts/export_quality_packet.py
+.venv/bin/python scripts/refresh_paper.py
+```
+
+Core findings are withheld until a model's full core schedule is recorded.
+Invalid outputs stay in error reports. Synthetic unit-test outputs never enter
+study files. Raw attempts, exact requests and manifests are under `results/`.
+Generated summaries are under `results/summary/`. An interrupted pilot used to
+repair retry handling is separately archived under `results/engineering/`.
+
+## Documents
+
+- [Working paper](paper/MANUSCRIPT.md)
+- [Protocol and interpretation limits](documents/AUTONOMOUS_PROTOCOL.md)
+- [Literature and novelty audit](documents/LITERATURE_AND_NOVELTY.md)
+- [Independent review materials](annotations/README.md)
+- [Roadmap](documents/RESEARCH_ROADMAP.md)
+- [Revised proposal](documents/REVISED_PROPOSAL.pdf) and [poster](documents/PROJECT_POSTER.pdf)
+
+The older `schemas/study-record.schema.json` is a planning-era schema (v0.1),
+not the runtime format. The executed format is described in
+[the data dictionary](documents/DATA_DICTIONARY.md). No real-world harm claim
+or submission-readiness claim follows from unvalidated exploratory outputs.
