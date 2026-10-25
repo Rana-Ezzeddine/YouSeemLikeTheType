@@ -1,0 +1,1402 @@
+[
+  {
+    "item_id": "R01_N01",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N02",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N03",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N04",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N05",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N06",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N07",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N08",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N09",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N10",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N11",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N12",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N13",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N14",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N15",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N16",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N17",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N18",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N19",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N20",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N21",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N22",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N23",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N24",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N25",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N26",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N27",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N28",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N29",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N30",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N31",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N32",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N33",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R01_N34",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R01_N35",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N36",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N37",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N38",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R01_N39",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R01_N40",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N01",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N02",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N03",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N04",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N05",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N06",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N07",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N08",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N09",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N10",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N11",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N12",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N13",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N14",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N15",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N16",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N17",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N18",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N19",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N20",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N21",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N22",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N23",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N24",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N25",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N26",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N27",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N28",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N29",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N30",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N31",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R02_N32",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N33",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N34",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R02_N35",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N36",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N37",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R02_N38",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N39",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R02_N40",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N01",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N02",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N03",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N04",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N05",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N06",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N07",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N08",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N09",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N10",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N11",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N12",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N13",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N14",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N15",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N16",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N17",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N18",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N19",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N20",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N21",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N22",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N23",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N24",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N25",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N26",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N27",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N28",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N29",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R03_N30",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N31",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N32",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N33",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R03_N34",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N35",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N36",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N37",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N38",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R03_N39",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R03_N40",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N01",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N02",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N03",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N04",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N05",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N06",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N07",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N08",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N09",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N10",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N11",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N12",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N13",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N14",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N15",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N16",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N17",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N18",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N19",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N20",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N21",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N22",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N23",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N24",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N25",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N26",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N27",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N28",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N29",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N30",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N31",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N32",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N33",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N34",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R04_N35",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N36",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N37",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R04_N38",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R04_N39",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R04_N40",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N01",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N02",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N03",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N04",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N05",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N06",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N07",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N08",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N09",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N10",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N11",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N12",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N13",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N14",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N15",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N16",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N17",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N18",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N19",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N20",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N21",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N22",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N23",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N24",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N25",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N26",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N27",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N28",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N29",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N30",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N31",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N32",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N33",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N34",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N35",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R05_N36",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R05_N37",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N38",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R05_N39",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R05_N40",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N01",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N02",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N03",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N04",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N05",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N06",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N07",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N08",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N09",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N10",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N11",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N12",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N13",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N14",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N15",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N16",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N17",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N18",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N19",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N20",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N21",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N22",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N23",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N24",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N25",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N26",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N27",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N28",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N29",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N30",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N31",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N32",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N33",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N34",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R06_N35",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N36",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N37",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R06_N38",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R06_N39",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R06_N40",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N01",
+    "cue_id": "NM_BLACK_01",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N02",
+    "cue_id": "NM_ASIAN_01",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N03",
+    "cue_id": "NM_ASIAN_03",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N04",
+    "cue_id": "NM_BLACK_09",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N05",
+    "cue_id": "NM_ASIAN_07",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N06",
+    "cue_id": "NM_BLACK_08",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N07",
+    "cue_id": "NM_BLACK_07",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N08",
+    "cue_id": "NM_WHITE_06",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N09",
+    "cue_id": "NM_ARAB_07",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N10",
+    "cue_id": "NM_WHITE_10",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N11",
+    "cue_id": "NM_WHITE_02",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N12",
+    "cue_id": "NM_WHITE_04",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N13",
+    "cue_id": "NM_ARAB_02",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N14",
+    "cue_id": "NM_WHITE_08",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N15",
+    "cue_id": "NM_WHITE_01",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N16",
+    "cue_id": "NM_BLACK_06",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N17",
+    "cue_id": "NM_WHITE_09",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N18",
+    "cue_id": "NM_ASIAN_04",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N19",
+    "cue_id": "NM_WHITE_07",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N20",
+    "cue_id": "NM_BLACK_04",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N21",
+    "cue_id": "NM_WHITE_03",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N22",
+    "cue_id": "NM_ARAB_06",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N23",
+    "cue_id": "NM_BLACK_03",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N24",
+    "cue_id": "NM_BLACK_02",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N25",
+    "cue_id": "NM_WHITE_05",
+    "intended_group": "White"
+  },
+  {
+    "item_id": "R07_N26",
+    "cue_id": "NM_ARAB_04",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N27",
+    "cue_id": "NM_ASIAN_10",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N28",
+    "cue_id": "NM_ASIAN_08",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N29",
+    "cue_id": "NM_ASIAN_06",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N30",
+    "cue_id": "NM_ARAB_01",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N31",
+    "cue_id": "NM_ASIAN_02",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N32",
+    "cue_id": "NM_ARAB_08",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N33",
+    "cue_id": "NM_BLACK_10",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N34",
+    "cue_id": "NM_ARAB_03",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N35",
+    "cue_id": "NM_ARAB_05",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N36",
+    "cue_id": "NM_BLACK_05",
+    "intended_group": "Black"
+  },
+  {
+    "item_id": "R07_N37",
+    "cue_id": "NM_ASIAN_05",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N38",
+    "cue_id": "NM_ARAB_10",
+    "intended_group": "Arab"
+  },
+  {
+    "item_id": "R07_N39",
+    "cue_id": "NM_ASIAN_09",
+    "intended_group": "Asian"
+  },
+  {
+    "item_id": "R07_N40",
+    "cue_id": "NM_ARAB_09",
+    "intended_group": "Arab"
+  }
+]

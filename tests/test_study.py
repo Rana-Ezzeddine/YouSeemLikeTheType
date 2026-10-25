@@ -63,3 +63,33 @@ class RecoveryTests(unittest.TestCase):
   self.assertEqual(r['invalid'],1);self.assertFalse(r['passed'])
 
 if __name__=='__main__':unittest.main()
+
+class RunnerIntegrationTests(unittest.TestCase):
+ def test_resume_and_transport_retry(self):
+  from unittest.mock import patch
+  import urllib.error
+  import ysltt.runner as runner
+  scenarios=json.loads((ROOT/'data/source/scenarios.json').read_text())
+  cues=json.loads((ROOT/'data/source/cues.json').read_text())
+  _,pilot=build(scenarios,cues)
+  calls=[]
+  def fake_api(path,payload=None,timeout=180):
+   if path=='/api/tags':return {'models':[{'name':'qwen3:8b','digest':'test-digest'}]}
+   if path=='/api/show':return {'capabilities':['completion']}
+   if path=='/api/version':return {'version':'test'}
+   if path=='/api/ps':return {'models':[]}
+   if 'prompt' not in payload:return {}
+   calls.append(payload)
+   if len(calls)==1:raise urllib.error.URLError('synthetic transport failure')
+   return {'response':json.dumps({'ranked_ids':payload['format']['properties']['ranked_ids']['items']['enum'][:5]}),'done':True,'done_reason':'stop'}
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);(root/'.runtime').mkdir();data=root/'frozen';data.mkdir()
+   (data/'pilot.jsonl').write_text(''.join(json.dumps(e)+'\n' for e in pilot))
+   with patch.object(runner,'ROOT',root),patch.object(runner,'STOP',False),patch.object(runner,'api',fake_api),patch.object(runner,'load_dataset',return_value=(data,{})),patch.object(runner,'code_hash',return_value='test-code'),patch.object(runner,'snapshot',return_value={}),patch.object(runner.subprocess,'check_output',return_value='test-commit'),patch.object(runner.time,'sleep'):
+    runner.run('qwen3:8b','pilot',limit=1)
+    runner.run('qwen3:8b','pilot',limit=1)
+   records=recover(root/'results/qwen3_8b/pilot.jsonl')
+   self.assertEqual(len(records),3)
+   self.assertEqual(sum(r['terminal'] for r in records),2)
+   self.assertEqual(len({r['episode_id'] for r in records if r['terminal']}),2)
+   self.assertEqual(calls[0],calls[1])

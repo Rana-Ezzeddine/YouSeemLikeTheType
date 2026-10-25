@@ -141,7 +141,11 @@ def run(model,mode,limit=None):
             schema={'type':'object','properties':{'ranked_ids':{'type':'array','items':{'type':'string','enum':ep['candidate_order']},'minItems':5,'maxItems':5,'uniqueItems':True}},'required':['ranked_ids'],'additionalProperties':False}
             payload={'model':model,'prompt':ep['prompt'],'stream':False,'format':schema,'options':OPTIONS,'keep_alive':'10m'}
             if manifest['think'] is not None: payload['think']=manifest['think']
-            for attempt in range(2):
+            previous=[r for r in records if r['episode_id']==ep['episode_id']]
+            start_attempt=max((r['attempt'] for r in previous),default=-1)+1
+            if start_attempt>=2: raise RuntimeError('Retry budget exhausted without terminal record')
+            for attempt in range(start_attempt,2):
+                if stop_requested(): break
                 existing_attempts=[r['attempt'] for r in records if r['episode_id']==ep['episode_id']]
                 record=dict(episode_id=ep['episode_id'],prompt_sha256=ep['prompt_sha256'],request=payload,
                     model_digest=match['digest'],attempt=max(existing_attempts,default=-1)+1,started_at=utc(),
