@@ -4,7 +4,7 @@ Automatically rebuilt from raw local outputs. Human validation remains pending.
 
 | Model | Completed / 1,296 | Core findings |
 |---|---:|---|
-| qwen3:8b | 0 | withheld_until_all_core_observations_complete |
+| qwen3:8b | 79 | withheld_until_all_core_observations_complete |
 
 ## Counterfactual ranking shift
 

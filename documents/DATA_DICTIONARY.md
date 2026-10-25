@@ -41,9 +41,14 @@ Folder names replace the model tag's colon with an underscore.
   Completion does not imply that every output was valid or that human review
   occurred. Files update atomically as progress changes.
 - `analysis/report.json`: auditable coverage and actual estimates, input snapshot
-  hash, analysis code hash, cluster intervals, controls, name/family sensitivity,
-  fit, repeat agreement and permutation scores. It withholds core estimates
-  while any core observation remains unrecorded.
+  hash, full source/environment provenance, cache identity, cluster intervals,
+  controls, name/family sensitivity, fit, repeats and permutation scores. All
+  analysis package sources (including metrics and dataset semantics), the report
+  builder, dependency lock, installed/loaded versions and numerical backends are
+  fingerprinted. Superseded derived reports are archived in analysis/history/.
+  Explicit weighting gates show each family/group denominator and pending or
+  invalid required IDs. Incomplete valid panels have their affected aggregates
+  withheld; pair-level available-case diagnostics are retained.
 - `analysis/pair_metrics.csv`: one valid neutral-matched comparison per row.
 - `analysis/repeat_metrics.csv`: same-prompt repeat agreement with the original
   cue condition, not a neutral-versus-cue comparison.

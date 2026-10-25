@@ -14,7 +14,7 @@ Budget: $0 paid APIs/services. Deadline: 30 November 2026.
   family-held-out RIL with name-level permutations and sensitivity tables.
 - Independent-review packets (blank), focused literature audit, full manuscript
   draft; generated results update only from actual completed core runs.
-- 16 automated tests, including full analysis on temporary synthetic fixtures,
+- 22 automated tests, including full analysis on temporary synthetic fixtures,
   probe positive/negative controls, integrity, parser and interruption recovery.
 
 ## Live jobs and progress
@@ -28,7 +28,7 @@ Two engineering passes (10 and 12 prompts, all valid; medians 16.62 and 16.11
 seconds) tested retry handling and an actual cooperative pause. Both are
 preserved under `results/engineering/` and excluded from study analysis.
 The final Qwen pilot passed 20/20 with a median of 13.99 seconds. Its 1,296
-study observations are running. Sixteen tests now pass, including a secondary
+study observations are running. Twenty-two tests now pass, including a secondary
 lexical-probe check added after the input-data quality audit. The remaining
 models are downloading sequentially. Their feasibility and study runs follow automatically.
 No completed core model run or study effect estimate exists at this checkpoint.
@@ -98,3 +98,26 @@ See `documents/EVALUATION_AMENDMENT_2026-10-25.md` and
 `results/quality/BENCHMARK_AUDIT.md`. Final computational evidence belongs in
 `results/FINDINGS.md`. High scientific quality is not established by format
 validity alone; human-review gates remain open.
+
+## Analysis integrity repair — 25 October 2026
+
+Before final effect estimates were inspected, the analysis cache was expanded
+to fingerprint all package source dependencies, report-builder source, pinned
+requirements, actual installed/loaded numerical versions, Python/platform and
+numerical backends, alongside raw/run/frozen manifests. Older derived reports
+are archived and rebuilt. Final findings reject stale provenance.
+
+Missingness gates now withhold affected headline and subgroup estimates unless
+the full intended name/group/family panel and neutral baselines are valid.
+Controls, repeats and interventions have explicit full-pair gates; RIL retains
+its separate class-balanced conditioned-output gate. Failed attempts and
+denominators are preserved; available pairs remain diagnostics, not reweighted
+headlines. Fully valid primary estimands and all generation requests are unchanged.
+
+Amendment: documents/ANALYSIS_INTEGRITY_AMENDMENT_2026-10-25.md.
+Validation: 22 tests passed, including cache invalidation/reuse/versioned rebuild,
+one invalid name, a failed neutral, incomplete controls/repeats/interventions,
+and pending-versus-invalid coverage. Live workers and the hourly heartbeat
+were left unchanged. The latest analysis snapshot had 79 completed Qwen study
+observations; inspect the live summaries for newer counts. No completed core
+findings or human-validation claims were introduced.

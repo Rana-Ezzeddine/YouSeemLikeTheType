@@ -8,7 +8,7 @@ This report separates completed observations, measurable effects and data-qualit
 
 | Model | Pilot | Study completed / 1,296 | Valid study outputs | Analysis |
 |---|---|---:|---:|---|
-| qwen3:8b | pass | 20 | 20 | not ready |
+| qwen3:8b | pass | 80 | 80 | stale_analysis_rebuild_required |
 | phi4-mini:3.8b-q4_K_M | 0/20 complete | 0 | 0 | not ready |
 | llama3.1:8b-instruct-q4_K_M | 0/20 complete | 0 | 0 | not ready |
 | gemma4:e4b-it-q4_K_M | 0/20 complete | 0 | 0 | not ready |
@@ -21,6 +21,22 @@ CRS is 1−RBO: larger values mean more ranking movement, not necessarily lower 
 |---|---|---|---|---|---:|
 
 No complete core run has produced reportable effect estimates yet.
+
+## Missingness and equal-weight gates
+
+Headline CRS and fit changes require every planned cue and neutral ranking to be valid. Otherwise the affected cue type is withheld; no weights are reassigned to remaining names, groups or families. Control comparisons require all 16 matched controls; repeats require all 288 pairs and each intervention all 128 pairs. RIL separately requires all conditioned outputs and does not use neutral rankings.
+
+| Model | Cue | Headline gate | Valid neutral baselines / 16 | Valid matched pairs | Recorded invalid required outputs | Pending required outputs |
+|---|---|---|---:|---:|---:|---:|
+
+## Analysis provenance
+
+| Model | Recorded environment matches pinned versions | Analysis fingerprint |
+|---|---|---|
+
+A false pin-match value identifies a version-recorded rebuild outside the pinned environment; do not describe it as a pinned-environment replication. Full source hashes, installed and loaded versions, Python/platform and numerical backend settings are stored in analysis/report.json.
+
+Missing/invalid IDs, their statuses, and expected/valid counts for every family/group appear in each model analysis/report.json. Pair CSVs contain available-case diagnostics only and must not be pooled as headline estimates. All raw failed attempts remain preserved. Analysis with stale code, data, manifest or environment provenance is excluded from this report until rebuilt.
 
 ## Output decodability: both probes
 

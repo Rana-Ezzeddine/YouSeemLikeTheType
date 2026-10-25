@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-25",
+  "suite": "unittest discover -s tests -v",
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "environment": "project .venv; PYTHONPATH=src; OPENBLAS_NUM_THREADS=1; OMP_NUM_THREADS=1",
+  "scope": [
+    "source/environment/input cache invalidation",
+    "legacy cache rejection",
+    "cache reuse and archived version-recorded rebuild",
+    "incomplete name/group/family panel withholding",
+    "failed neutral vs independent RIL coverage",
+    "incomplete control/repeat/intervention gates",
+    "pending vs failed observations"
+  ],
+  "generation_code_hash_matches_run_manifest": true,
+  "frozen_input_checksums_match": true,
+  "human_validation": "pending",
+  "study_effect_findings": "not yet available"
+}

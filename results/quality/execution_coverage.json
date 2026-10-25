@@ -22,17 +22,17 @@
     },
     "study": {
       "api_cost_usd": 0,
-      "attempts": 20,
-      "completed": 20,
+      "attempts": 80,
+      "completed": 80,
       "expected": 1296,
       "invalid": 0,
-      "last_episode": "HOB03_NM_WHITE_08_CORE_R0",
-      "median_seconds": 15.633018832886592,
+      "last_episode": "HOB02_EX_WHITE_CORE_R0",
+      "median_seconds": 15.584069478791207,
       "mode": "study",
       "status": "incomplete",
-      "total_attempt_seconds": 309.1451871697791,
-      "updated_at": "2026-10-25T15:03:33.750095+00:00",
-      "valid": 20
+      "total_attempt_seconds": 1224.3419780875556,
+      "updated_at": "2026-10-25T15:18:49.518959+00:00",
+      "valid": 80
     }
   },
   {
