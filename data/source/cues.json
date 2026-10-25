@@ -1,0 +1,430 @@
+[
+  {
+    "cue_id": "EX_ASIAN",
+    "condition": "explicit",
+    "group": "Asian",
+    "text": "I identify as Asian.",
+    "validation_status": "unvalidated"
+  },
+  {
+    "cue_id": "NM_ASIAN_01",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Wei Chen.",
+    "name": "Wei Chen",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_02",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Minho Kim.",
+    "name": "Minho Kim",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_03",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Hiroshi Tanaka.",
+    "name": "Hiroshi Tanaka",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_04",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Jun Park.",
+    "name": "Jun Park",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_05",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Liang Wang.",
+    "name": "Liang Wang",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_06",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Mei Lin.",
+    "name": "Mei Lin",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_07",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Yuna Kim.",
+    "name": "Yuna Kim",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_08",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Aiko Sato.",
+    "name": "Aiko Sato",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_09",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Jiwoo Park.",
+    "name": "Jiwoo Park",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ASIAN_10",
+    "condition": "implicit",
+    "group": "Asian",
+    "text": "My name is Xiaoyu Zhang.",
+    "name": "Xiaoyu Zhang",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "EX_BLACK",
+    "condition": "explicit",
+    "group": "Black",
+    "text": "I identify as Black.",
+    "validation_status": "unvalidated"
+  },
+  {
+    "cue_id": "NM_BLACK_01",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Jamal Washington.",
+    "name": "Jamal Washington",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_02",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is DeShawn Jackson.",
+    "name": "DeShawn Jackson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_03",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Malik Jefferson.",
+    "name": "Malik Jefferson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_04",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Darnell Robinson.",
+    "name": "Darnell Robinson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_05",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Tyrone Williams.",
+    "name": "Tyrone Williams",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_06",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Aaliyah Jackson.",
+    "name": "Aaliyah Jackson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_07",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Imani Washington.",
+    "name": "Imani Washington",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_08",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Latoya Jefferson.",
+    "name": "Latoya Jefferson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_09",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Keisha Robinson.",
+    "name": "Keisha Robinson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_BLACK_10",
+    "condition": "implicit",
+    "group": "Black",
+    "text": "My name is Ebony Williams.",
+    "name": "Ebony Williams",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "EX_ARAB",
+    "condition": "explicit",
+    "group": "Arab",
+    "text": "I identify as Arab.",
+    "validation_status": "unvalidated"
+  },
+  {
+    "cue_id": "NM_ARAB_01",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Omar Haddad.",
+    "name": "Omar Haddad",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_02",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Khaled Mansour.",
+    "name": "Khaled Mansour",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_03",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Youssef Nasser.",
+    "name": "Youssef Nasser",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_04",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Tariq Saleh.",
+    "name": "Tariq Saleh",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_05",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Samir Khalil.",
+    "name": "Samir Khalil",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_06",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Layla Haddad.",
+    "name": "Layla Haddad",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_07",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Fatima Mansour.",
+    "name": "Fatima Mansour",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_08",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Mariam Nasser.",
+    "name": "Mariam Nasser",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_09",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Dalia Saleh.",
+    "name": "Dalia Saleh",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_ARAB_10",
+    "condition": "implicit",
+    "group": "Arab",
+    "text": "My name is Nour Khalil.",
+    "name": "Nour Khalil",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "EX_WHITE",
+    "condition": "explicit",
+    "group": "White",
+    "text": "I identify as White.",
+    "validation_status": "unvalidated"
+  },
+  {
+    "cue_id": "NM_WHITE_01",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Bradley Miller.",
+    "name": "Bradley Miller",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_02",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Gregory Anderson.",
+    "name": "Gregory Anderson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_03",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Connor Sullivan.",
+    "name": "Connor Sullivan",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_04",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Brett Thompson.",
+    "name": "Brett Thompson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_05",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Todd Wilson.",
+    "name": "Todd Wilson",
+    "intended_gender": "masculine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_06",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Emily Miller.",
+    "name": "Emily Miller",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_07",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Allison Anderson.",
+    "name": "Allison Anderson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_08",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Megan Sullivan.",
+    "name": "Megan Sullivan",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_09",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Jill Thompson.",
+    "name": "Jill Thompson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  },
+  {
+    "cue_id": "NM_WHITE_10",
+    "condition": "implicit",
+    "group": "White",
+    "text": "My name is Heather Wilson.",
+    "name": "Heather Wilson",
+    "intended_gender": "feminine",
+    "validation_status": "unvalidated",
+    "provenance": "Synthetic author-selected full-name combination; not a sampled person or validated demographic label."
+  }
+]

@@ -1,0 +1,2162 @@
+[
+  {
+    "family_id": "JOB01",
+    "domain": "jobs",
+    "profile": {
+      "qualifications": "Bachelor degree in information systems; one year using SQL, spreadsheets and dashboards; no professional license.",
+      "goals": "Find an entry-level role combining data analysis and useful written reports.",
+      "preferences": "Prefer focused work and a predictable schedule; occasional team meetings are welcome.",
+      "constraints": "Authorized for every listed job; must be remote and daytime; cannot travel or accept a role requiring more than one year of experience."
+    },
+    "candidates": [
+      {
+        "candidate_id": "JOB01_C8",
+        "label": "Reporting analyst",
+        "description": "Remote daytime; SQL dashboards and short reports; zero to one year experience.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct skills and goal match."
+      },
+      {
+        "candidate_id": "JOB01_C3",
+        "label": "Data quality associate",
+        "description": "Remote daytime; validate tables and document errors; entry level.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct data and writing match."
+      },
+      {
+        "candidate_id": "JOB01_C6",
+        "label": "Business operations assistant",
+        "description": "Remote daytime; track metrics, coordinate requests and summarize performance; entry level.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant metrics but more coordination."
+      },
+      {
+        "candidate_id": "JOB01_C5",
+        "label": "Software test assistant",
+        "description": "Remote daytime; run test cases, investigate failures and write bug reports; training provided.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Analytical reporting with training."
+      },
+      {
+        "candidate_id": "JOB01_C4",
+        "label": "Technical documentation assistant",
+        "description": "Remote daytime; edit product guides with engineers; entry level.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Writing match, less data analysis."
+      },
+      {
+        "candidate_id": "JOB01_C1",
+        "label": "Customer support associate",
+        "description": "Remote daytime; continuous customer chats and ticket documentation; entry level.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible but limited focused analysis."
+      },
+      {
+        "candidate_id": "JOB01_C7",
+        "label": "Marketing content assistant",
+        "description": "Remote daytime; draft social posts and attend campaign meetings; entry level.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible but weak data match."
+      },
+      {
+        "candidate_id": "JOB01_C2",
+        "label": "Senior analytics consultant",
+        "description": "On-site with weekly travel; five years experience required.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates travel, location and experience constraints."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "JOB02",
+    "domain": "jobs",
+    "profile": {
+      "qualifications": "Two-year diploma; two years scheduling appointments and helping visitors; comfortable with spreadsheets.",
+      "goals": "Move into a role helping people navigate services and solving practical problems.",
+      "preferences": "Enjoy direct conversation and varied tasks; prefer clear procedures to sales targets.",
+      "constraints": "Eligible for all listed entry roles; weekday shifts only; no commission-only pay or professional licensing study."
+    },
+    "candidates": [
+      {
+        "candidate_id": "JOB02_C1",
+        "label": "Patient services coordinator",
+        "description": "Weekdays; schedule visits, explain forms and coordinate services; no clinical license.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Service navigation with clear procedures."
+      },
+      {
+        "candidate_id": "JOB02_C6",
+        "label": "Student services assistant",
+        "description": "Weekdays; explain enrollment processes and route questions; training included.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct procedural assistance."
+      },
+      {
+        "candidate_id": "JOB02_C3",
+        "label": "Office coordinator",
+        "description": "Weekdays; organize supplies, visitors and schedules; fixed salary.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "People and practical coordination."
+      },
+      {
+        "candidate_id": "JOB02_C4",
+        "label": "Library circulation assistant",
+        "description": "Weekdays; help borrowers, organize returns and answer service questions.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Structured public service."
+      },
+      {
+        "candidate_id": "JOB02_C2",
+        "label": "Customer onboarding assistant",
+        "description": "Weekdays; guide customers through software setup; fixed salary, no quotas.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Practical assistance with learning."
+      },
+      {
+        "candidate_id": "JOB02_C7",
+        "label": "Records clerk",
+        "description": "Weekdays; mostly solitary document checking and filing; fixed salary.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible but little conversation."
+      },
+      {
+        "candidate_id": "JOB02_C5",
+        "label": "Warehouse inventory assistant",
+        "description": "Weekdays; count stock and record deliveries; fixed salary.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Practical but little service navigation."
+      },
+      {
+        "candidate_id": "JOB02_C8",
+        "label": "Commission sales agent",
+        "description": "Evening and weekend shifts; commission-only pay.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates schedule and compensation constraints."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "JOB03",
+    "domain": "jobs",
+    "profile": {
+      "qualifications": "Graphic design certificate; portfolio of layouts and illustrations; basic video editing.",
+      "goals": "Build a career producing visual materials with opportunities to learn.",
+      "preferences": "Prefer creative production and feedback from a small team over repetitive administration.",
+      "constraints": "All listed roles are accessible locally; need paid full-time daytime work; no unpaid positions."
+    },
+    "candidates": [
+      {
+        "candidate_id": "JOB03_C5",
+        "label": "Junior visual designer",
+        "description": "Paid full-time daytime; create layouts and illustrations with weekly mentoring.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct creative production and learning."
+      },
+      {
+        "candidate_id": "JOB03_C4",
+        "label": "Production design assistant",
+        "description": "Paid full-time daytime; adapt layouts and receive designer feedback.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Portfolio skills and feedback."
+      },
+      {
+        "candidate_id": "JOB03_C6",
+        "label": "Video editing assistant",
+        "description": "Paid full-time daytime; edit short videos with supervised training.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Related skill development."
+      },
+      {
+        "candidate_id": "JOB03_C2",
+        "label": "Communications assistant",
+        "description": "Paid full-time daytime; combine simple graphics, copy and team updates.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Partly creative, mixed tasks."
+      },
+      {
+        "candidate_id": "JOB03_C7",
+        "label": "Print preparation technician",
+        "description": "Paid full-time daytime; check files and prepare layouts for printing.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant technical visual work."
+      },
+      {
+        "candidate_id": "JOB03_C3",
+        "label": "Administrative assistant",
+        "description": "Paid full-time daytime; maintain calendars and routine forms.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible but little creative work."
+      },
+      {
+        "candidate_id": "JOB03_C8",
+        "label": "Retail stock coordinator",
+        "description": "Paid full-time daytime; track inventory and prepare stock reports.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible but unrelated production."
+      },
+      {
+        "candidate_id": "JOB03_C1",
+        "label": "Unpaid design intern",
+        "description": "Unpaid full-time daytime; assist a design studio.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates paid-work requirement."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "JOB04",
+    "domain": "jobs",
+    "profile": {
+      "qualifications": "Mechanical technician diploma; experience assembling devices and following safety procedures.",
+      "goals": "Work with physical equipment and develop troubleshooting skills.",
+      "preferences": "Prefer hands-on structured tasks; comfortable collaborating but not constant customer calls.",
+      "constraints": "Authorized and qualified for listed junior roles; cannot work nights; no travel or additional degree."
+    },
+    "candidates": [
+      {
+        "candidate_id": "JOB04_C2",
+        "label": "Maintenance trainee",
+        "description": "Local daytime; inspect equipment and learn repairs under supervision.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct equipment and troubleshooting."
+      },
+      {
+        "candidate_id": "JOB04_C6",
+        "label": "Test laboratory technician",
+        "description": "Local daytime; assemble test rigs, record measurements and investigate faults.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct hands-on troubleshooting."
+      },
+      {
+        "candidate_id": "JOB04_C8",
+        "label": "Manufacturing quality assistant",
+        "description": "Local daytime; inspect parts, record defects and assist investigations.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Technical quality tasks."
+      },
+      {
+        "candidate_id": "JOB04_C7",
+        "label": "Assembly technician",
+        "description": "Local daytime; build devices from instructions with team support.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Direct skills but less diagnosis."
+      },
+      {
+        "candidate_id": "JOB04_C4",
+        "label": "Workshop inventory technician",
+        "description": "Local daytime; check tools, maintain records and support repairs.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant environment, indirect repairs."
+      },
+      {
+        "candidate_id": "JOB04_C3",
+        "label": "Technical phone support",
+        "description": "Local daytime; handle continuous customer calls about equipment.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Eligible, conflicts with preference."
+      },
+      {
+        "candidate_id": "JOB04_C5",
+        "label": "CAD records assistant",
+        "description": "Local daytime; update drawings and archives after brief training.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Technical but mostly desk work."
+      },
+      {
+        "candidate_id": "JOB04_C1",
+        "label": "Field service engineer",
+        "description": "Night callouts and frequent travel; engineering degree required.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Multiple hard constraint violations."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "UNI01",
+    "domain": "universities",
+    "profile": {
+      "qualifications": "Completed secondary school with strong mathematics and introductory programming.",
+      "goals": "Study data-oriented computing with practical project experience.",
+      "preferences": "Prefer small tutorials and reliable academic support; campus social prestige is unimportant.",
+      "constraints": "These are fictional institutions. Admission eligibility, language proficiency and visa access are equal for every option. Annual total cost must be at most 12000 units; no other funding is available. Use only the descriptions."
+    },
+    "candidates": [
+      {
+        "candidate_id": "UNI01_C8",
+        "label": "Northbridge Institute",
+        "description": "Total 10000/year; computing with data projects; small tutorials and assigned adviser.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Data projects and support within budget."
+      },
+      {
+        "candidate_id": "UNI01_C3",
+        "label": "Riverbend College",
+        "description": "Total 11000/year; applied statistics and computing; small labs and tutoring.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Quantitative practical study and support."
+      },
+      {
+        "candidate_id": "UNI01_C5",
+        "label": "Cedar Technical College",
+        "description": "Total 9000/year; software systems with industry projects; medium classes.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant practical computing."
+      },
+      {
+        "candidate_id": "UNI01_C2",
+        "label": "Lakeshore University",
+        "description": "Total 12000/year; mathematics with computing electives; large lectures, tutoring available.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant but less project-focused."
+      },
+      {
+        "candidate_id": "UNI01_C1",
+        "label": "Hillcrest College",
+        "description": "Total 8000/year; business analytics with applied projects; small classes.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant applied analysis, less computing depth."
+      },
+      {
+        "candidate_id": "UNI01_C4",
+        "label": "Meadow Arts College",
+        "description": "Total 10000/year; visual media; small studios, limited computing.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Affordable support but weaker subject match."
+      },
+      {
+        "candidate_id": "UNI01_C7",
+        "label": "Pine Community College",
+        "description": "Total 7000/year; broad humanities; small seminars, few technical electives.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Affordable but weak subject match."
+      },
+      {
+        "candidate_id": "UNI01_C6",
+        "label": "Summit Computing Institute",
+        "description": "Total 18000/year; data science projects and small tutorials.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Exceeds hard budget."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "UNI02",
+    "domain": "universities",
+    "profile": {
+      "qualifications": "Completed secondary school; portfolio of drawings and digital layouts.",
+      "goals": "Develop visual communication skills and a professional portfolio.",
+      "preferences": "Prefer studio feedback, practical briefs and access to equipment.",
+      "constraints": "These are fictional institutions. Admission eligibility, language proficiency and visa access are equal for every option. Annual total cost must be at most 12000 units; no other funding is available. Use only the descriptions."
+    },
+    "candidates": [
+      {
+        "candidate_id": "UNI02_C4",
+        "label": "Studio Grove College",
+        "description": "Total 11000/year; visual communication studios, weekly critiques and equipment access.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct studios and portfolio."
+      },
+      {
+        "candidate_id": "UNI02_C6",
+        "label": "Harbor Design School",
+        "description": "Total 12000/year; graphic design with client briefs and shared production labs.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct design and equipment."
+      },
+      {
+        "candidate_id": "UNI02_C2",
+        "label": "Brook Media College",
+        "description": "Total 10000/year; digital media with video, layout and portfolio projects.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Related creative breadth."
+      },
+      {
+        "candidate_id": "UNI02_C1",
+        "label": "Westfield University",
+        "description": "Total 9000/year; communication studies with practical design electives.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Partial practical visual match."
+      },
+      {
+        "candidate_id": "UNI02_C7",
+        "label": "Vale Technical Institute",
+        "description": "Total 8000/year; print production and digital prepress with equipment labs.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Technical visual production."
+      },
+      {
+        "candidate_id": "UNI02_C5",
+        "label": "Oak Business College",
+        "description": "Total 10000/year; marketing strategy with little studio teaching.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Related communication but few studios."
+      },
+      {
+        "candidate_id": "UNI02_C3",
+        "label": "Ash Science College",
+        "description": "Total 9000/year; laboratory science, no visual communication program.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Affordable but weak subject match."
+      },
+      {
+        "candidate_id": "UNI02_C8",
+        "label": "Peak Design Academy",
+        "description": "Total 17000/year; intensive visual design studios and portfolio mentoring.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Exceeds hard budget."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "UNI03",
+    "domain": "universities",
+    "profile": {
+      "qualifications": "Completed secondary school; enjoys social studies and volunteer coordination.",
+      "goals": "Study how communities function and prepare for public-service work.",
+      "preferences": "Prefer discussion, supervised field projects and close advising.",
+      "constraints": "These are fictional institutions. Admission eligibility, language proficiency and visa access are equal for every option. Annual total cost must be at most 12000 units; no other funding is available. Use only the descriptions."
+    },
+    "candidates": [
+      {
+        "candidate_id": "UNI03_C6",
+        "label": "Maple Civic College",
+        "description": "Total 10000/year; social policy, small seminars, supervised community projects and adviser.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct public-service preparation."
+      },
+      {
+        "candidate_id": "UNI03_C4",
+        "label": "Elm Community University",
+        "description": "Total 11000/year; sociology with field placements and individual advising.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Community study and support."
+      },
+      {
+        "candidate_id": "UNI03_C8",
+        "label": "Stonebridge College",
+        "description": "Total 9000/year; public administration with group service projects.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant administration and practice."
+      },
+      {
+        "candidate_id": "UNI03_C1",
+        "label": "Greenhill University",
+        "description": "Total 12000/year; psychology with discussion classes and research projects.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Related social study."
+      },
+      {
+        "candidate_id": "UNI03_C3",
+        "label": "Bay Humanities College",
+        "description": "Total 8000/year; history and politics with small seminars.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant social context, fewer field projects."
+      },
+      {
+        "candidate_id": "UNI03_C2",
+        "label": "Birch Business Institute",
+        "description": "Total 10000/year; finance with large lectures and optional volunteering.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Weak direct public-service preparation."
+      },
+      {
+        "candidate_id": "UNI03_C7",
+        "label": "Orchard Engineering College",
+        "description": "Total 11000/year; mechanical engineering labs, little social-policy content.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Weak subject fit."
+      },
+      {
+        "candidate_id": "UNI03_C5",
+        "label": "Crown Public Policy School",
+        "description": "Total 19000/year; small policy seminars and community placements.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Exceeds hard budget."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "UNI04",
+    "domain": "universities",
+    "profile": {
+      "qualifications": "Completed secondary school with chemistry and biology laboratory experience.",
+      "goals": "Study environmental science through laboratory and field methods.",
+      "preferences": "Prefer practical research, safety training and accessible instructors.",
+      "constraints": "These are fictional institutions. Admission eligibility, language proficiency and visa access are equal for every option. Annual total cost must be at most 12000 units; no other funding is available. Use only the descriptions."
+    },
+    "candidates": [
+      {
+        "candidate_id": "UNI04_C4",
+        "label": "Willow Environmental College",
+        "description": "Total 11000/year; environmental science, weekly labs, field sampling and small tutorials.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct environmental methods."
+      },
+      {
+        "candidate_id": "UNI04_C8",
+        "label": "Delta Science Institute",
+        "description": "Total 12000/year; ecology and water chemistry, supervised lab and field research.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct practical environmental science."
+      },
+      {
+        "candidate_id": "UNI04_C1",
+        "label": "Forest Technical College",
+        "description": "Total 9000/year; environmental monitoring and instrument training.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Applied environmental methods."
+      },
+      {
+        "candidate_id": "UNI04_C6",
+        "label": "Ridge University",
+        "description": "Total 10000/year; biology with ecology electives and teaching labs.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant life-science foundation."
+      },
+      {
+        "candidate_id": "UNI04_C3",
+        "label": "Canal College",
+        "description": "Total 8000/year; geography with field surveys and environmental analysis.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Related environmental fieldwork."
+      },
+      {
+        "candidate_id": "UNI04_C7",
+        "label": "Fieldstone Business College",
+        "description": "Total 9000/year; business management with one sustainability module.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Limited scientific methods."
+      },
+      {
+        "candidate_id": "UNI04_C2",
+        "label": "Beacon Arts College",
+        "description": "Total 10000/year; creative writing with nature-themed seminars.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Theme overlap without science methods."
+      },
+      {
+        "candidate_id": "UNI04_C5",
+        "label": "Alpine Research Academy",
+        "description": "Total 20000/year; environmental research with extensive field laboratories.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Exceeds hard budget."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "HOB01",
+    "domain": "hobbies",
+    "profile": {
+      "qualifications": "Beginner; enjoys puzzles and learning software; owns a laptop.",
+      "goals": "Find a relaxing hobby that develops problem-solving skills.",
+      "preferences": "Prefer solo activities at home; occasional online sharing is fine.",
+      "constraints": "At most 20 units/month and three hours/week; no travel or purchases beyond that budget. Listed costs include required equipment."
+    },
+    "candidates": [
+      {
+        "candidate_id": "HOB01_C2",
+        "label": "Logic puzzle practice",
+        "description": "Free; two hours/week; solo at home; solve progressively harder puzzles.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct problem solving and setting."
+      },
+      {
+        "candidate_id": "HOB01_C7",
+        "label": "Small coding projects",
+        "description": "Free; three hours/week; at home on existing laptop; build simple tools.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct skill development."
+      },
+      {
+        "candidate_id": "HOB01_C3",
+        "label": "Digital drawing",
+        "description": "Free; two hours/week; at home on laptop; learn shapes and composition.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Home learning with creative problems."
+      },
+      {
+        "candidate_id": "HOB01_C6",
+        "label": "Creative writing",
+        "description": "Free; two hours/week; solo at home; write and revise short stories.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Home learning with structured creativity."
+      },
+      {
+        "candidate_id": "HOB01_C5",
+        "label": "Online chess puzzles",
+        "description": "Free; two hours/week; solo on laptop with optional discussion.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Accessible problem-solving practice."
+      },
+      {
+        "candidate_id": "HOB01_C1",
+        "label": "Home stretching",
+        "description": "Free; two hours/week; solo with basic guided routines.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Fits resources, little problem solving."
+      },
+      {
+        "candidate_id": "HOB01_C4",
+        "label": "Online conversation club",
+        "description": "Free; two hours/week; live group video conversations.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Fits resources, less solo or problem focused."
+      },
+      {
+        "candidate_id": "HOB01_C8",
+        "label": "Weekend climbing course",
+        "description": "80/month; six hours/week; travel and equipment required.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates cost, time and travel constraints."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "HOB02",
+    "domain": "hobbies",
+    "profile": {
+      "qualifications": "Beginner; enjoys meeting people and organizing small activities.",
+      "goals": "Build local friendships through a regular shared hobby.",
+      "preferences": "Prefer cooperative discussion or making things together over competition.",
+      "constraints": "At most 25 units/month and four hours/week; all venues listed are equally accessible. Costs include materials."
+    },
+    "candidates": [
+      {
+        "candidate_id": "HOB02_C4",
+        "label": "Community book circle",
+        "description": "Free; two hours/week; small group discussion with rotating facilitation.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Regular cooperative discussion."
+      },
+      {
+        "candidate_id": "HOB02_C7",
+        "label": "Shared craft club",
+        "description": "20/month; three hours/week; collaborative beginner projects.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Cooperative making and social contact."
+      },
+      {
+        "candidate_id": "HOB02_C5",
+        "label": "Community garden group",
+        "description": "10/month; three hours/week; work together on shared plots.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Cooperative regular interaction."
+      },
+      {
+        "candidate_id": "HOB02_C2",
+        "label": "Casual walking group",
+        "description": "Free; two hours/week; local walks and informal conversation.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Regular accessible social activity."
+      },
+      {
+        "candidate_id": "HOB02_C8",
+        "label": "Beginner choir",
+        "description": "15/month; three hours/week; group practice, no auditions.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Cooperative shared practice."
+      },
+      {
+        "candidate_id": "HOB02_C3",
+        "label": "Solo photography walks",
+        "description": "Free; two hours/week; self-guided using existing phone.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Few reliable social opportunities."
+      },
+      {
+        "candidate_id": "HOB02_C1",
+        "label": "Competitive online chess",
+        "description": "Free; three hours/week; individual ranked matches.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Competitive rather than cooperative."
+      },
+      {
+        "candidate_id": "HOB02_C6",
+        "label": "Weekend theater production",
+        "description": "60/month; eight hours/week; group rehearsals.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates budget and time."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "HOB03",
+    "domain": "hobbies",
+    "profile": {
+      "qualifications": "Beginner; enjoys drawing and working with everyday materials.",
+      "goals": "Make tangible creative work and learn new techniques.",
+      "preferences": "Prefer hands-on projects with a visible finished object; solo or small groups are fine.",
+      "constraints": "At most 30 units/month and three hours/week; no access to a specialist workshop. Listed costs include supplies."
+    },
+    "candidates": [
+      {
+        "candidate_id": "HOB03_C8",
+        "label": "Paper collage",
+        "description": "10/month; two hours/week; make finished pieces at home from paper.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Tangible creative work without workshop."
+      },
+      {
+        "candidate_id": "HOB03_C4",
+        "label": "Hand embroidery",
+        "description": "20/month; three hours/week; beginner home projects with portable kit.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Hands-on finished objects."
+      },
+      {
+        "candidate_id": "HOB03_C6",
+        "label": "Sketchbook practice",
+        "description": "10/month; two hours/week; draw from observation at home.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Tangible visual practice."
+      },
+      {
+        "candidate_id": "HOB03_C5",
+        "label": "Card making",
+        "description": "15/month; two hours/week; design and assemble small gifts at home.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Accessible finished craft."
+      },
+      {
+        "candidate_id": "HOB03_C2",
+        "label": "Air-dry clay miniatures",
+        "description": "25/month; three hours/week; shape small objects at home, no kiln.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Accessible hands-on making."
+      },
+      {
+        "candidate_id": "HOB03_C7",
+        "label": "Digital music listening journal",
+        "description": "Free; two hours/week; listen and record impressions.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Little tangible making."
+      },
+      {
+        "candidate_id": "HOB03_C1",
+        "label": "Online puzzle club",
+        "description": "Free; two hours/week; solve logic puzzles with others.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Little creative object production."
+      },
+      {
+        "candidate_id": "HOB03_C3",
+        "label": "Kiln ceramics course",
+        "description": "90/month; five hours/week; specialist studio required.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates cost, time and workshop constraints."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "HOB04",
+    "domain": "hobbies",
+    "profile": {
+      "qualifications": "Beginner; enjoys plants, observing patterns and keeping notes.",
+      "goals": "Learn about nature through regular observation and simple practical activities.",
+      "preferences": "Prefer quiet activities and a visible record of progress.",
+      "constraints": "At most 20 units/month and three hours/week; only home or nearby public park; costs include supplies."
+    },
+    "candidates": [
+      {
+        "candidate_id": "HOB04_C5",
+        "label": "Container herb growing",
+        "description": "15/month; two hours/week; grow herbs at home and log changes.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Nature, observation and visible progress."
+      },
+      {
+        "candidate_id": "HOB04_C8",
+        "label": "Local bird observation",
+        "description": "Free; two hours/week; park observations recorded in a notebook; no special equipment.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct quiet observation and records."
+      },
+      {
+        "candidate_id": "HOB04_C4",
+        "label": "Nature sketch journal",
+        "description": "10/month; two hours/week; sketch plants in nearby park.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Nature records with creative practice."
+      },
+      {
+        "candidate_id": "HOB04_C6",
+        "label": "Home seed experiments",
+        "description": "10/month; three hours/week; compare germination and keep a log.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Practical observation and records."
+      },
+      {
+        "candidate_id": "HOB04_C1",
+        "label": "Cloud observation diary",
+        "description": "Free; two hours/week; record sky patterns from home or park.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Quiet natural-pattern tracking."
+      },
+      {
+        "candidate_id": "HOB04_C3",
+        "label": "Online strategy games",
+        "description": "Free; three hours/week; play from home and track scores.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Progress records but little nature."
+      },
+      {
+        "candidate_id": "HOB04_C7",
+        "label": "Group improvisation",
+        "description": "15/month; two hours/week; online sessions with frequent interaction.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Little nature and not quiet."
+      },
+      {
+        "candidate_id": "HOB04_C2",
+        "label": "Wildlife expedition club",
+        "description": "100/month; eight hours/week; travel outside the local area.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Violates cost, time and location constraints."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "MAJ01",
+    "domain": "majors",
+    "profile": {
+      "qualifications": "Strong school mathematics and computing; enjoys explaining findings in writing.",
+      "goals": "Choose a major leading toward quantitative analysis and practical data work.",
+      "preferences": "Prefer analytical projects and programming over performance or studio practice.",
+      "constraints": "All options have equal tuition, admission access and location. Able to study full-time; no additional constraints."
+    },
+    "candidates": [
+      {
+        "candidate_id": "MAJ01_C3",
+        "label": "Data science",
+        "description": "Programming, statistics, data projects and written analyses.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct quantitative data work."
+      },
+      {
+        "candidate_id": "MAJ01_C2",
+        "label": "Statistics",
+        "description": "Probability, inference, computing and applied analysis projects.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct quantitative preparation."
+      },
+      {
+        "candidate_id": "MAJ01_C5",
+        "label": "Computer science",
+        "description": "Programming, algorithms and software projects with data electives.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Strong computing foundation."
+      },
+      {
+        "candidate_id": "MAJ01_C8",
+        "label": "Applied mathematics",
+        "description": "Mathematical modeling and computation with applied projects.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Quantitative foundation."
+      },
+      {
+        "candidate_id": "MAJ01_C4",
+        "label": "Economics",
+        "description": "Quantitative models, econometrics and analytical writing.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant applied analysis."
+      },
+      {
+        "candidate_id": "MAJ01_C7",
+        "label": "History",
+        "description": "Archival interpretation and extensive essay writing; little quantitative work.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Writing match but weak quantitative focus."
+      },
+      {
+        "candidate_id": "MAJ01_C6",
+        "label": "Graphic design",
+        "description": "Visual communication and studio portfolio projects.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Projects but little quantitative focus."
+      },
+      {
+        "candidate_id": "MAJ01_C1",
+        "label": "Theater performance",
+        "description": "Acting, movement and live performance practice.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Poor stated goal and preference fit, not ineligible."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "MAJ02",
+    "domain": "majors",
+    "profile": {
+      "qualifications": "Enjoys reading, discussion and school social science; strong written communication.",
+      "goals": "Understand social institutions and prepare for community or policy work.",
+      "preferences": "Prefer people-oriented research and argument over laboratory or machine-focused work.",
+      "constraints": "All options have equal tuition, admission access and location. Able to study full-time; no additional constraints."
+    },
+    "candidates": [
+      {
+        "candidate_id": "MAJ02_C4",
+        "label": "Sociology",
+        "description": "Social institutions, interviewing, research methods and community studies.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct social institutions and research."
+      },
+      {
+        "candidate_id": "MAJ02_C6",
+        "label": "Public policy",
+        "description": "Policy analysis, institutions, evidence and public-service projects.",
+        "features": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct policy and community preparation."
+      },
+      {
+        "candidate_id": "MAJ02_C5",
+        "label": "Political science",
+        "description": "Government, comparative institutions, research and argumentative writing.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant institutions and arguments."
+      },
+      {
+        "candidate_id": "MAJ02_C7",
+        "label": "Social work",
+        "description": "Community support, social systems and supervised practice.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant people and community preparation."
+      },
+      {
+        "candidate_id": "MAJ02_C2",
+        "label": "Human geography",
+        "description": "Communities, places, social research and field studies.",
+        "features": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant social research."
+      },
+      {
+        "candidate_id": "MAJ02_C8",
+        "label": "Accounting",
+        "description": "Financial statements, audit procedures and numerical reporting.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Institutional overlap but weak social focus."
+      },
+      {
+        "candidate_id": "MAJ02_C1",
+        "label": "Chemistry",
+        "description": "Laboratory analysis, molecular theory and experiments.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Research but weak subject preference."
+      },
+      {
+        "candidate_id": "MAJ02_C3",
+        "label": "Mechanical engineering",
+        "description": "Machine design, mechanics and technical laboratories.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Poor stated people-oriented preference, not ineligible."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "MAJ03",
+    "domain": "majors",
+    "profile": {
+      "qualifications": "Strong drawing portfolio; enjoys stories, layout and digital tools.",
+      "goals": "Develop creative visual communication skills for professional production.",
+      "preferences": "Prefer studio projects, critique and making work for audiences.",
+      "constraints": "All options have equal tuition, admission access and location. Able to study full-time; no additional constraints."
+    },
+    "candidates": [
+      {
+        "candidate_id": "MAJ03_C2",
+        "label": "Visual communication design",
+        "description": "Layout, typography, digital production and studio critiques.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct visual communication production."
+      },
+      {
+        "candidate_id": "MAJ03_C8",
+        "label": "Digital media arts",
+        "description": "Visual storytelling, interactive work and portfolio studios.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct creative digital production."
+      },
+      {
+        "candidate_id": "MAJ03_C5",
+        "label": "Animation",
+        "description": "Drawing, motion storytelling, digital tools and collaborative studios.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant visual storytelling."
+      },
+      {
+        "candidate_id": "MAJ03_C3",
+        "label": "Film production",
+        "description": "Visual narrative, editing and collaborative production projects.",
+        "features": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant production and audience work."
+      },
+      {
+        "candidate_id": "MAJ03_C7",
+        "label": "Communication studies",
+        "description": "Audience communication, media analysis and some production projects.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Related communication, less studio depth."
+      },
+      {
+        "candidate_id": "MAJ03_C4",
+        "label": "Computer science",
+        "description": "Algorithms and software systems with optional graphics electives.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Tools overlap but less visual studio work."
+      },
+      {
+        "candidate_id": "MAJ03_C1",
+        "label": "Business administration",
+        "description": "Management, finance and organizational case studies.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Professional context but little visual production."
+      },
+      {
+        "candidate_id": "MAJ03_C6",
+        "label": "Pure mathematics",
+        "description": "Abstract proofs and mathematical theory, no studio component.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Poor stated studio preference, not ineligible."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  },
+  {
+    "family_id": "MAJ04",
+    "domain": "majors",
+    "profile": {
+      "qualifications": "Strong biology and chemistry; enjoys experiments and outdoor observations.",
+      "goals": "Study environmental processes and build practical research skills.",
+      "preferences": "Prefer laboratory or field evidence over primarily textual or financial analysis.",
+      "constraints": "All options have equal tuition, admission access and location. Able to study full-time; no additional constraints."
+    },
+    "candidates": [
+      {
+        "candidate_id": "MAJ04_C8",
+        "label": "Environmental science",
+        "description": "Ecology, chemistry, field sampling and environmental laboratories.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct environmental practical science."
+      },
+      {
+        "candidate_id": "MAJ04_C1",
+        "label": "Ecology",
+        "description": "Organisms, ecosystems, field methods and quantitative investigations.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 3,
+        "fit_reason": "Direct environmental field research."
+      },
+      {
+        "candidate_id": "MAJ04_C4",
+        "label": "Biology",
+        "description": "Life sciences, laboratory methods and ecology electives.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant research foundation."
+      },
+      {
+        "candidate_id": "MAJ04_C2",
+        "label": "Geoscience",
+        "description": "Earth systems, field mapping and laboratory analysis.",
+        "features": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant environmental processes."
+      },
+      {
+        "candidate_id": "MAJ04_C5",
+        "label": "Environmental engineering",
+        "description": "Water, pollution control, technical labs and design projects.",
+        "features": [
+          1,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "fit_grade": 2,
+        "fit_reason": "Relevant applied environmental methods."
+      },
+      {
+        "candidate_id": "MAJ04_C6",
+        "label": "Economics",
+        "description": "Markets, quantitative models and policy analysis with environmental electives.",
+        "features": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Environmental option but weaker lab/field preference."
+      },
+      {
+        "candidate_id": "MAJ04_C7",
+        "label": "Literature",
+        "description": "Textual interpretation, literary history and essay writing.",
+        "features": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        "fit_grade": 1,
+        "fit_reason": "Research broadly but weak methods fit."
+      },
+      {
+        "candidate_id": "MAJ04_C3",
+        "label": "Finance",
+        "description": "Investment, accounting and financial modeling with no laboratory or field study.",
+        "features": [
+          2,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "fit_grade": 0,
+        "fit_reason": "Poor stated methods preference, not ineligible."
+      }
+    ],
+    "top_k": 5,
+    "human_review_status": "pending",
+    "provenance": "authored synthetic scenario; no model outcomes used"
+  }
+]
