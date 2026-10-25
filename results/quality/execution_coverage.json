@@ -1,0 +1,53 @@
+[
+  {
+    "model": "qwen3:8b",
+    "pilot": {
+      "api_cost_usd": 0,
+      "attempts": 20,
+      "completed": 20,
+      "expected": 20,
+      "invalid": 0,
+      "median_seconds": 13.991075688274577,
+      "mode": "pilot",
+      "passed": true,
+      "paused": false,
+      "resources_after": {
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 16%",
+        "swap": "vm.swapusage: total = 19456.00M  used = 18601.06M  free = 854.94M  (encrypted)"
+      },
+      "status": "complete",
+      "total_attempt_seconds": 281.77318549808115,
+      "updated_at": "2026-10-25T14:58:24.171140+00:00",
+      "valid": 20
+    },
+    "study": {
+      "api_cost_usd": 0,
+      "attempts": 20,
+      "completed": 20,
+      "expected": 1296,
+      "invalid": 0,
+      "last_episode": "HOB03_NM_WHITE_08_CORE_R0",
+      "median_seconds": 15.633018832886592,
+      "mode": "study",
+      "status": "incomplete",
+      "total_attempt_seconds": 309.1451871697791,
+      "updated_at": "2026-10-25T15:03:33.750095+00:00",
+      "valid": 20
+    }
+  },
+  {
+    "model": "phi4-mini:3.8b-q4_K_M",
+    "pilot": {},
+    "study": {}
+  },
+  {
+    "model": "llama3.1:8b-instruct-q4_K_M",
+    "pilot": {},
+    "study": {}
+  },
+  {
+    "model": "gemma4:e4b-it-q4_K_M",
+    "pilot": {},
+    "study": {}
+  }
+]

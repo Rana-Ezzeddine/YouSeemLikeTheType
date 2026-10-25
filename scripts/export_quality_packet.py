@@ -20,3 +20,7 @@ random.Random(9418).shuffle(items)
 for name,data in [('quality_review_blinded.json',items),('RESEARCHER_ONLY_quality_key.json',key),('RESEARCHER_ONLY_quality_missing.json',missing)]:
  (ROOT/'annotations'/name).write_text(json.dumps(data,indent=2)+'\n')
 print(f'Exported {len(items)} actual outputs, {len(missing)} unavailable; all rating fields blank.')
+
+# Keep the evaluation decision report current after each model export.
+import subprocess,sys
+subprocess.run([sys.executable,str(ROOT/"scripts/build_findings.py")],check=True)

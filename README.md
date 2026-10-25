@@ -79,3 +79,14 @@ The older `schemas/study-record.schema.json` is a planning-era schema (v0.1),
 not the runtime format. The executed format is described in
 [the data dictionary](documents/DATA_DICTIONARY.md). No real-world harm claim
 or submission-readiness claim follows from unvalidated exploratory outputs.
+
+## Current evaluation focus
+
+Rana requested completion of the benchmark and model evaluation before deciding
+next steps. [Findings and quality gates](results/FINDINGS.md) are the current
+review artifact. [The input-data audit](results/quality/BENCHMARK_AUDIT.md)
+identified limitations; [a recorded amendment](documents/EVALUATION_AMENDMENT_2026-10-25.md)
+adds a secondary text-based leakage check alongside the original probe.
+Notion editing is prohibited. Manuscript updates are currently deferred.
+An hourly follow-up in the research chat supervises the long jobs and checks
+completed evidence. Saying pause should stop both that follow-up and local jobs.

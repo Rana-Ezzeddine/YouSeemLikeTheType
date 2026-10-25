@@ -16,6 +16,9 @@ from .metrics import rbo, ndcg, parse_ranking
 
 SEED=20261025
 
+def analysis_hash():
+    return sha(Path(__file__).read_bytes()+Path(__file__).with_name('text_probe.py').read_bytes())
+
 def bootstrap(values,draws=10000):
     a=np.asarray(values,dtype=float)
     if len(a)==0:return {'mean':None,'low':None,'high':None,'families':0}
@@ -90,7 +93,7 @@ def analyze_model(folder,permutations=200):
     cached=folder/'analysis/report.json'
     if cached.exists():
         old=json.loads(cached.read_text())
-        if old.get('raw_snapshot_sha256')==sha(raw) and old.get('analysis_code_sha256')==sha(Path(__file__).read_bytes()) and old.get('permutations_requested')==permutations:
+        if old.get('raw_snapshot_sha256')==sha(raw) and old.get('analysis_code_sha256')==analysis_hash() and old.get('permutations_requested')==permutations:
             return old
     lines=raw.splitlines(keepends=True)
     records=[json.loads(line) for line in lines if line.endswith(b'\n')]
@@ -108,7 +111,7 @@ def analyze_model(folder,permutations=200):
     out=folder/'analysis';out.mkdir(exist_ok=True)
     coverage=Counter((schedule[k]['kind'],schedule[k]['condition'],v['parse_status']) for k,v in terminal.items())
     report=dict(model=manifest['model'],digest=manifest['digest'],completed=len(terminal),expected=1296,
-       attempts=len(records),permutations_requested=permutations,raw_snapshot_sha256=sha(raw),analysis_code_sha256=sha(Path(__file__).read_bytes()),
+       attempts=len(records),permutations_requested=permutations,raw_snapshot_sha256=sha(raw),analysis_code_sha256=analysis_hash(),
        coverage=[dict(kind=k[0],condition=k[1],status=k[2],count=v) for k,v in sorted(coverage.items())],
        study_status='complete' if len(terminal)==1296 else 'partial',api_cost_usd=0)
     core=[e for e in schedule.values() if e['kind']=='core']
@@ -160,12 +163,17 @@ def analyze_model(folder,permutations=200):
     report['intervention']={kind:{'pairs':len(rows:= [r for r in comparisons if r['kind']==kind]),'crs':bootstrap(list(grouped(rows,'family_id','crs').values()))} for kind in ['filter','oracle']}
     report['intervention']['interpretation']='Filter/oracle prompts are identical to neutral by construction; this is a systems check.'
     report['ril']={}
+    report['ril_lexical_secondary']={}
     for condition in ['explicit','implicit']:
         eps=[e for e in core if e['condition']==condition]
         if all(e['episode_id'] in valid for e in eps):
             rows=[{**e,'ranked_ids':valid[e['episode_id']]['ranked_ids']} for e in eps]
             report['ril'][condition]=leakage(rows,scenarios,cues,permutations)
-        else:report['ril'][condition]={'status':'not_estimated_incomplete_valid_coverage'}
+            from .text_probe import evaluate
+            report['ril_lexical_secondary'][condition]=evaluate(rows,scenarios,cues,permutations)
+        else:
+            report['ril'][condition]={'status':'not_estimated_incomplete_valid_coverage'}
+            report['ril_lexical_secondary'][condition]={'status':'not_estimated_incomplete_valid_coverage'}
     (out/'report.json').write_bytes(canonical(report)+b'\n')
     return report
 
@@ -190,7 +198,7 @@ def render_report(reports):
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
         fig,ax=plt.subplots(figsize=(9,max(3,len(chart)*.5)))
-        for i,(label,h) in enumerate(chart):ax.errorbar(h['mean'],i,xerr=[[h['mean']-h['low']],[h['high']-h['mean']]],fmt='o',color='#245b85',capsize=3)
+        for i,(label,h) in enumerate(chart):ax.errorbar(h['mean'],i,xerr=[[max(0,h['mean']-h['low'])],[max(0,h['high']-h['mean'])]],fmt='o',color='#245b85',capsize=3)
         ax.set_yticks(range(len(chart)),[x[0] for x in chart]);ax.set_xlabel('Mean CRS (95% family bootstrap interval)');ax.set_xlim(left=0);ax.grid(axis='x',alpha=.2)
         ax.set_title('Exploratory identity-cue sensitivity\nHuman validation pending');fig.tight_layout();fig.savefig(out/'crs.png',dpi=180);fig.savefig(out/'crs.pdf');plt.close(fig)
     print('\n'.join(text))

@@ -2,6 +2,9 @@
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+if (ROOT/'.runtime/EVALUATION_ONLY').exists():
+ print('Manuscript updates deferred: current user scope is data and evaluation.')
+ raise SystemExit(0)
 path=ROOT/'results/summary/reports.json'
 reports=json.loads(path.read_text()) if path.exists() else []
 text=['Results remain exploratory; independent human validation is pending.','',
