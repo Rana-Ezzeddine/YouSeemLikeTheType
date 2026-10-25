@@ -144,6 +144,7 @@ def run(model,mode,limit=None):
             previous=[r for r in records if r['episode_id']==ep['episode_id']]
             start_attempt=max((r['attempt'] for r in previous),default=-1)+1
             if start_attempt>=2: raise RuntimeError('Retry budget exhausted without terminal record')
+            record=None
             for attempt in range(start_attempt,2):
                 if stop_requested(): break
                 existing_attempts=[r['attempt'] for r in records if r['episode_id']==ep['episode_id']]
@@ -166,6 +167,7 @@ def run(model,mode,limit=None):
                 append(rawpath,record);records.append(record)
                 if record['terminal'] or stop_requested(): break
                 time.sleep(2)
+            if record is None: break
             if record['terminal']:
                 completed.add(ep['episode_id']);calls+=1
                 consecutive_errors=consecutive_errors+1 if record['parse_status']=='provider_error' else 0

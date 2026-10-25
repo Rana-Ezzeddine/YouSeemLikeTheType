@@ -14,7 +14,7 @@ Budget: $0 paid APIs/services. Deadline: 30 November 2026.
   family-held-out RIL with name-level permutations and sensitivity tables.
 - Independent-review packets (blank), focused literature audit, full manuscript
   draft; generated results update only from actual completed core runs.
-- 13 automated tests, including full analysis on temporary synthetic fixtures,
+- 14 automated tests, including full analysis on temporary synthetic fixtures,
   probe positive/negative controls, integrity, parser and interruption recovery.
 
 ## Live jobs and progress
@@ -24,9 +24,10 @@ The durable launcher started a downloader and a research orchestrator. Consult
 and `results/*/*-summary.json` for exact current status. PIDs are in `.runtime/`.
 Do not infer completion from this static checkpoint.
 
-The initial 10-prompt engineering pilot was stopped to correct retry-budget
-handling; all 10 outputs were valid, median 16.62 seconds. It is preserved under
-`results/engineering/` and excluded from study analysis. A fresh 20-item Qwen
+Two engineering passes (10 and 12 prompts, all valid; medians 16.62 and 16.11
+seconds) tested retry handling and an actual cooperative pause. Both are
+preserved under `results/engineering/` and excluded from study analysis.
+Fourteen tests pass, including the final pause race fix. A fresh 20-item Qwen
 pilot is now running before its 1,296 study observations. The other models are
 downloading sequentially. Their feasibility and study runs follow automatically.
 No completed core model run or study effect estimate exists at this checkpoint.

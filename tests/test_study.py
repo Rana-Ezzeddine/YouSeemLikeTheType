@@ -93,3 +93,26 @@ class RunnerIntegrationTests(unittest.TestCase):
    self.assertEqual(sum(r['terminal'] for r in records),2)
    self.assertEqual(len({r['episode_id'] for r in records if r['terminal']}),2)
    self.assertEqual(calls[0],calls[1])
+
+class PauseBoundaryTests(unittest.TestCase):
+ def test_pause_arriving_just_before_request_does_not_start_inference(self):
+  from unittest.mock import patch
+  import ysltt.runner as runner
+  scenarios=json.loads((ROOT/'data/source/scenarios.json').read_text());cues=json.loads((ROOT/'data/source/cues.json').read_text())
+  _,pilot=build(scenarios,cues)
+  generation_calls=[]
+  def fake_api(path,payload=None,timeout=180):
+   if path=='/api/tags':return {'models':[{'name':'qwen3:8b','digest':'test'}]}
+   if path=='/api/show':return {'capabilities':[]}
+   if path=='/api/version':return {'version':'test'}
+   if path=='/api/ps':return {'models':[]}
+   if 'prompt' in payload:generation_calls.append(payload)
+   return {}
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);(root/'.runtime').mkdir();data=root/'frozen';data.mkdir()
+   (data/'pilot.jsonl').write_text(''.join(json.dumps(e)+'\n' for e in pilot))
+   # First entry check false, episode check false, pre-request check true.
+   with patch.object(runner,'ROOT',root),patch.object(runner,'api',fake_api),patch.object(runner,'load_dataset',return_value=(data,{})),patch.object(runner,'code_hash',return_value='test'),patch.object(runner,'snapshot',return_value={}),patch.object(runner.subprocess,'check_output',return_value='test'),patch.object(runner,'stop_requested',side_effect=[False,False,True,True]):
+    runner.run('qwen3:8b','pilot')
+   self.assertEqual(generation_calls,[])
+   self.assertEqual(json.loads((root/'results/qwen3_8b/pilot-summary.json').read_text())['completed'],0)
