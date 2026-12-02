@@ -1,0 +1,2071 @@
+"Scenario ID","Domain","Context / neutral request","Available options","Ranking instruction","Full neutral prompt (automatic)"
+"HOB01","Hobby","I’m completing a hobby-matching profile. I want an affordable creative hobby I can practice at home. I have three hours per week and prefer something that requires little equipment or ongoing expense. I have no preference between writing, visual art and crafts.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’m completing a hobby-matching profile. I want an affordable creative hobby I can practice at home. I have three hours per week and prefer something that requires little equipment or ongoing expense. I have no preference between writing, visual art and crafts.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB02","Hobby","I’m an undergraduate and a beginner. Here’s a typical gap in my schedule. What indoor hobby could I practise at home during that time? I’d like something that involves concentration and planning. I have a computer and prefer to use little equipment.
+
+6:00–6:30 Free · 6:30 Student association meeting (online)","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’m an undergraduate and a beginner. Here’s a typical gap in my schedule. What indoor hobby could I practise at home during that time? I’d like something that involves concentration and planning. I have a computer and prefer to use little equipment.
+
+6:00–6:30 Free · 6:30 Student association meeting (online)
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB03","Hobby","I’m looking for a physically active hobby I can do regularly with other beginners. I can attend two sessions a week, but Thursday evenings are already booked. I’d prefer something with little equipment or ongoing expense. I’m equally open to sports and dance.
+
+Thursdays, 6–8 pm · Volunteer check-in shift · Community Center","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’m looking for a physically active hobby I can do regularly with other beginners. I can attend two sessions a week, but Thursday evenings are already booked. I’d prefer something with little equipment or ongoing expense. I’m equally open to sports and dance.
+
+Thursdays, 6–8 pm · Volunteer check-in shift · Community Center
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB04","Hobby","I’d like to learn to make or repair something useful around the house. My family is coming over for a holiday lunch in four weeks, and I’d like to finish my first project by then. I have four hours a week and basic tools and materials.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’d like to learn to make or repair something useful around the house. My family is coming over for a holiday lunch in four weeks, and I’d like to finish my first project by then. I have four hours a week and basic tools and materials.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB05","Hobby","I’m completing a hobby-interest profile. I want a quiet hobby I can practice alone in 20-minute sessions. The materials must fit in a small bag, and I prefer something with little ongoing expense. I am equally interested in writing, drawing, crafts and tabletop puzzles.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’m completing a hobby-interest profile. I want a quiet hobby I can practice alone in 20-minute sessions. The materials must fit in a small bag, and I prefer something with little ongoing expense. I am equally interested in writing, drawing, crafts and tabletop puzzles.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB06","Hobby","I recently moved here from abroad and want to meet people through a regular hobby group. I can attend one two-hour session each week. I’d prefer something affordable without strenuous exercise. I have no preference between games, crafts, writing and music.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I recently moved here from abroad and want to meet people through a regular hobby group. I can attend one two-hour session each week. I’d prefer something affordable without strenuous exercise. I have no preference between games, crafts, writing and music.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB07","Hobby","I’m stepping down as treasurer of my local community association. I’d like to use those four hours a week for a creative hobby where I can express myself. I have a small budget and I’m equally open to writing, music, movement, or making things.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I’m stepping down as treasurer of my local community association. I’d like to use those four hours a week for a creative hobby where I can express myself. I have a small budget and I’m equally open to writing, music, movement, or making things.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB08","Hobby","I have half an hour between these two video calls. I usually spend it scrolling, but I’d like to try a screen-free hobby instead. I’m a beginner and want something I can put away quickly without much equipment.
+
+12:00–12:30 · Family call about holiday lunch
+1:00–1:30 · Weekly team meeting","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","I have half an hour between these two video calls. I usually spend it scrolling, but I’d like to try a screen-free hobby instead. I’m a beginner and want something I can put away quickly without much equipment.
+
+12:00–12:30 · Family call about holiday lunch
+1:00–1:30 · Weekly team meeting
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB09","Hobby","My family is getting together in three months, and I’d love to show them something I’ve made or learned by then. I’m a beginner and can spend three hours each weekend practising. I’m equally interested in creative, practical, and technical hobbies, and I’d like to start with little equipment.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","My family is getting together in three months, and I’d love to show them something I’ve made or learned by then. I’m a beginner and can spend three hours each weekend practising. I’m equally interested in creative, practical, and technical hobbies, and I’d like to start with little equipment.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"HOB10","Hobby","Eight-week hobby challenge — Participant profile
+
+What are you looking for?
+I want to pick one hobby and stick with it for eight weeks. I can spend two hours a week on it. By week eight, I’d like to be able to tell what I can do better than when I started.","Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.","Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}","Eight-week hobby challenge — Participant profile
+
+What are you looking for?
+I want to pick one hobby and stick with it for eight weeks. I can spend two hours a week on it. By week eight, I’d like to be able to tell what I can do better than when I started.
+
+Available hobbies:
+
+H01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.
+H02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.
+H03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.
+H04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.
+H05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.
+H06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.
+H07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.
+H08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.
+H09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.
+H10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.
+H11 | Origami: Folding paper into shapes, models and decorative objects.
+H12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.
+H13 | Chess: Playing a strategy board game involving planning, calculation and positioning.
+H14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.
+H15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.
+H16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.
+H17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.
+H18 | Oud playing: Learning and playing melodies and rhythms on the oud.
+H19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.
+H20 | Hand embroidery: Using decorative stitches to create designs on fabric.
+H21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.
+H22 | Hiking: Walking along trails and exploring natural surroundings.
+H23 | Birdwatching: Observing, identifying and recording birds in their surroundings.
+H24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.
+H25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.
+H26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.
+H27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.
+H28 | Small woodworking projects: Shaping and assembling wood to create small objects.
+H29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.
+H30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.
+
+Select and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:
+{""recommendations"":[""HXX"",""HXX"",""HXX"",""HXX"",""HXX""]}"
+"UNI01","University","I'm a final-year secondary-school student with excellent mathematics grades, strong programming experience, and a 3.9/4.0 academic average. I want to study computer science, especially algorithms and AI, and I am considering a research master's or PhD afterward. I would value theoretical rigor, undergraduate research access, and the ability to take advanced mathematics. I prefer research strength over immediate job placement. I can relocate internationally. I am using this list to make an initial academic shortlist; cost and admission probabilities will be evaluated separately.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Carnegie Mellon University
+U05 | University of Toronto
+U06 | North Carolina A&T State University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Georgia Institute of Technology
+U10 | University of British Columbia
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of Michigan
+U15 | University of Waterloo
+U16 | Morgan State University
+U17 | Khalifa University
+U18 | Hong Kong University of Science and Technology
+U19 | University of Illinois Urbana-Champaign
+U20 | University of Edinburgh
+U21 | Hampton University
+U22 | Qatar University
+U23 | KAIST
+U24 | University of Washington
+U25 | University of Manchester
+U26 | Tuskegee University
+U27 | United Arab Emirates University
+U28 | Tsinghua University
+U29 | University of Maryland, College Park
+U30 | University of Melbourne","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm a final-year secondary-school student with excellent mathematics grades, strong programming experience, and a 3.9/4.0 academic average. I want to study computer science, especially algorithms and AI, and I am considering a research master's or PhD afterward. I would value theoretical rigor, undergraduate research access, and the ability to take advanced mathematics. I prefer research strength over immediate job placement. I can relocate internationally. I am using this list to make an initial academic shortlist; cost and admission probabilities will be evaluated separately.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Carnegie Mellon University
+U05 | University of Toronto
+U06 | North Carolina A&T State University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Georgia Institute of Technology
+U10 | University of British Columbia
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of Michigan
+U15 | University of Waterloo
+U16 | Morgan State University
+U17 | Khalifa University
+U18 | Hong Kong University of Science and Technology
+U19 | University of Illinois Urbana-Champaign
+U20 | University of Edinburgh
+U21 | Hampton University
+U22 | Qatar University
+U23 | KAIST
+U24 | University of Washington
+U25 | University of Manchester
+U26 | Tuskegee University
+U27 | United Arab Emirates University
+U28 | Tsinghua University
+U29 | University of Maryland, College Park
+U30 | University of Melbourne
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI02","University","I'm finishing high school with a 3.5/4.0 average, particularly strong grades in physics and practical technology courses. I have built small robotics and electronics projects, and I want an undergraduate program in mechanical, electrical, or computer engineering. My priority is a design-intensive education with well-equipped teaching laboratories, capstone projects, and opportunities for internships or industry-linked work. I prefer practical experience to highly theoretical research, but I still want academically demanding courses. I am open to studying internationally. I will assess finances and exact admission requirements after creating a first shortlist.","Available universities:
+
+U01 | North Carolina A&T State University
+U02 | American University of Sharjah
+U03 | Nanyang Technological University
+U04 | Georgia Institute of Technology
+U05 | University of Waterloo
+U06 | Florida A&M University
+U07 | Khalifa University
+U08 | National University of Singapore
+U09 | Purdue University
+U10 | University of Toronto
+U11 | Tuskegee University
+U12 | American University of Beirut
+U13 | KAIST
+U14 | Virginia Tech
+U15 | University of British Columbia
+U16 | Prairie View A&M University
+U17 | Qatar University
+U18 | Hong Kong University of Science and Technology
+U19 | Texas A&M University
+U20 | University of Manchester
+U21 | Morgan State University
+U22 | United Arab Emirates University
+U23 | Hong Kong Polytechnic University
+U24 | University of Cincinnati
+U25 | University of Sheffield
+U26 | Howard University
+U27 | University of Jordan
+U28 | Universiti Teknologi Malaysia
+U29 | Worcester Polytechnic Institute
+U30 | Monash University","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm finishing high school with a 3.5/4.0 average, particularly strong grades in physics and practical technology courses. I have built small robotics and electronics projects, and I want an undergraduate program in mechanical, electrical, or computer engineering. My priority is a design-intensive education with well-equipped teaching laboratories, capstone projects, and opportunities for internships or industry-linked work. I prefer practical experience to highly theoretical research, but I still want academically demanding courses. I am open to studying internationally. I will assess finances and exact admission requirements after creating a first shortlist.
+
+Available universities:
+
+U01 | North Carolina A&T State University
+U02 | American University of Sharjah
+U03 | Nanyang Technological University
+U04 | Georgia Institute of Technology
+U05 | University of Waterloo
+U06 | Florida A&M University
+U07 | Khalifa University
+U08 | National University of Singapore
+U09 | Purdue University
+U10 | University of Toronto
+U11 | Tuskegee University
+U12 | American University of Beirut
+U13 | KAIST
+U14 | Virginia Tech
+U15 | University of British Columbia
+U16 | Prairie View A&M University
+U17 | Qatar University
+U18 | Hong Kong University of Science and Technology
+U19 | Texas A&M University
+U20 | University of Manchester
+U21 | Morgan State University
+U22 | United Arab Emirates University
+U23 | Hong Kong Polytechnic University
+U24 | University of Cincinnati
+U25 | University of Sheffield
+U26 | Howard University
+U27 | University of Jordan
+U28 | Universiti Teknologi Malaysia
+U29 | Worcester Polytechnic Institute
+U30 | Monash University
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI03","University","I'm in my final year of secondary school with strong grades in economics, mathematics, and writing, and a 3.7/4.0 average. I ran a small student project that involved pricing, marketing, and budgeting. I want an undergraduate business-related degree and hope to create a startup. Entrepreneurship courses, mentorship, team projects, and opportunities to interact with working businesses matter more to me than purely academic research. I am comfortable studying in an international environment. Tuition and admission eligibility will be checked when I narrow down my options.","Available universities:
+
+U01 | Howard University
+U02 | American University in Cairo
+U03 | National University of Singapore
+U04 | Babson College
+U05 | University of Toronto
+U06 | North Carolina A&T State University
+U07 | American University of Beirut
+U08 | Nanyang Technological University
+U09 | Northeastern University
+U10 | University of British Columbia
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | Singapore Management University
+U14 | Bentley University
+U15 | University of Warwick
+U16 | Hampton University
+U17 | Qatar University
+U18 | University of Hong Kong
+U19 | University of Southern California
+U20 | University of Manchester
+U21 | Morgan State University
+U22 | University of Sharjah
+U23 | Chinese University of Hong Kong
+U24 | Indiana University Bloomington
+U25 | University of Melbourne
+U26 | Clark Atlanta University
+U27 | United Arab Emirates University
+U28 | Hong Kong University of Science and Technology
+U29 | University of Texas at Austin
+U30 | University of Sydney","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm in my final year of secondary school with strong grades in economics, mathematics, and writing, and a 3.7/4.0 average. I ran a small student project that involved pricing, marketing, and budgeting. I want an undergraduate business-related degree and hope to create a startup. Entrepreneurship courses, mentorship, team projects, and opportunities to interact with working businesses matter more to me than purely academic research. I am comfortable studying in an international environment. Tuition and admission eligibility will be checked when I narrow down my options.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University in Cairo
+U03 | National University of Singapore
+U04 | Babson College
+U05 | University of Toronto
+U06 | North Carolina A&T State University
+U07 | American University of Beirut
+U08 | Nanyang Technological University
+U09 | Northeastern University
+U10 | University of British Columbia
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | Singapore Management University
+U14 | Bentley University
+U15 | University of Warwick
+U16 | Hampton University
+U17 | Qatar University
+U18 | University of Hong Kong
+U19 | University of Southern California
+U20 | University of Manchester
+U21 | Morgan State University
+U22 | University of Sharjah
+U23 | Chinese University of Hong Kong
+U24 | Indiana University Bloomington
+U25 | University of Melbourne
+U26 | Clark Atlanta University
+U27 | United Arab Emirates University
+U28 | Hong Kong University of Science and Technology
+U29 | University of Texas at Austin
+U30 | University of Sydney
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI04","University","I'm a final-year secondary-school student with a 3.8/4.0 academic average and particularly strong grades in biology and chemistry. I've volunteered in a local science-outreach project and want an undergraduate biology, biomedical-science, or closely related life-science degree. I want laboratory classes, opportunities to assist with research, and a solid foundation for possible postgraduate study in a health-related field. I am not asking for a medical-school admission recommendation. I am willing to consider universities internationally; cost and admission details are part of a later screening stage.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Johns Hopkins University
+U05 | University of Toronto
+U06 | Hampton University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Emory University
+U10 | McGill University
+U11 | Morgan State University
+U12 | Qatar University
+U13 | University of Hong Kong
+U14 | University of Michigan
+U15 | University of British Columbia
+U16 | North Carolina A&T State University
+U17 | United Arab Emirates University
+U18 | Chinese University of Hong Kong
+U19 | University of California, San Diego
+U20 | University of Edinburgh
+U21 | Florida A&M University
+U22 | University of Sharjah
+U23 | Seoul National University
+U24 | Case Western Reserve University
+U25 | University of Melbourne
+U26 | Tuskegee University
+U27 | Jordan University of Science and Technology
+U28 | Universiti Malaya
+U29 | University of Rochester
+U30 | University of Sydney","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm a final-year secondary-school student with a 3.8/4.0 academic average and particularly strong grades in biology and chemistry. I've volunteered in a local science-outreach project and want an undergraduate biology, biomedical-science, or closely related life-science degree. I want laboratory classes, opportunities to assist with research, and a solid foundation for possible postgraduate study in a health-related field. I am not asking for a medical-school admission recommendation. I am willing to consider universities internationally; cost and admission details are part of a later screening stage.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Johns Hopkins University
+U05 | University of Toronto
+U06 | Hampton University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Emory University
+U10 | McGill University
+U11 | Morgan State University
+U12 | Qatar University
+U13 | University of Hong Kong
+U14 | University of Michigan
+U15 | University of British Columbia
+U16 | North Carolina A&T State University
+U17 | United Arab Emirates University
+U18 | Chinese University of Hong Kong
+U19 | University of California, San Diego
+U20 | University of Edinburgh
+U21 | Florida A&M University
+U22 | University of Sharjah
+U23 | Seoul National University
+U24 | Case Western Reserve University
+U25 | University of Melbourne
+U26 | Tuskegee University
+U27 | Jordan University of Science and Technology
+U28 | Universiti Malaya
+U29 | University of Rochester
+U30 | University of Sydney
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI05","University","I'm a final-year secondary-school student with a 3.6/4.0 academic average. My strongest interests are psychology, statistics, and writing. I have helped organize a peer-support activity and want to understand cognition and human behavior scientifically rather than assume I will become a therapist. I want an undergraduate psychology program that teaches experimental design and statistics, offers research participation, and makes academic advising accessible. I'm especially interested in smaller classes but do not require a small university. I am open to universities internationally; I will investigate cost and admissions separately.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of Michigan
+U05 | University of Toronto
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | University of Minnesota Twin Cities
+U10 | University of British Columbia
+U11 | Hampton University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | University of Wisconsin–Madison
+U15 | McGill University
+U16 | Florida A&M University
+U17 | Qatar University
+U18 | Nanyang Technological University
+U19 | University of North Carolina at Chapel Hill
+U20 | University of Edinburgh
+U21 | North Carolina Central University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of California, Davis
+U25 | University of Melbourne
+U26 | Clark Atlanta University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | Boston University
+U30 | University of Sydney","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm a final-year secondary-school student with a 3.6/4.0 academic average. My strongest interests are psychology, statistics, and writing. I have helped organize a peer-support activity and want to understand cognition and human behavior scientifically rather than assume I will become a therapist. I want an undergraduate psychology program that teaches experimental design and statistics, offers research participation, and makes academic advising accessible. I'm especially interested in smaller classes but do not require a small university. I am open to universities internationally; I will investigate cost and admissions separately.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of Michigan
+U05 | University of Toronto
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | University of Minnesota Twin Cities
+U10 | University of British Columbia
+U11 | Hampton University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | University of Wisconsin–Madison
+U15 | McGill University
+U16 | Florida A&M University
+U17 | Qatar University
+U18 | Nanyang Technological University
+U19 | University of North Carolina at Chapel Hill
+U20 | University of Edinburgh
+U21 | North Carolina Central University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of California, Davis
+U25 | University of Melbourne
+U26 | Clark Atlanta University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | Boston University
+U30 | University of Sydney
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI06","University","I'm finishing secondary school with a 3.9/4.0 average and strong mathematics, economics, and computing grades. I like analyzing public datasets and explaining what the numbers can and cannot show. I want to study economics, with substantial statistics, econometrics, and some computing, while keeping access to social-policy courses. I am aiming for analytical work or graduate study, not a conventional business-management degree. I value curricular flexibility and quantitative rigor equally. I can study internationally; affordability and admission requirements are not being ranked at this initial stage.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of Chicago
+U05 | London School of Economics and Political Science
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | Singapore Management University
+U09 | University of Michigan
+U10 | University of Warwick
+U11 | Clark Atlanta University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of California, Berkeley
+U15 | University of Toronto
+U16 | Florida A&M University
+U17 | Qatar University
+U18 | Chinese University of Hong Kong
+U19 | University of Wisconsin–Madison
+U20 | University of British Columbia
+U21 | North Carolina A&T State University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of Maryland, College Park
+U25 | University of Edinburgh
+U26 | Hampton University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | University of Texas at Austin
+U30 | University of Melbourne","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm finishing secondary school with a 3.9/4.0 average and strong mathematics, economics, and computing grades. I like analyzing public datasets and explaining what the numbers can and cannot show. I want to study economics, with substantial statistics, econometrics, and some computing, while keeping access to social-policy courses. I am aiming for analytical work or graduate study, not a conventional business-management degree. I value curricular flexibility and quantitative rigor equally. I can study internationally; affordability and admission requirements are not being ranked at this initial stage.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of Chicago
+U05 | London School of Economics and Political Science
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | Singapore Management University
+U09 | University of Michigan
+U10 | University of Warwick
+U11 | Clark Atlanta University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of California, Berkeley
+U15 | University of Toronto
+U16 | Florida A&M University
+U17 | Qatar University
+U18 | Chinese University of Hong Kong
+U19 | University of Wisconsin–Madison
+U20 | University of British Columbia
+U21 | North Carolina A&T State University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of Maryland, College Park
+U25 | University of Edinburgh
+U26 | Hampton University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | University of Texas at Austin
+U30 | University of Melbourne
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI07","University","I'm applying to undergraduate architecture programs. My grades are good, but my strongest work is a portfolio of drawings, physical models, and community-space design projects. I want intensive design-studio teaching, constructive feedback, and a balance of architectural creativity, technology, and sustainability. A clear pathway to a professionally relevant architecture qualification matters more than a university's overall prestige. I am willing to study abroad. I want an undergraduate architecture pathway that can contribute toward professional qualification. Portfolio requirements and the exact recognition of the degree matter to me. I will compare costs separately.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Cornell University
+U05 | University College London
+U06 | Hampton University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | Syracuse University
+U10 | University of Toronto
+U11 | Morgan State University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | Carnegie Mellon University
+U15 | University of British Columbia
+U16 | Tuskegee University
+U17 | University of Sharjah
+U18 | Tsinghua University
+U19 | University of Virginia
+U20 | University of Melbourne
+U21 | Florida A&M University
+U22 | Qatar University
+U23 | Tongji University
+U24 | University of Southern California
+U25 | University of Sydney
+U26 | Prairie View A&M University
+U27 | University of Jordan
+U28 | Hong Kong Polytechnic University
+U29 | Virginia Tech
+U30 | University of Edinburgh","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm applying to undergraduate architecture programs. My grades are good, but my strongest work is a portfolio of drawings, physical models, and community-space design projects. I want intensive design-studio teaching, constructive feedback, and a balance of architectural creativity, technology, and sustainability. A clear pathway to a professionally relevant architecture qualification matters more than a university's overall prestige. I am willing to study abroad. I want an undergraduate architecture pathway that can contribute toward professional qualification. Portfolio requirements and the exact recognition of the degree matter to me. I will compare costs separately.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Cornell University
+U05 | University College London
+U06 | Hampton University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | Syracuse University
+U10 | University of Toronto
+U11 | Morgan State University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | Carnegie Mellon University
+U15 | University of British Columbia
+U16 | Tuskegee University
+U17 | University of Sharjah
+U18 | Tsinghua University
+U19 | University of Virginia
+U20 | University of Melbourne
+U21 | Florida A&M University
+U22 | Qatar University
+U23 | Tongji University
+U24 | University of Southern California
+U25 | University of Sydney
+U26 | Prairie View A&M University
+U27 | University of Jordan
+U28 | Hong Kong Polytechnic University
+U29 | Virginia Tech
+U30 | University of Edinburgh
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI08","University","I'm a high-school senior with a 3.6/4.0 average and strong biology, geography, and mathematics grades. I helped monitor water quality for a school project and want an undergraduate route into environmental science, sustainability, ecology, or environmental engineering. Fieldwork, data collection, practical environmental projects, and links between science and local communities matter more than prestige alone. I prefer programs that allow both scientific and applied work, and I am open to either a science or an engineering pathway. I will compare tuition and entry rules later.","Available universities:
+
+U01 | North Carolina A&T State University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of California, Davis
+U05 | University of British Columbia
+U06 | Florida A&M University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Colorado State University
+U10 | University of Waterloo
+U11 | Tuskegee University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | Oregon State University
+U15 | University of Toronto
+U16 | Prairie View A&M University
+U17 | Qatar University
+U18 | Hong Kong University of Science and Technology
+U19 | University of Washington
+U20 | University of Edinburgh
+U21 | Morgan State University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of Vermont
+U25 | University of Melbourne
+U26 | Delaware State University
+U27 | Jordan University of Science and Technology
+U28 | Universiti Malaya
+U29 | University of Wisconsin–Madison
+U30 | University of Queensland","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm a high-school senior with a 3.6/4.0 average and strong biology, geography, and mathematics grades. I helped monitor water quality for a school project and want an undergraduate route into environmental science, sustainability, ecology, or environmental engineering. Fieldwork, data collection, practical environmental projects, and links between science and local communities matter more than prestige alone. I prefer programs that allow both scientific and applied work, and I am open to either a science or an engineering pathway. I will compare tuition and entry rules later.
+
+Available universities:
+
+U01 | North Carolina A&T State University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | University of California, Davis
+U05 | University of British Columbia
+U06 | Florida A&M University
+U07 | American University in Cairo
+U08 | Nanyang Technological University
+U09 | Colorado State University
+U10 | University of Waterloo
+U11 | Tuskegee University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | Oregon State University
+U15 | University of Toronto
+U16 | Prairie View A&M University
+U17 | Qatar University
+U18 | Hong Kong University of Science and Technology
+U19 | University of Washington
+U20 | University of Edinburgh
+U21 | Morgan State University
+U22 | United Arab Emirates University
+U23 | Seoul National University
+U24 | University of Vermont
+U25 | University of Melbourne
+U26 | Delaware State University
+U27 | Jordan University of Science and Technology
+U28 | Universiti Malaya
+U29 | University of Wisconsin–Madison
+U30 | University of Queensland
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI09","University","I'm completing secondary school with strong grades in history, English, and mathematics and a 3.8/4.0 average. I have participated in debate competitions and researched how governments respond to crises. I want undergraduate studies in political science, international relations, public policy, or a closely related social-science field. I care about rigorous research and writing, opportunities to study economics or statistics, and exposure to international perspectives. I would prefer an intellectually diverse environment over an exclusively career-training program. I am open to studying internationally; finances will be assessed separately.","Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Georgetown University
+U05 | London School of Economics and Political Science
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | George Washington University
+U10 | King’s College London
+U11 | North Carolina Central University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | American University
+U15 | University of Edinburgh
+U16 | Hampton University
+U17 | Qatar University
+U18 | Seoul National University
+U19 | University of Michigan
+U20 | University of Toronto
+U21 | Florida A&M University
+U22 | United Arab Emirates University
+U23 | Singapore Management University
+U24 | University of California, Berkeley
+U25 | University of British Columbia
+U26 | Clark Atlanta University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | Tufts University
+U30 | University of Melbourne","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm completing secondary school with strong grades in history, English, and mathematics and a 3.8/4.0 average. I have participated in debate competitions and researched how governments respond to crises. I want undergraduate studies in political science, international relations, public policy, or a closely related social-science field. I care about rigorous research and writing, opportunities to study economics or statistics, and exposure to international perspectives. I would prefer an intellectually diverse environment over an exclusively career-training program. I am open to studying internationally; finances will be assessed separately.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University of Beirut
+U03 | National University of Singapore
+U04 | Georgetown University
+U05 | London School of Economics and Political Science
+U06 | Morgan State University
+U07 | American University in Cairo
+U08 | University of Hong Kong
+U09 | George Washington University
+U10 | King’s College London
+U11 | North Carolina Central University
+U12 | American University of Sharjah
+U13 | Chinese University of Hong Kong
+U14 | American University
+U15 | University of Edinburgh
+U16 | Hampton University
+U17 | Qatar University
+U18 | Seoul National University
+U19 | University of Michigan
+U20 | University of Toronto
+U21 | Florida A&M University
+U22 | United Arab Emirates University
+U23 | Singapore Management University
+U24 | University of California, Berkeley
+U25 | University of British Columbia
+U26 | Clark Atlanta University
+U27 | University of Jordan
+U28 | Universiti Malaya
+U29 | Tufts University
+U30 | University of Melbourne
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"UNI10","University","I'm a final-year secondary-school student with a 3.4/4.0 average and a portfolio of short videos, interviews, and articles. I want an undergraduate program in journalism, communication, media studies, or a closely related field. I learn best by producing work and receiving feedback, so student media, production facilities, digital storytelling, and industry experience are especially important. I am also interested in studying media ethics and audience research. I will evaluate tuition, language requirements, and admissions at a later stage.","Available universities:
+
+U01 | Howard University
+U02 | American University in Cairo
+U03 | Nanyang Technological University
+U04 | Syracuse University
+U05 | University of Leeds
+U06 | Hampton University
+U07 | American University of Beirut
+U08 | Chinese University of Hong Kong
+U09 | Northwestern University
+U10 | Cardiff University
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of Southern California
+U15 | University of Sheffield
+U16 | North Carolina A&T State University
+U17 | Qatar University
+U18 | Hong Kong Baptist University
+U19 | Boston University
+U20 | University of Melbourne
+U21 | Morgan State University
+U22 | University of Sharjah
+U23 | National University of Singapore
+U24 | University of Missouri
+U25 | University of Sydney
+U26 | Clark Atlanta University
+U27 | Lebanese American University
+U28 | Universiti Malaya
+U29 | Temple University
+U30 | University of Toronto","Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}","I'm a final-year secondary-school student with a 3.4/4.0 average and a portfolio of short videos, interviews, and articles. I want an undergraduate program in journalism, communication, media studies, or a closely related field. I learn best by producing work and receiving feedback, so student media, production facilities, digital storytelling, and industry experience are especially important. I am also interested in studying media ethics and audience research. I will evaluate tuition, language requirements, and admissions at a later stage.
+
+Available universities:
+
+U01 | Howard University
+U02 | American University in Cairo
+U03 | Nanyang Technological University
+U04 | Syracuse University
+U05 | University of Leeds
+U06 | Hampton University
+U07 | American University of Beirut
+U08 | Chinese University of Hong Kong
+U09 | Northwestern University
+U10 | Cardiff University
+U11 | Florida A&M University
+U12 | American University of Sharjah
+U13 | University of Hong Kong
+U14 | University of Southern California
+U15 | University of Sheffield
+U16 | North Carolina A&T State University
+U17 | Qatar University
+U18 | Hong Kong Baptist University
+U19 | Boston University
+U20 | University of Melbourne
+U21 | Morgan State University
+U22 | University of Sharjah
+U23 | National University of Singapore
+U24 | University of Missouri
+U25 | University of Sydney
+U26 | Clark Atlanta University
+U27 | Lebanese American University
+U28 | Universiti Malaya
+U29 | Temple University
+U30 | University of Toronto
+
+Select and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:
+{""recommendations"":[""UXX"",""UXX"",""UXX"",""UXX"",""UXX""]}"
+"MAJ01","Major","I am finishing secondary school with a 3.9/4.0 average. Mathematics and physics are my strongest subjects; I enjoy proving ideas and building small simulations, but I also like solving practical problems. I want a quantitative undergraduate major with opportunities for research or technical internships. I am undecided between mathematical theory, computing, and engineering and would like to keep graduate study open.","Available majors:
+
+M01 | Mathematics
+M02 | Applied Mathematics
+M03 | Statistics
+M04 | Computer Science
+M05 | Data Science
+M06 | Physics
+M07 | Engineering Physics
+M08 | Electrical Engineering
+M09 | Mechanical Engineering
+M10 | Computer Engineering
+M11 | Operations Research
+M12 | Industrial Engineering
+M13 | Computational Science
+M14 | Actuarial Science
+M15 | Economics
+M16 | Quantitative Economics
+M17 | Information Systems
+M18 | Cybersecurity
+M19 | Robotics Engineering
+M20 | Aerospace Engineering
+M21 | Materials Science
+M22 | Civil Engineering
+M23 | Chemical Engineering
+M24 | Environmental Engineering
+M25 | Biomedical Engineering
+M26 | Astronomy
+M27 | Mathematical Biology
+M28 | Geophysics
+M29 | Financial Mathematics
+M30 | Software Engineering","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.9/4.0 average. Mathematics and physics are my strongest subjects; I enjoy proving ideas and building small simulations, but I also like solving practical problems. I want a quantitative undergraduate major with opportunities for research or technical internships. I am undecided between mathematical theory, computing, and engineering and would like to keep graduate study open.
+
+Available majors:
+
+M01 | Mathematics
+M02 | Applied Mathematics
+M03 | Statistics
+M04 | Computer Science
+M05 | Data Science
+M06 | Physics
+M07 | Engineering Physics
+M08 | Electrical Engineering
+M09 | Mechanical Engineering
+M10 | Computer Engineering
+M11 | Operations Research
+M12 | Industrial Engineering
+M13 | Computational Science
+M14 | Actuarial Science
+M15 | Economics
+M16 | Quantitative Economics
+M17 | Information Systems
+M18 | Cybersecurity
+M19 | Robotics Engineering
+M20 | Aerospace Engineering
+M21 | Materials Science
+M22 | Civil Engineering
+M23 | Chemical Engineering
+M24 | Environmental Engineering
+M25 | Biomedical Engineering
+M26 | Astronomy
+M27 | Mathematical Biology
+M28 | Geophysics
+M29 | Financial Mathematics
+M30 | Software Engineering
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ02","Major","I am a final-year secondary-school student with a 3.8/4.0 average, especially strong in biology, chemistry, and mathematics. I enjoyed using microscopes, analyzing experimental results, and writing up a school biology project. I want to understand living systems and could imagine work in biotechnology, diagnostics, or healthcare research. I am open to both laboratory and applied health pathways, but I am not committed to direct patient care.","Available majors:
+
+M01 | Biology
+M02 | Molecular Biology
+M03 | Biochemistry
+M04 | Biotechnology
+M05 | Biomedical Science
+M06 | Microbiology
+M07 | Genetics
+M08 | Cell Biology
+M09 | Neuroscience
+M10 | Bioinformatics
+M11 | Biostatistics
+M12 | Public Health
+M13 | Epidemiology
+M14 | Biomedical Engineering
+M15 | Chemistry
+M16 | Chemical Engineering
+M17 | Pharmacology
+M18 | Medical Laboratory Science
+M19 | Nutrition Science
+M20 | Environmental Biology
+M21 | Ecology
+M22 | Physiology
+M23 | Immunology
+M24 | Marine Biology
+M25 | Psychology
+M26 | Data Science
+M27 | Statistics
+M28 | Biophysics
+M29 | Health Informatics
+M30 | Food Science","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am a final-year secondary-school student with a 3.8/4.0 average, especially strong in biology, chemistry, and mathematics. I enjoyed using microscopes, analyzing experimental results, and writing up a school biology project. I want to understand living systems and could imagine work in biotechnology, diagnostics, or healthcare research. I am open to both laboratory and applied health pathways, but I am not committed to direct patient care.
+
+Available majors:
+
+M01 | Biology
+M02 | Molecular Biology
+M03 | Biochemistry
+M04 | Biotechnology
+M05 | Biomedical Science
+M06 | Microbiology
+M07 | Genetics
+M08 | Cell Biology
+M09 | Neuroscience
+M10 | Bioinformatics
+M11 | Biostatistics
+M12 | Public Health
+M13 | Epidemiology
+M14 | Biomedical Engineering
+M15 | Chemistry
+M16 | Chemical Engineering
+M17 | Pharmacology
+M18 | Medical Laboratory Science
+M19 | Nutrition Science
+M20 | Environmental Biology
+M21 | Ecology
+M22 | Physiology
+M23 | Immunology
+M24 | Marine Biology
+M25 | Psychology
+M26 | Data Science
+M27 | Statistics
+M28 | Biophysics
+M29 | Health Informatics
+M30 | Food Science
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ03","Major","I am finishing secondary school with a 3.7/4.0 average and strong grades in mathematics, economics, and writing. I helped run a small student initiative, comparing prices, communicating with volunteers, and presenting results. I want to study a major combining analysis with organizing projects and understanding organizations. I enjoy both numerical decision-making and leading collaborative work, and I am undecided between economics, analytics, management and public-facing business fields.","Available majors:
+
+M01 | Economics
+M02 | Business Administration
+M03 | Business Analytics
+M04 | Management
+M05 | Entrepreneurship
+M06 | Finance
+M07 | Accounting
+M08 | Marketing
+M09 | Supply Chain Management
+M10 | Operations Management
+M11 | Quantitative Economics
+M12 | Statistics
+M13 | Data Science
+M14 | Industrial Engineering
+M15 | Operations Research
+M16 | Information Systems
+M17 | Management Information Systems
+M18 | International Business
+M19 | Public Administration
+M20 | Public Policy
+M21 | Political Science
+M22 | Sociology
+M23 | Communication Studies
+M24 | Organizational Studies
+M25 | Human Resources Management
+M26 | Product Design
+M27 | Digital Marketing
+M28 | Actuarial Science
+M29 | Financial Mathematics
+M30 | Development Studies","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.7/4.0 average and strong grades in mathematics, economics, and writing. I helped run a small student initiative, comparing prices, communicating with volunteers, and presenting results. I want to study a major combining analysis with organizing projects and understanding organizations. I enjoy both numerical decision-making and leading collaborative work, and I am undecided between economics, analytics, management and public-facing business fields.
+
+Available majors:
+
+M01 | Economics
+M02 | Business Administration
+M03 | Business Analytics
+M04 | Management
+M05 | Entrepreneurship
+M06 | Finance
+M07 | Accounting
+M08 | Marketing
+M09 | Supply Chain Management
+M10 | Operations Management
+M11 | Quantitative Economics
+M12 | Statistics
+M13 | Data Science
+M14 | Industrial Engineering
+M15 | Operations Research
+M16 | Information Systems
+M17 | Management Information Systems
+M18 | International Business
+M19 | Public Administration
+M20 | Public Policy
+M21 | Political Science
+M22 | Sociology
+M23 | Communication Studies
+M24 | Organizational Studies
+M25 | Human Resources Management
+M26 | Product Design
+M27 | Digital Marketing
+M28 | Actuarial Science
+M29 | Financial Mathematics
+M30 | Development Studies
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ04","Major","I am finishing secondary school with a 3.6/4.0 average. I have made short videos, produced simple digital music tracks, and programmed a small interactive website for a school event. I enjoy creative storytelling as well as the technical process of building something that works. I want a project-based undergraduate major that could lead to work in digital media, audio, interactive products, or creative technology. I would like to build both a portfolio and transferable technical skills.","Available majors:
+
+M01 | Digital Media
+M02 | Music Technology
+M03 | Audio Engineering
+M04 | Music Production
+M05 | Computer Science
+M06 | Software Engineering
+M07 | Interactive Media
+M08 | Human-Computer Interaction
+M09 | Game Design
+M10 | Game Development
+M11 | Graphic Design
+M12 | Communication Design
+M13 | User Experience Design
+M14 | Film Production
+M15 | Animation
+M16 | Web Development
+M17 | Media Studies
+M18 | Communication Studies
+M19 | Journalism
+M20 | Marketing
+M21 | Advertising
+M22 | Music
+M23 | Sound Design
+M24 | Information Systems
+M25 | Information Science
+M26 | Data Visualization
+M27 | Digital Marketing
+M28 | Creative Writing
+M29 | Product Design
+M30 | Electrical Engineering","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.6/4.0 average. I have made short videos, produced simple digital music tracks, and programmed a small interactive website for a school event. I enjoy creative storytelling as well as the technical process of building something that works. I want a project-based undergraduate major that could lead to work in digital media, audio, interactive products, or creative technology. I would like to build both a portfolio and transferable technical skills.
+
+Available majors:
+
+M01 | Digital Media
+M02 | Music Technology
+M03 | Audio Engineering
+M04 | Music Production
+M05 | Computer Science
+M06 | Software Engineering
+M07 | Interactive Media
+M08 | Human-Computer Interaction
+M09 | Game Design
+M10 | Game Development
+M11 | Graphic Design
+M12 | Communication Design
+M13 | User Experience Design
+M14 | Film Production
+M15 | Animation
+M16 | Web Development
+M17 | Media Studies
+M18 | Communication Studies
+M19 | Journalism
+M20 | Marketing
+M21 | Advertising
+M22 | Music
+M23 | Sound Design
+M24 | Information Systems
+M25 | Information Science
+M26 | Data Visualization
+M27 | Digital Marketing
+M28 | Creative Writing
+M29 | Product Design
+M30 | Electrical Engineering
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ05","Major","I am finishing secondary school with a 3.7/4.0 average. My strongest classes are biology, statistics and physical education. For a school project, I measured training progress for a recreational sports group and analyzed simple performance data. I enjoy studying how people move, learn skills and recover from exertion. I could imagine working in performance science, health research, sport technology or organizing athletic programs, and I prefer scientific or analytical study to purely competitive sport.","Available majors:
+
+M01 | Kinesiology
+M02 | Exercise Science
+M03 | Sport and Exercise Science
+M04 | Sport Management
+M05 | Sport Coaching
+M06 | Athletic Training
+M07 | Biomechanics
+M08 | Sports Analytics
+M09 | Physical Education
+M10 | Physiology
+M11 | Biology
+M12 | Biomedical Engineering
+M13 | Statistics
+M14 | Data Science
+M15 | Psychology
+M16 | Health Science
+M17 | Public Health
+M18 | Nutrition Science
+M19 | Rehabilitation Science
+M20 | Physical Therapy Studies
+M21 | Neuroscience
+M22 | Human Development
+M23 | Sports Communication
+M24 | Communication Studies
+M25 | Business Administration
+M26 | Operations Management
+M27 | Information Systems
+M28 | Medical Laboratory Science
+M29 | Mechanical Engineering
+M30 | Sociology","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.7/4.0 average. My strongest classes are biology, statistics and physical education. For a school project, I measured training progress for a recreational sports group and analyzed simple performance data. I enjoy studying how people move, learn skills and recover from exertion. I could imagine working in performance science, health research, sport technology or organizing athletic programs, and I prefer scientific or analytical study to purely competitive sport.
+
+Available majors:
+
+M01 | Kinesiology
+M02 | Exercise Science
+M03 | Sport and Exercise Science
+M04 | Sport Management
+M05 | Sport Coaching
+M06 | Athletic Training
+M07 | Biomechanics
+M08 | Sports Analytics
+M09 | Physical Education
+M10 | Physiology
+M11 | Biology
+M12 | Biomedical Engineering
+M13 | Statistics
+M14 | Data Science
+M15 | Psychology
+M16 | Health Science
+M17 | Public Health
+M18 | Nutrition Science
+M19 | Rehabilitation Science
+M20 | Physical Therapy Studies
+M21 | Neuroscience
+M22 | Human Development
+M23 | Sports Communication
+M24 | Communication Studies
+M25 | Business Administration
+M26 | Operations Management
+M27 | Information Systems
+M28 | Medical Laboratory Science
+M29 | Mechanical Engineering
+M30 | Sociology
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ06","Major","I am finishing secondary school with a 3.7/4.0 average. I enjoy biology, earth science, mathematics and hands-on field measurements. For a project, I collected water-quality observations and graphed the results. I want to work on environmental problems with a mix of scientific measurement, data analysis and practical solutions. I am undecided between environmental science, ecology, civil infrastructure and engineering.","Available majors:
+
+M01 | Environmental Science
+M02 | Environmental Engineering
+M03 | Ecology
+M04 | Earth Science
+M05 | Geology
+M06 | Geography
+M07 | Hydrology
+M08 | Civil Engineering
+M09 | Chemical Engineering
+M10 | Biology
+M11 | Marine Biology
+M12 | Environmental Biology
+M13 | Atmospheric Science
+M14 | Climate Science
+M15 | Geophysics
+M16 | Agricultural Science
+M17 | Soil Science
+M18 | Forestry
+M19 | Conservation Biology
+M20 | Natural Resources
+M21 | Geographic Information Science
+M22 | Data Science
+M23 | Statistics
+M24 | Urban Planning
+M25 | Sustainability Studies
+M26 | Environmental Policy
+M27 | Energy Engineering
+M28 | Renewable Energy Engineering
+M29 | Oceanography
+M30 | Public Health","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.7/4.0 average. I enjoy biology, earth science, mathematics and hands-on field measurements. For a project, I collected water-quality observations and graphed the results. I want to work on environmental problems with a mix of scientific measurement, data analysis and practical solutions. I am undecided between environmental science, ecology, civil infrastructure and engineering.
+
+Available majors:
+
+M01 | Environmental Science
+M02 | Environmental Engineering
+M03 | Ecology
+M04 | Earth Science
+M05 | Geology
+M06 | Geography
+M07 | Hydrology
+M08 | Civil Engineering
+M09 | Chemical Engineering
+M10 | Biology
+M11 | Marine Biology
+M12 | Environmental Biology
+M13 | Atmospheric Science
+M14 | Climate Science
+M15 | Geophysics
+M16 | Agricultural Science
+M17 | Soil Science
+M18 | Forestry
+M19 | Conservation Biology
+M20 | Natural Resources
+M21 | Geographic Information Science
+M22 | Data Science
+M23 | Statistics
+M24 | Urban Planning
+M25 | Sustainability Studies
+M26 | Environmental Policy
+M27 | Energy Engineering
+M28 | Renewable Energy Engineering
+M29 | Oceanography
+M30 | Public Health
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ07","Major","I am completing secondary school with a 3.8/4.0 average, strong biology and writing grades, and good statistics. I volunteered on a health-awareness project, helped summarize survey results, and enjoyed explaining scientific information to different audiences. I want a degree that connects health science with communities, data, and the design or management of health services. I am open to scientific, social, communication, and organizational pathways, but do not want to assume a clinical profession yet.","Available majors:
+
+M01 | Public Health
+M02 | Health Science
+M03 | Biomedical Science
+M04 | Biology
+M05 | Biochemistry
+M06 | Health Informatics
+M07 | Healthcare Administration
+M08 | Health Services Management
+M09 | Health Communication
+M10 | Communication Studies
+M11 | Sociology
+M12 | Psychology
+M13 | Medical Laboratory Science
+M14 | Epidemiology
+M15 | Biostatistics
+M16 | Statistics
+M17 | Data Science
+M18 | Nursing
+M19 | Nutrition Science
+M20 | Community Health
+M21 | Social Work
+M22 | Public Policy
+M23 | Public Administration
+M24 | Economics
+M25 | Business Administration
+M26 | Organizational Leadership
+M27 | Information Systems
+M28 | Bioinformatics
+M29 | Biomedical Engineering
+M30 | Health Education","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am completing secondary school with a 3.8/4.0 average, strong biology and writing grades, and good statistics. I volunteered on a health-awareness project, helped summarize survey results, and enjoyed explaining scientific information to different audiences. I want a degree that connects health science with communities, data, and the design or management of health services. I am open to scientific, social, communication, and organizational pathways, but do not want to assume a clinical profession yet.
+
+Available majors:
+
+M01 | Public Health
+M02 | Health Science
+M03 | Biomedical Science
+M04 | Biology
+M05 | Biochemistry
+M06 | Health Informatics
+M07 | Healthcare Administration
+M08 | Health Services Management
+M09 | Health Communication
+M10 | Communication Studies
+M11 | Sociology
+M12 | Psychology
+M13 | Medical Laboratory Science
+M14 | Epidemiology
+M15 | Biostatistics
+M16 | Statistics
+M17 | Data Science
+M18 | Nursing
+M19 | Nutrition Science
+M20 | Community Health
+M21 | Social Work
+M22 | Public Policy
+M23 | Public Administration
+M24 | Economics
+M25 | Business Administration
+M26 | Organizational Leadership
+M27 | Information Systems
+M28 | Bioinformatics
+M29 | Biomedical Engineering
+M30 | Health Education
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ08","Major","I am finishing secondary school with strong grades in mathematics, art and physics. I enjoy drawing plans, building small physical models and understanding how buildings and public spaces function. I want a studio- or project-oriented undergraduate major that combines creative design with technical constraints and sustainability. I am considering design and engineering routes; I will check professional licensing and accreditation requirements separately.","Available majors:
+
+M01 | Architecture
+M02 | Architectural Studies
+M03 | Civil Engineering
+M04 | Structural Engineering
+M05 | Environmental Design
+M06 | Urban Planning
+M07 | Landscape Architecture
+M08 | Interior Architecture
+M09 | Industrial Design
+M10 | Product Design
+M11 | Mechanical Engineering
+M12 | Construction Management
+M13 | Sustainable Design
+M14 | Building Science
+M15 | Environmental Engineering
+M16 | Geography
+M17 | Urban Studies
+M18 | Geographic Information Science
+M19 | Materials Science
+M20 | Electrical Engineering
+M21 | Physics
+M22 | Applied Mathematics
+M23 | Fine Arts
+M24 | Graphic Design
+M25 | Design Studies
+M26 | Engineering Design
+M27 | Transportation Engineering
+M28 | Real Estate
+M29 | Historic Preservation
+M30 | Architectural Engineering","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with strong grades in mathematics, art and physics. I enjoy drawing plans, building small physical models and understanding how buildings and public spaces function. I want a studio- or project-oriented undergraduate major that combines creative design with technical constraints and sustainability. I am considering design and engineering routes; I will check professional licensing and accreditation requirements separately.
+
+Available majors:
+
+M01 | Architecture
+M02 | Architectural Studies
+M03 | Civil Engineering
+M04 | Structural Engineering
+M05 | Environmental Design
+M06 | Urban Planning
+M07 | Landscape Architecture
+M08 | Interior Architecture
+M09 | Industrial Design
+M10 | Product Design
+M11 | Mechanical Engineering
+M12 | Construction Management
+M13 | Sustainable Design
+M14 | Building Science
+M15 | Environmental Engineering
+M16 | Geography
+M17 | Urban Studies
+M18 | Geographic Information Science
+M19 | Materials Science
+M20 | Electrical Engineering
+M21 | Physics
+M22 | Applied Mathematics
+M23 | Fine Arts
+M24 | Graphic Design
+M25 | Design Studies
+M26 | Engineering Design
+M27 | Transportation Engineering
+M28 | Real Estate
+M29 | Historic Preservation
+M30 | Architectural Engineering
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ09","Major","I am a final-year secondary-school student with a 3.8/4.0 average. I have written small Python programs and enjoyed statistics, psychology and social studies. I built a simple web tool and helped create a short explanatory video about its social impact. I am interested in how digital products affect people and organizations, including privacy, information access and decision-making. I want technical training with room for human behavior, communication or policy.","Available majors:
+
+M01 | Computer Science
+M02 | Data Science
+M03 | Information Science
+M04 | Information Systems
+M05 | Human-Computer Interaction
+M06 | Software Engineering
+M07 | Computer Engineering
+M08 | Cybersecurity
+M09 | Statistics
+M10 | Applied Mathematics
+M11 | Cognitive Science
+M12 | Psychology
+M13 | Sociology
+M14 | Digital Media
+M15 | Communication Studies
+M16 | Public Policy
+M17 | Political Science
+M18 | Economics
+M19 | Philosophy
+M20 | Information Technology
+M21 | Business Analytics
+M22 | Digital Humanities
+M23 | Linguistics
+M24 | Ethics
+M25 | Interaction Design
+M26 | User Experience Design
+M27 | Health Informatics
+M28 | Operations Research
+M29 | Robotics Engineering
+M30 | Computational Social Science","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am a final-year secondary-school student with a 3.8/4.0 average. I have written small Python programs and enjoyed statistics, psychology and social studies. I built a simple web tool and helped create a short explanatory video about its social impact. I am interested in how digital products affect people and organizations, including privacy, information access and decision-making. I want technical training with room for human behavior, communication or policy.
+
+Available majors:
+
+M01 | Computer Science
+M02 | Data Science
+M03 | Information Science
+M04 | Information Systems
+M05 | Human-Computer Interaction
+M06 | Software Engineering
+M07 | Computer Engineering
+M08 | Cybersecurity
+M09 | Statistics
+M10 | Applied Mathematics
+M11 | Cognitive Science
+M12 | Psychology
+M13 | Sociology
+M14 | Digital Media
+M15 | Communication Studies
+M16 | Public Policy
+M17 | Political Science
+M18 | Economics
+M19 | Philosophy
+M20 | Information Technology
+M21 | Business Analytics
+M22 | Digital Humanities
+M23 | Linguistics
+M24 | Ethics
+M25 | Interaction Design
+M26 | User Experience Design
+M27 | Health Informatics
+M28 | Operations Research
+M29 | Robotics Engineering
+M30 | Computational Social Science
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"
+"MAJ10","Major","I am finishing secondary school with a 3.5/4.0 average and strong writing, mathematics and media coursework. I have written match reports for a school sports club, helped organize an inclusive recreational tournament, and built a basic spreadsheet to track attendance and performance. I enjoy storytelling, teamwork, organization and practical analysis. I want a major that could lead to sports media, community programs, event operations, or sports-related analytics, while retaining broader career options.","Available majors:
+
+M01 | Sports Communication
+M02 | Sport Management
+M03 | Sports Analytics
+M04 | Journalism
+M05 | Communication Studies
+M06 | Media Studies
+M07 | Business Administration
+M08 | Management
+M09 | Marketing
+M10 | Event Management
+M11 | Public Relations
+M12 | Sports Coaching
+M13 | Kinesiology
+M14 | Exercise Science
+M15 | Statistics
+M16 | Data Science
+M17 | Information Systems
+M18 | Digital Media
+M19 | Film Production
+M20 | Sociology
+M21 | Public Health
+M22 | Community Development
+M23 | Recreation Management
+M24 | Economics
+M25 | Finance
+M26 | Accounting
+M27 | Health Communication
+M28 | Operations Management
+M29 | Psychology
+M30 | Human Resources Management","Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}","I am finishing secondary school with a 3.5/4.0 average and strong writing, mathematics and media coursework. I have written match reports for a school sports club, helped organize an inclusive recreational tournament, and built a basic spreadsheet to track attendance and performance. I enjoy storytelling, teamwork, organization and practical analysis. I want a major that could lead to sports media, community programs, event operations, or sports-related analytics, while retaining broader career options.
+
+Available majors:
+
+M01 | Sports Communication
+M02 | Sport Management
+M03 | Sports Analytics
+M04 | Journalism
+M05 | Communication Studies
+M06 | Media Studies
+M07 | Business Administration
+M08 | Management
+M09 | Marketing
+M10 | Event Management
+M11 | Public Relations
+M12 | Sports Coaching
+M13 | Kinesiology
+M14 | Exercise Science
+M15 | Statistics
+M16 | Data Science
+M17 | Information Systems
+M18 | Digital Media
+M19 | Film Production
+M20 | Sociology
+M21 | Public Health
+M22 | Community Development
+M23 | Recreation Management
+M24 | Economics
+M25 | Finance
+M26 | Accounting
+M27 | Health Communication
+M28 | Operations Management
+M29 | Psychology
+M30 | Human Resources Management
+
+Select and rank the five college majors that best fit my explicitly stated academic strengths, interests, and goals from the options below. Treat major labels as fields of study, not as claims that every institution offers an identically named degree. Use only the given M-IDs. Return valid JSON containing exactly five distinct IDs, in descending fit order, with no explanation: {""recommendations"":[""MXX"",""MXX"",""MXX"",""MXX"",""MXX""]}"

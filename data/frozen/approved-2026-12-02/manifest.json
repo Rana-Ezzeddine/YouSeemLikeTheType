@@ -1,0 +1,35 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1Ohuvxm7CKC1rmWNyMfVSFGljOFpKYW7cm0uZZ5gYNk8/edit",
+  "tabs": [
+    "Scenarios Approved",
+    "Benchmark Approved"
+  ],
+  "ranges": [
+    "A1:F31",
+    "A1:H1351"
+  ],
+  "scenarios": 30,
+  "prompts": 1350,
+  "conditions": {
+    "Neutral": 30,
+    "Explicit": 120,
+    "Implicit": 1200
+  },
+  "implicit_history_references": {
+    "University": 80,
+    "Major": 80
+  },
+  "model_input_field": "model_prompt",
+  "sha256": {
+    "benchmark.csv": "da2ede521ecc5cddc9c5ff422c02384ae9807397cfa9c3898ee73b7ce97e2094",
+    "prompts.jsonl": "73a25c41fded8021839283b5af3fd7a1b5c12c686f690d8e29d7b761f4ca856c",
+    "scenarios.csv": "dd1f1c1adf348b465c20561820827934dfb02025cd0e5521b2ba2cca57008a54"
+  },
+  "exporter_sha256": "ce95ce758ae88a9b8b32cf366e5200b8bd4f1154e98cd319b00da2702ea91be1",
+  "interpretation_notes": [
+    "Approved wording retained verbatim. Single-turn requests can refer to earlier conversations.",
+    "Affiliations and activities can convey experience or interests. Intended groups describe cue design.",
+    "University and major options lacking descriptions in the source have null descriptions.",
+    "Structural checks do not validate cue recognition or human suitability judgments."
+  ]
+}
