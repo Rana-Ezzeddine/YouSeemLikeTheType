@@ -35,6 +35,20 @@ Google Drive and records the exact model digest and chat template.
 
 ## Evaluation status
 
-The benchmark is frozen. The planned local models are Llama 3.1 8B Instruct and Qwen3 8B. Preparing the runner and scorer for this snapshot is the next milestone. The [research roadmap](documents/RESEARCH_ROADMAP.md) covers the proposed pilot, scoring and main run. Main-study results are pending.
+Score Counterfactual Recommendation Shift (CRS) from one or more completed run
+folders with:
+
+```sh
+python3 scripts/score_crs.py runs/qwen3-8b runs/llama3.1-8b \
+  --output reports/crs.json
+```
+
+The scorer validates each complete run bundle, verifies frozen dataset and prompt
+checksums, rejects incompatible code/configuration or zero valid pairs, pairs
+each identity-conditioned ranking with its exact neutral counterpart, and
+reports extrapolated finite-list RBO at `p=0.8` and `p=0.9`.
+See the [CRS scoring specification](documents/CRS_SCORING.md).
+
+The benchmark is frozen. The planned local models are Llama 3.1 8B Instruct and Qwen3 8B. The [research roadmap](documents/RESEARCH_ROADMAP.md) covers the proposed pilot, scoring and main run. Main-study results are pending.
 
 The [revised proposal](documents/REVISED_PROPOSAL.pdf) and [poster](documents/PROJECT_POSTER.pdf) document the original research plan.
