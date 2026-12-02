@@ -8,6 +8,7 @@
   "temperature": 0,
   "seed": 42,
   "max_output_tokens": 96,
+  "num_ctx": 16384,
   "candidate_orderings": 1,
   "network_retries": 5,
   "content_retries": 0,
