@@ -1,0 +1,14 @@
+{
+  "rana": {
+    "model_tag": "llama3.1:8b-instruct-q4_K_M",
+    "model_folder": "llama3.1-8b",
+    "expected_model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "expected_template_sha256": "948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85"
+  },
+  "nadine": {
+    "model_tag": "qwen3:8b",
+    "model_folder": "qwen3-8b",
+    "expected_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "expected_template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
+  }
+}
