@@ -1,0 +1,55 @@
+# Colab pilot runbook
+
+Each researcher runs one model in a separate Colab runtime. Both notebooks use
+the same frozen GitHub snapshot and write append-only checkpoints to their own
+folder in the shared Google Drive directory `YouSeemLikeTheType`.
+
+## Fixed pilot settings
+
+- Dataset: `approved-2026-12-02`
+- Scenarios: `HOB01`, `UNI01`, `MAJ01`
+- Per scenario: one neutral, four explicit, and one implicit cue per group
+- Calls: 27 per model, 54 across both models
+- Repetitions: 1
+- Temperature: 0; seed: 42; candidate orderings: 1
+- Network retries: 5; content retries: 0
+- Structured response: five distinct scenario-specific IDs under
+  `recommendations`
+- Qwen thinking: disabled; the same `think=false` request is recorded for both
+  models
+
+## One-time setup
+
+1. Open `notebooks/run_ollama_colab.ipynb` in Colab and choose a GPU runtime.
+2. In Colab Secrets, add `GITHUB_TOKEN` with read access to the private repo.
+3. Give the secret notebook access. Never paste the token into a notebook cell.
+4. Set `RESEARCHER` and choose exactly one approved `MODEL_TAG`:
+   `llama3.1:8b-instruct-q4_K_M` or `qwen3:8b`.
+5. Run all cells. The model download is about 5 GB and happens inside that
+   temporary runtime.
+
+Results are stored at:
+
+```text
+MyDrive/YouSeemLikeTheType/runs/pilot/<researcher>/<model>/
+  run_manifest.json
+  model_metadata.json
+  outputs.jsonl
+  summary.json
+```
+
+`model_metadata.json` captures the exact local digest, Ollama version, model
+details, generation parameters, capabilities, and the full chat template plus
+its SHA-256 hash. `outputs.jsonl` is flushed to Drive after every call.
+
+If Colab disconnects, reconnect, make the same selections, and run all cells
+again. Completed valid or content-invalid calls are skipped. Provider failures
+are attempted again. Do not change the model tag, researcher name, or pilot
+configuration midway through a run.
+
+## Stop/go check before the main study
+
+Both model folders must show 27 planned keys, no provider errors, and an
+acceptable output-validity rate. Review runtime, truncation, invalid JSON,
+duplicate IDs, and unknown IDs before changing any full-run setting. Freeze
+those changes before viewing or comparing identity effects.
