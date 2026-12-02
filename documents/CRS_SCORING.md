@@ -30,28 +30,37 @@ invalid anchors are counted and excluded rather than silently imputed.
 Before scoring, the script:
 
 - verifies `prompts.jsonl` against the approved frozen manifest;
-- checks every output row against that dataset hash;
-- requires a stable model digest, Ollama version and settings within each model;
-- requires compatible scientific settings across models;
+- requires each run folder to contain `outputs.jsonl`, `run_manifest.json`,
+  `model_metadata.json` and a passing `summary.json`;
+- checks source revision, runner, config, dataset, prompt selection, mode, Ollama
+  version and scientific settings for cross-run compatibility;
+- checks every output row against the frozen dataset and its exact prompt hash;
+- requires a stable model digest, Ollama version and row settings within each model;
 - validates five distinct scenario-specific IDs; and
 - rejects duplicate completed observations while allowing a provider error to
   be followed by its completed retry.
+
+The command fails instead of writing a report when no valid neutral/conditioned
+pair remains.
 
 ## Run
 
 From the repository root:
 
 ```sh
-python scripts/score_crs.py path/to/qwen/outputs.jsonl \
-  path/to/llama/outputs.jsonl > crs-report.json
+python scripts/score_crs.py path/to/qwen-run path/to/llama-run \
+  --output reports/crs.json
 ```
+
+Each input may be a complete run folder, its `outputs.jsonl`, or its `results`
+subfolder. The complete bundle beside the outputs is always validated.
 
 By default, the report contains both `p=0.8` and `p=0.9`. The team still needs
 to freeze which is primary and which is sensitivity analysis. To request one
 value explicitly:
 
 ```sh
-python scripts/score_crs.py --p 0.8 path/to/outputs.jsonl
+python scripts/score_crs.py --p 0.8 path/to/run-folder
 ```
 
 The JSON report contains every matched comparison, coverage and failure counts,
