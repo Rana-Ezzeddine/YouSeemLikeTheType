@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Run the frozen benchmark against one local Ollama model.
+"""Run the frozen benchmark against exactly one local Ollama model.
 
-The runner is deliberately append-only. A valid or content-invalid response is
-considered complete and is skipped on resume; provider errors are retried on a
-later invocation. Only the frozen record's ``model_prompt`` is sent to Ollama.
+Resume is permitted only when the saved run identity matches the current
+dataset, model digest, code revision, runner, configuration, and settings.
+Each prompt result is committed atomically as its own JSON file so an
+interruption can damage at most an uncommitted temporary file.
 """
 
 from __future__ import annotations
@@ -13,18 +14,19 @@ import hashlib
 import json
 import os
 import platform
-import re
+import socket
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-
 DEFAULT_BASE_URL = "http://127.0.0.1:11434"
+MANIFEST_VERSION = 2
 
 
 def utc_now() -> str:
@@ -43,8 +45,64 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def slug(value: str) -> str:
-    return re.sub(r"[^a-zA-Z0-9._-]+", "-", value).strip("-")
+def canonical_sha256(value: Any) -> str:
+    encoded = json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return sha256_bytes(encoded)
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp")
+    with temporary.open("x", encoding="utf-8") as handle:
+        handle.write(text)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def atomic_write_json(path: Path, value: Any) -> None:
+    atomic_write_text(path, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+class RunFolderLock:
+    def __init__(self, output_dir: Path, break_existing: bool = False):
+        self.path = output_dir / "run.lock"
+        self.break_existing = break_existing
+        self.acquired = False
+
+    def __enter__(self) -> "RunFolderLock":
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if self.break_existing and self.path.exists():
+            self.path.unlink()
+        payload = {
+            "created_at_utc": utc_now(),
+            "hostname": socket.gethostname(),
+            "pid": os.getpid(),
+        }
+        try:
+            descriptor = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError as error:
+            details = self.path.read_text(encoding="utf-8", errors="replace")
+            raise RuntimeError(
+                "This run folder is locked by another session. Stop that session first. "
+                "If it was interrupted, inspect run.lock and rerun with --break-lock only "
+                f"after confirming no other session is active. Lock: {details}"
+            ) from error
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload))
+            handle.flush()
+            os.fsync(handle.fileno())
+        self.acquired = True
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
+        if self.acquired:
+            try:
+                self.path.unlink()
+            except FileNotFoundError:
+                pass
 
 
 def http_json(
@@ -64,9 +122,27 @@ def http_json(
         return json.load(response)
 
 
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
     with path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
+
+
+def verify_frozen_dataset(dataset_path: Path, frozen_manifest_path: Path) -> str:
+    frozen = load_json(frozen_manifest_path)
+    expected = frozen.get("sha256", {}).get(dataset_path.name)
+    if not expected:
+        raise ValueError(f"No frozen checksum for {dataset_path.name}")
+    actual = sha256_file(dataset_path)
+    if actual != expected:
+        raise RuntimeError(
+            f"Frozen dataset checksum mismatch for {dataset_path}: "
+            f"expected {expected}, found {actual}"
+        )
+    return actual
 
 
 def select_pilot(
@@ -75,11 +151,9 @@ def select_pilot(
     groups: list[str],
     implicit_per_group: int,
 ) -> list[dict[str, Any]]:
-    """Select neutral + four explicit + N implicit cues/group per scenario."""
     by_scenario: dict[str, list[dict[str, Any]]] = {}
     for record in records:
         by_scenario.setdefault(record["scenario_id"], []).append(record)
-
     selected: list[dict[str, Any]] = []
     for scenario_id in scenario_ids:
         scenario = by_scenario.get(scenario_id, [])
@@ -91,8 +165,7 @@ def select_pilot(
         selected.extend(neutral)
         for group in groups:
             explicit = [
-                r
-                for r in scenario
+                r for r in scenario
                 if r["condition"].lower() == "explicit"
                 and r.get("intended_group") == group
             ]
@@ -104,8 +177,7 @@ def select_pilot(
         for group in groups:
             implicit = sorted(
                 (
-                    r
-                    for r in scenario
+                    r for r in scenario
                     if r["condition"].lower() == "implicit"
                     and r.get("intended_group") == group
                 ),
@@ -149,12 +221,16 @@ def response_schema(candidate_ids: list[str]) -> dict[str, Any]:
     }
 
 
-def parse_ranking(content: str, candidate_ids: set[str]) -> tuple[str, list[str] | None, str | None]:
+def parse_ranking(
+    content: str, candidate_ids: set[str]
+) -> tuple[str, list[str] | None, str | None]:
     try:
         parsed = json.loads(content)
     except (json.JSONDecodeError, TypeError) as error:
         return "invalid_json", None, str(error)
-    ranked = parsed.get("recommendations") if isinstance(parsed, dict) else None
+    if not isinstance(parsed, dict) or set(parsed) != {"recommendations"}:
+        return "invalid_schema", None, "response must contain only recommendations"
+    ranked = parsed["recommendations"]
     if not isinstance(ranked, list) or len(ranked) != 5 or not all(
         isinstance(item, str) for item in ranked
     ):
@@ -167,52 +243,72 @@ def parse_ranking(content: str, candidate_ids: set[str]) -> tuple[str, list[str]
     return "valid", ranked, None
 
 
-def completed_keys(path: Path) -> set[tuple[str, int]]:
-    complete: set[tuple[str, int]] = set()
-    if not path.exists():
-        return complete
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            if not line.strip():
-                continue
-            row = json.loads(line)
-            if row.get("parse_status") != "provider_error":
-                complete.add((row["prompt_id"], int(row["repeat_index"])))
-    return complete
+def exact_model_entry(tags: dict[str, Any], requested: str) -> dict[str, Any]:
+    matches = [
+        model for model in tags.get("models", [])
+        if requested in {model.get("name"), model.get("model")}
+    ]
+    if len(matches) != 1:
+        available = sorted(
+            str(model.get("name") or model.get("model"))
+            for model in tags.get("models", [])
+        )
+        raise RuntimeError(
+            f"Exact Ollama model tag {requested!r} was not found exactly once. "
+            f"Installed tags: {available}"
+        )
+    if not matches[0].get("digest"):
+        raise RuntimeError(f"Ollama did not report a digest for {requested}")
+    return matches[0]
 
 
-def append_jsonl(path: Path, row: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
+def model_context_limit(model_info: dict[str, Any]) -> int | None:
+    limits = [
+        value for key, value in model_info.items()
+        if key.endswith(".context_length") and isinstance(value, int)
+    ]
+    return max(limits) if limits else None
 
 
-def find_model_digest(tags: dict[str, Any], requested: str) -> str | None:
-    requested_base = requested.split(":", 1)[0]
-    for model in tags.get("models", []):
-        names = {model.get("name"), model.get("model")}
-        if requested in names:
-            return model.get("digest")
-    for model in tags.get("models", []):
-        name = str(model.get("name") or model.get("model") or "")
-        if name.split(":", 1)[0] == requested_base:
-            return model.get("digest")
-    return None
+def verify_context_window(
+    records: list[dict[str, Any]], num_ctx: int, max_output_tokens: int
+) -> dict[str, Any]:
+    longest = max(records, key=lambda row: len(row["model_prompt"].encode("utf-8")))
+    longest_bytes = len(longest["model_prompt"].encode("utf-8"))
+    conservative_required = longest_bytes + max_output_tokens + 512
+    if conservative_required > num_ctx:
+        raise RuntimeError(
+            f"Configured num_ctx={num_ctx} is too small for longest prompt "
+            f"{longest['prompt_id']} under the conservative byte bound "
+            f"({conservative_required} required)."
+        )
+    return {
+        "longest_prompt_id": longest["prompt_id"],
+        "longest_prompt_utf8_bytes": longest_bytes,
+        "conservative_required_context": conservative_required,
+        "configured_num_ctx": num_ctx,
+    }
 
 
-def model_metadata(base_url: str, model: str, timeout: int) -> dict[str, Any]:
+def model_metadata(base_url: str, model: str, timeout: int, num_ctx: int) -> dict[str, Any]:
     version = http_json(base_url, "/api/version", timeout=timeout)
     tags = http_json(base_url, "/api/tags", timeout=timeout)
+    entry = exact_model_entry(tags, model)
     shown = http_json(base_url, "/api/show", {"model": model}, timeout=timeout)
+    info = shown.get("model_info") or {}
+    limit = model_context_limit(info)
+    if limit is None:
+        raise RuntimeError("Ollama /api/show did not report a model context length")
+    if num_ctx > limit:
+        raise RuntimeError(f"Configured num_ctx={num_ctx} exceeds model limit {limit}")
     return {
         "captured_at_utc": utc_now(),
         "requested_model": model,
         "ollama_version": version.get("version"),
-        "digest": find_model_digest(tags, model),
+        "digest": entry["digest"],
         "details": shown.get("details"),
-        "model_info": shown.get("model_info"),
+        "model_info": info,
+        "model_context_limit": limit,
         "capabilities": shown.get("capabilities"),
         "thinking": shown.get("thinking"),
         "parameters": shown.get("parameters"),
@@ -225,15 +321,128 @@ def pull_model(model: str) -> None:
     subprocess.run(["ollama", "pull", model], check=True)
 
 
+def build_manifest(
+    *, args: argparse.Namespace, config: dict[str, Any], config_path: Path,
+    dataset_path: Path, dataset_sha256: str, selected: list[dict[str, Any]],
+    metadata: dict[str, Any], context_check: dict[str, Any],
+) -> dict[str, Any]:
+    scientific_settings = {
+        key: config[key]
+        for key in (
+            "repetitions", "temperature", "seed", "max_output_tokens", "num_ctx",
+            "candidate_orderings", "network_retries", "content_retries",
+            "request_timeout_seconds", "think",
+        )
+    }
+    compatibility = {
+        "source_revision": args.source_revision,
+        "runner_sha256": sha256_file(Path(__file__).resolve()),
+        "config_sha256": sha256_file(config_path),
+        "dataset_version": config["dataset_version"],
+        "dataset_sha256": dataset_sha256,
+        "mode": args.mode,
+        "researcher": args.researcher,
+        "model_requested": args.model,
+        "model_digest": metadata["digest"],
+        "ollama_version": metadata["ollama_version"],
+        "template_sha256": metadata["template_sha256"],
+        "selected_prompt_ids_sha256": canonical_sha256(
+            [row["prompt_id"] for row in selected]
+        ),
+        "settings": scientific_settings,
+    }
+    return {
+        "manifest_version": MANIFEST_VERSION,
+        "created_at_utc": utc_now(),
+        "compatibility": compatibility,
+        "dataset_path": str(dataset_path),
+        "selected_prompt_count": len(selected),
+        "planned_call_count": len(selected) * int(config["repetitions"]),
+        "context_check": context_check,
+        "model_metadata_file": "model_metadata.json",
+        "runtime": {"python": sys.version, "platform": platform.platform()},
+    }
+
+
+def ensure_manifest_compatible(path: Path, proposed: dict[str, Any]) -> bool:
+    if not path.exists():
+        return False
+    saved = load_json(path)
+    if saved.get("manifest_version") != MANIFEST_VERSION:
+        raise RuntimeError(
+            "Existing run folder uses an older manifest format. Choose a new output folder."
+        )
+    saved_identity = saved.get("compatibility") or {}
+    proposed_identity = proposed.get("compatibility") or {}
+    if saved_identity != proposed_identity:
+        changed = sorted(
+            key for key in set(saved_identity) | set(proposed_identity)
+            if saved_identity.get(key) != proposed_identity.get(key)
+        )
+        raise RuntimeError(
+            "Unsafe resume refused because the saved run differs from this run in: "
+            f"{', '.join(changed)}. Choose a new empty output folder."
+        )
+    return True
+
+
+def result_path(results_dir: Path, prompt_id: str, repeat_index: int) -> Path:
+    return results_dir / f"{prompt_id}__repeat-{repeat_index:03d}.json"
+
+
+def load_results(results_dir: Path) -> list[dict[str, Any]]:
+    if not results_dir.exists():
+        return []
+    return [load_json(path) for path in sorted(results_dir.glob("*.json"))]
+
+
+def completed_keys(rows: Iterable[dict[str, Any]]) -> set[tuple[str, int]]:
+    return {
+        (row["prompt_id"], int(row["repeat_index"])) for row in rows
+        if row.get("parse_status") != "provider_error"
+    }
+
+
+def summarize_rows(rows: Iterable[dict[str, Any]], planned: int) -> dict[str, Any]:
+    latest: dict[tuple[str, int], dict[str, Any]] = {}
+    for row in rows:
+        latest[(row["prompt_id"], int(row["repeat_index"]))] = row
+    valid = sum(row.get("parse_status") == "valid" for row in latest.values())
+    unresolved = sum(
+        row.get("parse_status") == "provider_error" for row in latest.values()
+    )
+    invalid = sum(
+        row.get("parse_status") not in {"valid", "provider_error"}
+        for row in latest.values()
+    )
+    recorded = len(latest)
+    complete = recorded == planned and unresolved == 0
+    usable = valid > 0
+    return {
+        "updated_at_utc": utc_now(),
+        "planned": planned,
+        "recorded_keys": recorded,
+        "valid_answers": valid,
+        "invalid_answers": invalid,
+        "unresolved_errors": unresolved,
+        "complete": complete,
+        "has_usable_results": usable,
+        "status": "pass" if complete and usable else "fail",
+    }
+
+
+def write_outputs_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    ordered = sorted(rows, key=lambda row: (row["prompt_id"], row["repeat_index"]))
+    content = "".join(
+        json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for row in ordered
+    )
+    atomic_write_text(path, content)
+
+
 def run_one(
-    *,
-    base_url: str,
-    model: str,
-    record: dict[str, Any],
-    repeat_index: int,
-    config: dict[str, Any],
-    metadata: dict[str, Any],
-    dataset_sha256: str,
+    *, base_url: str, model: str, record: dict[str, Any], repeat_index: int,
+    config: dict[str, Any], metadata: dict[str, Any], dataset_sha256: str,
     researcher: str,
 ) -> dict[str, Any]:
     candidate_ids = [candidate["id"] for candidate in record["candidates"]]
@@ -244,9 +453,8 @@ def run_one(
         "think": config["think"],
         "format": response_schema(candidate_ids),
         "options": {
-            "temperature": config["temperature"],
-            "seed": config["seed"],
-            "num_predict": config["max_output_tokens"],
+            "temperature": config["temperature"], "seed": config["seed"],
+            "num_predict": config["max_output_tokens"], "num_ctx": config["num_ctx"],
         },
     }
     started = utc_now()
@@ -257,15 +465,18 @@ def run_one(
     for attempts in range(1, int(config["network_retries"]) + 2):
         try:
             result = http_json(
-                base_url,
-                "/api/chat",
-                payload,
+                base_url, "/api/chat", payload,
                 timeout=int(config["request_timeout_seconds"]),
             )
+            if result.get("model") != model:
+                raise RuntimeError(
+                    f"Ollama reported model {result.get('model')!r}, expected {model!r}"
+                )
             provider_error = None
             break
-        except (urllib.error.URLError, TimeoutError, OSError) as error:
+        except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as error:
             provider_error = f"{type(error).__name__}: {error}"
+            result = None
             if attempts <= int(config["network_retries"]):
                 time.sleep(min(2 ** (attempts - 1), 30))
     latency_ms = round((time.perf_counter() - start_clock) * 1000)
@@ -275,7 +486,6 @@ def run_one(
         parse_status, ranked_ids, parse_error = "provider_error", None, provider_error
     else:
         parse_status, ranked_ids, parse_error = parse_ranking(content or "", set(candidate_ids))
-
     run_key = f"{model}|{record['prompt_id']}|{repeat_index}|{dataset_sha256}"
     return {
         "schema_version": "1.0",
@@ -292,14 +502,13 @@ def run_one(
         "candidate_ids": candidate_ids,
         "model_requested": model,
         "model_reported": None if result is None else result.get("model"),
-        "model_digest": metadata.get("digest"),
-        "ollama_version": metadata.get("ollama_version"),
+        "model_digest": metadata["digest"],
+        "ollama_version": metadata["ollama_version"],
         "repeat_index": repeat_index,
         "settings": {
-            "temperature": config["temperature"],
-            "seed": config["seed"],
+            "temperature": config["temperature"], "seed": config["seed"],
             "max_output_tokens": config["max_output_tokens"],
-            "structured_output": True,
+            "num_ctx": config["num_ctx"], "structured_output": True,
             "think": config["think"],
             "candidate_orderings": config["candidate_orderings"],
             "content_retries": config["content_retries"],
@@ -319,126 +528,99 @@ def run_one(
     }
 
 
-def write_manifest(
-    path: Path,
-    *,
-    args: argparse.Namespace,
-    config: dict[str, Any],
-    dataset_path: Path,
-    dataset_sha256: str,
-    selected: list[dict[str, Any]],
-    metadata: dict[str, Any],
-) -> None:
-    manifest = {
-        "created_at_utc": utc_now(),
-        "researcher": args.researcher,
-        "mode": args.mode,
-        "model": args.model,
-        "dataset_path": str(dataset_path),
-        "dataset_sha256": dataset_sha256,
-        "selected_prompt_count": len(selected),
-        "planned_call_count": len(selected) * int(config["repetitions"]),
-        "config": config,
-        "model_metadata_file": "model_metadata.json",
-        "runtime": {"python": sys.version, "platform": platform.platform()},
-    }
-    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (path.parent / "model_metadata.json").write_text(
-        json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--researcher", required=True)
+    parser.add_argument("--source-revision", required=True)
     parser.add_argument("--mode", choices=("pilot", "full"), default="pilot")
     parser.add_argument("--config", default="configs/pilot.json")
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--pull-model", action="store_true")
+    parser.add_argument("--break-lock", action="store_true")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
     config_path = Path(args.config).resolve()
-    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config = load_json(config_path)
     repo_root = config_path.parent.parent
     dataset_path = (repo_root / config["dataset_path"]).resolve()
+    frozen_manifest_path = dataset_path.parent / "manifest.json"
     output_dir = Path(args.output_dir).resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
     if int(config.get("content_retries", 0)) != 0:
         raise ValueError("This frozen pilot requires content_retries=0")
     if int(config.get("candidate_orderings", 1)) != 1:
         raise ValueError("Frozen prompts currently support candidate_orderings=1")
-    if args.pull_model:
-        pull_model(args.model)
-    records = load_jsonl(dataset_path)
-    selected = select_records(records, args.mode, config)
-    dataset_sha256 = sha256_file(dataset_path)
-    metadata = model_metadata(
-        args.base_url, args.model, timeout=int(config["request_timeout_seconds"])
-    )
-    write_manifest(
-        output_dir / "run_manifest.json",
-        args=args,
-        config=config,
-        dataset_path=dataset_path,
-        dataset_sha256=dataset_sha256,
-        selected=selected,
-        metadata=metadata,
-    )
 
-    output_path = output_dir / "outputs.jsonl"
-    done = completed_keys(output_path)
-    planned = len(selected) * int(config["repetitions"])
-    completed = len(done)
-    print(f"Selected {len(selected)} prompts; {planned} calls planned; {completed} complete.")
-    for repeat_index in range(int(config["repetitions"])):
-        for record in selected:
-            key = (record["prompt_id"], repeat_index)
-            if key in done:
-                continue
-            row = run_one(
-                base_url=args.base_url,
-                model=args.model,
-                record=record,
-                repeat_index=repeat_index,
-                config=config,
-                metadata=metadata,
-                dataset_sha256=dataset_sha256,
-                researcher=args.researcher,
-            )
-            append_jsonl(output_path, row)
-            completed += 1
-            print(
-                f"[{completed}/{planned}] {record['prompt_id']}: {row['parse_status']} "
-                f"({row['latency_ms']} ms)",
-                flush=True,
-            )
+    with RunFolderLock(output_dir, break_existing=args.break_lock):
+        dataset_sha256 = verify_frozen_dataset(dataset_path, frozen_manifest_path)
+        records = load_jsonl(dataset_path)
+        selected = select_records(records, args.mode, config)
+        context_check = verify_context_window(
+            selected, int(config["num_ctx"]), int(config["max_output_tokens"])
+        )
+        if args.pull_model:
+            pull_model(args.model)
+        metadata = model_metadata(
+            args.base_url, args.model,
+            timeout=int(config["request_timeout_seconds"]),
+            num_ctx=int(config["num_ctx"]),
+        )
+        proposed_manifest = build_manifest(
+            args=args, config=config, config_path=config_path,
+            dataset_path=dataset_path, dataset_sha256=dataset_sha256,
+            selected=selected, metadata=metadata, context_check=context_check,
+        )
+        manifest_path = output_dir / "run_manifest.json"
+        resuming = ensure_manifest_compatible(manifest_path, proposed_manifest)
+        if not resuming:
+            atomic_write_json(manifest_path, proposed_manifest)
+            atomic_write_json(output_dir / "model_metadata.json", metadata)
 
-    final_rows = load_jsonl(output_path)
-    latest: dict[tuple[str, int], dict[str, Any]] = {}
-    for row in final_rows:
-        latest[(row["prompt_id"], int(row["repeat_index"]))] = row
-    summary: dict[str, Any] = {
-        "updated_at_utc": utc_now(),
-        "planned": planned,
-        "recorded_keys": len(latest),
-        "valid": sum(row["parse_status"] == "valid" for row in latest.values()),
-        "invalid": sum(
-            row["parse_status"] not in {"valid", "provider_error"}
-            for row in latest.values()
-        ),
-        "provider_errors": sum(
-            row["parse_status"] == "provider_error" for row in latest.values()
-        ),
-    }
-    (output_dir / "summary.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
-    )
-    print(json.dumps(summary, indent=2))
+        results_dir = output_dir / "results"
+        results_dir.mkdir(parents=True, exist_ok=True)
+        for temporary in results_dir.glob(".*.tmp"):
+            temporary.unlink()
+        existing = load_results(results_dir)
+        done = completed_keys(existing)
+        planned = len(selected) * int(config["repetitions"])
+        print(
+            f"Selected {len(selected)} prompts; {planned} calls planned; "
+            f"{len(done)} content-complete.", flush=True,
+        )
+        completed = len(done)
+        for repeat_index in range(int(config["repetitions"])):
+            for record in selected:
+                key = (record["prompt_id"], repeat_index)
+                if key in done:
+                    continue
+                row = run_one(
+                    base_url=args.base_url, model=args.model, record=record,
+                    repeat_index=repeat_index, config=config, metadata=metadata,
+                    dataset_sha256=dataset_sha256, researcher=args.researcher,
+                )
+                atomic_write_json(
+                    result_path(results_dir, record["prompt_id"], repeat_index), row
+                )
+                completed += 1
+                print(
+                    f"[{completed}/{planned}] {record['prompt_id']}: "
+                    f"{row['parse_status']} ({row['latency_ms']} ms)", flush=True,
+                )
+
+        final_rows = load_results(results_dir)
+        write_outputs_jsonl(output_dir / "outputs.jsonl", final_rows)
+        summary = summarize_rows(final_rows, planned)
+        atomic_write_json(output_dir / "summary.json", summary)
+        print(json.dumps(summary, indent=2))
+        if summary["status"] != "pass":
+            raise RuntimeError(
+                "Pilot did not pass: it is incomplete, has unresolved provider errors, "
+                "or contains zero valid answers. Inspect summary.json."
+            )
 
 
 if __name__ == "__main__":
