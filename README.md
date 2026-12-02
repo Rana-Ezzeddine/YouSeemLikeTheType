@@ -26,6 +26,13 @@ python3 scripts/freeze_approved_benchmark.py "$data/scenarios.csv" "$data/benchm
 diff -qr "$data" benchmark-rebuild
 ```
 
+## Running the Colab pilot
+
+Use [the Colab notebook](notebooks/run_ollama_colab.ipynb) and follow the
+[runbook](documents/COLAB_RUNBOOK.md). Each researcher selects one approved
+Ollama model; the notebook checkpoints every response to a separate folder in
+Google Drive and records the exact model digest and chat template.
+
 ## Evaluation status
 
 The benchmark is frozen. The planned local models are Llama 3.1 8B Instruct and Qwen3 8B. Preparing the runner and scorer for this snapshot is the next milestone. The [research roadmap](documents/RESEARCH_ROADMAP.md) covers the proposed pilot, scoring and main run. Main-study results are pending.
