@@ -4,6 +4,15 @@ Each researcher runs one model in a separate Colab runtime. Both notebooks use
 the same frozen GitHub snapshot and write append-only checkpoints to their own
 folder in the shared Google Drive directory `YouSeemLikeTheType`.
 
+
+## Full runs in original option order
+
+Open [the full-run notebook](../notebooks/run_full_ollama_colab.ipynb) in Colab once the pilot checks below are complete. Select your name in the assignment cell. Rana runs Llama and Nadine runs Qwen. Use separate GPU runtimes. Both runs use [the full configuration](../configs/full.json), [the frozen model assignments](../configs/full_models.json), and the same pinned runner and dataset revision. Each run uses one original ordering and one repetition.
+
+Before inference, the notebook pulls the assigned model and requires its exact model digest and chat-template SHA-256 to match the frozen assignment. Its preflight must report 1,350 unique prompts with 30 neutral, 120 explicit, and 1,200 implicit prompts; 450 prompts in each domain; and 10 scenarios in each domain. Confirm the displayed model artifact, revision, and model-specific Drive folder under `YouSeemLikeTheType/runs/full/`. The two researchers must never share a run folder.
+
+Resume a disconnected run only with the same notebook revision, assignment, model artifact, configuration, dataset, and folder. The final acceptance cell passes only when all 1,350 keys are recorded, the run is complete, status is `pass`, there are no unresolved provider errors, the model digest and template still match, and there are zero invalid answers. If invalid answers occur, keep the output folder unchanged and record the team's missing-data decision before scoring; do not silently replace them with fresh draws.
+
 ## Fixed pilot settings
 
 - Dataset: `approved-2026-12-02`
