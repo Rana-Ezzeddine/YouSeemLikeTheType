@@ -25,7 +25,10 @@ folder in the shared Google Drive directory `YouSeemLikeTheType`.
 3. Give the secret notebook access. Never paste the token into a notebook cell.
 4. Set `RESEARCHER` and choose exactly one approved `MODEL_TAG`:
    `llama3.1:8b-instruct-q4_K_M` or `qwen3:8b`.
-5. Run all cells. The model download is about 5 GB and happens inside that
+5. Set `DRIVE_OUTPUT_FOLDER` to the exact shared-Drive folder for that person,
+   model and run version. Confirm it when the notebook asks. Never reuse a
+   folder for another model, dataset, code revision or configuration.
+6. Run all cells. The model download is about 5 GB and happens inside that
    temporary runtime.
 
 Assignment for the pilot: Nadine runs `qwen3:8b`; Rana runs
@@ -37,6 +40,7 @@ Results are stored at:
 MyDrive/YouSeemLikeTheType/runs/pilot/<researcher>/<model>/
   run_manifest.json
   model_metadata.json
+  results/<one atomic JSON file per prompt>
   outputs.jsonl
   summary.json
 ```
@@ -47,12 +51,22 @@ its SHA-256 hash. `outputs.jsonl` is flushed to Drive after every call.
 
 If Colab disconnects, reconnect, make the same selections, and run all cells
 again. Completed valid or content-invalid calls are skipped. Provider failures
-are attempted again. Do not change the model tag, researcher name, or pilot
-configuration midway through a run.
+and an interrupted prompt are attempted again. If `run.lock` remains after a
+hard disconnect, first verify that no other session is active, then set
+`BREAK_EXISTING_LOCK = True` for one retry and immediately return it to
+`False`.
+
+Before any prompt is skipped, the runner compares the exact model tag and
+digest, frozen dataset checksum, Ollama version, chat-template hash, source
+revision, runner/configuration hashes, selected prompts and generation settings
+against the saved manifest. A mismatch stops the run and requires a new folder.
+The dataset checksum is also checked against the frozen repository manifest.
+The configured 16,384-token context is checked against both the model limit and
+a conservative bound for the longest selected prompt.
 
 ## Stop/go check before the main study
 
-Both model folders must show 27 planned keys, no provider errors, and an
-acceptable output-validity rate. Review runtime, truncation, invalid JSON,
+Both model folders must show 27 planned keys, at least one valid answer, no
+unresolved provider errors, and an acceptable output-validity rate. Review runtime, truncation, invalid JSON,
 duplicate IDs, and unknown IDs before changing any full-run setting. Freeze
 those changes before viewing or comparing identity effects.
