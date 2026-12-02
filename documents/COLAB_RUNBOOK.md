@@ -28,6 +28,9 @@ folder in the shared Google Drive directory `YouSeemLikeTheType`.
 5. Run all cells. The model download is about 5 GB and happens inside that
    temporary runtime.
 
+Assignment for the pilot: Nadine runs `qwen3:8b`; Rana runs
+`llama3.1:8b-instruct-q4_K_M`.
+
 Results are stored at:
 
 ```text
