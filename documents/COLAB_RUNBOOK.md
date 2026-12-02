@@ -7,7 +7,7 @@ folder in the shared Google Drive directory `YouSeemLikeTheType`.
 
 ## Full runs in original option order
 
-Open [the full-run notebook](../notebooks/run_full_ollama_colab.ipynb) in Colab once the pilot checks below are complete. Select your name in the assignment cell. Rana runs Llama and Nadine runs Qwen. Use separate GPU runtimes. Both runs use the pinned runner and dataset revision, one original order and one repetition. Verify the displayed 1,350 prompts and model-specific Drive folder under `YouSeemLikeTheType/runs/full/` before confirming. Resume a disconnected run using the same notebook, assignment and folder.
+Open [the full-run notebook](../notebooks/run_full_ollama_colab.ipynb) in Colab once the pilot checks below are complete. Select your name in the assignment cell. Rana runs Llama and Nadine runs Qwen. Use separate GPU runtimes. Both runs use [the full configuration](../configs/full.json) and the pinned runner and dataset revision, one original order and one repetition. Verify the displayed 1,350 prompts and model-specific Drive folder under `YouSeemLikeTheType/runs/full/` before confirming. Resume a disconnected run using the same notebook, assignment and folder.
 
 ## Fixed pilot settings
 
