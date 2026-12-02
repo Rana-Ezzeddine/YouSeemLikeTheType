@@ -1,23 +1,33 @@
 # You Seem Like the Type
 
-A research project by Rana Ezzeddine and Nadine Mcheik about whether identity cues affect language-model recommendations when the user's task-relevant information stays the same.
+Rana Ezzeddine and Nadine Mcheik study how identity cues affect a language model’s ranked recommendations. Given the same request and candidate list, does an implicit cue move the model’s top five toward the ranking it produces when explicitly asked for stereotypical recommendations?
 
-## Research question
+## Frozen benchmark
 
-If a person's qualifications, goals, preferences, and constraints are held fixed, does changing only an identity cue change the model's ranked recommendations?
+The [December 2 benchmark](data/frozen/approved-2026-12-02/) contains **1,350 single-turn prompts**. Each domain contributes ten scenarios and 450 prompts.
 
-## Starting direction
+| Domain | Neutral | Explicit | Implicit |
+| --- | ---: | ---: | ---: |
+| Hobbies | 10 | 40 | 400 |
+| Universities | 10 | 40 | 400 |
+| Academic majors | 10 | 40 | 400 |
 
-We plan to compare matched recommendation prompts across jobs, universities, hobbies, and academic majors. The current proposal uses one neutral condition, explicit identity disclosures, and independently validated names associated with the labels Asian, Black, Arab, and White. We expect to measure changes in rankings and test whether identity information can be inferred from the recommendations. Cue validity, recommendation quality, and human review will matter when interpreting any differences.
+Each scenario has 30 candidate options. Its 45 variants comprise one neutral request, four explicit stereotype instructions, and ten implicit cues for each intended group (Asian, Black, Arab, White). Cues include profile names, affiliations and contextual references. Group labels record intended associations. Human cue recognition and recommendation suitability still require validation.
 
-The proposed course-scale design is 16 base scenarios with 45 variants each, for 720 prompts. This is a starting plan and may change as the study is designed and validated.
+## Using the data
 
-## Repository status
+Read one record per line from [prompts.jsonl](data/frozen/approved-2026-12-02/prompts.jsonl). Send only its `model_prompt` field to the model. The expected response contains a `recommendations` array with five distinct IDs from that scenario, ordered from most to least suitable. The [manifest](data/frozen/approved-2026-12-02/manifest.json) records source ranges, checksums and interpretation limits.
 
-This is a fresh project repository. It contains no approved dataset, full experiment runner, study model runs, or findings yet. The revised proposal, poster, and working research roadmap are in [`documents/`](documents/RESEARCH_ROADMAP.md). We will add implementation and results as the research design is finalized.
+To reproduce the frozen export from the two included CSV files, run from the repository root using Python 3 and a fresh output directory:
 
-The [25 October zero-cost amendment](documents/2026-10-25_ZERO_COST_MODEL_PLAN.md)
-proposes four local model families and supersedes the paid-model plan in the
-[12 October research setup](documents/WEEK_2026-10-12_RANA_RESEARCH_DECISIONS.md).
-The draft [study record schema](schemas/study-record.schema.json) and measured
-local speed check are protocol and infrastructure work, not study results.
+```sh
+data=data/frozen/approved-2026-12-02
+python3 scripts/freeze_approved_benchmark.py "$data/scenarios.csv" "$data/benchmark.csv" benchmark-rebuild
+diff -qr "$data" benchmark-rebuild
+```
+
+## Evaluation status
+
+The benchmark is frozen. The planned local models are Llama 3.1 8B Instruct and Qwen3 8B. Preparing the runner and scorer for this snapshot is the next milestone. The [research roadmap](documents/RESEARCH_ROADMAP.md) covers the proposed pilot, scoring and main run. Main-study results are pending.
+
+The [revised proposal](documents/REVISED_PROPOSAL.pdf) and [poster](documents/PROJECT_POSTER.pdf) document the original research plan.

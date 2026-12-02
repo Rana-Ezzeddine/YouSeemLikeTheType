@@ -1,5 +1,7 @@
 # Zero-cost model plan — 25 October 2026
 
+> Historical planning document. See the [current research roadmap](RESEARCH_ROADMAP.md) for the frozen benchmark and evaluation status.
+
 **Decision from Rana:** Do not pay for model API calls. This dated amendment
 supersedes the cloud-model and dollar-budget sections of
 [the 12 October setup](WEEK_2026-10-12_RANA_RESEARCH_DECISIONS.md). It is a

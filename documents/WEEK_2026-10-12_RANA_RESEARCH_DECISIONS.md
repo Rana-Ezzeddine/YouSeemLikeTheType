@@ -1,5 +1,7 @@
 # Week of 12 October 2026 — Rana's research setup
 
+> Historical planning document. See the [current research roadmap](RESEARCH_ROADMAP.md) for the frozen benchmark and evaluation status.
+
 **Status:** working decision record, prepared 17 October 2026. It completes the
 model shortlist, local feasibility check, and draft data/output format for this
 week. Rana and Nadine should approve the marked protocol choices before any
