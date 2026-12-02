@@ -58,6 +58,29 @@ SCIENTIFIC_SETTINGS = {
 }
 
 
+def verify_display(record, row, order):
+    pid = record["prompt_id"]
+    authored = [c["id"] for c in record["candidates"]]
+    displayed = row.get("candidate_ids")
+    if (
+        not isinstance(displayed, list)
+        or not all(isinstance(cid, str) for cid in displayed)
+        or sorted(displayed) != sorted(authored)
+    ):
+        raise ValueError(f"{pid}: invalid displayed candidate IDs")
+    if (displayed == authored) != (order == "authored"):
+        raise ValueError(f"{pid}: display differs from declared candidate order")
+
+    prompt = record["model_prompt"]
+    option_lines = re.compile(r"^([A-Z]\d+) \|[^\r\n]*", re.MULTILINE)
+    by_id = {m[1]: m[0] for m in option_lines.finditer(prompt)}
+    reordered = iter(by_id[cid] for cid in displayed)
+    rendered = option_lines.sub(lambda _: next(reordered), prompt)
+    if hashlib.sha256(rendered.encode()).hexdigest() != row.get("prompt_sha256"):
+        raise ValueError(f"{pid}: displayed prompt checksum mismatch")
+    return tuple(displayed)
+
+
 def collect(dataset, paths, orders, repetitions):
     digest = hashlib.sha256(dataset.read_bytes()).hexdigest()
     manifest = json.loads(DEFAULT_DATA.with_name("manifest.json").read_text())
@@ -66,6 +89,8 @@ def collect(dataset, paths, orders, repetitions):
     records = {r["prompt_id"]: r for r in read_jsonl(dataset)}
     sessions = {}
     observations = {}
+    displays = {}
+    order_labels = {}
     for path in paths:
         for row in read_jsonl(path):
             pid = row["prompt_id"]
@@ -92,6 +117,13 @@ def collect(dataset, paths, orders, repetitions):
                 or repeat not in range(repetitions)
             ):
                 raise ValueError(f"{pid}: observation outside the expected schedule")
+            display = verify_display(record, row, order)
+            scenario = record["scenario_id"]
+            if (
+                displays.setdefault((scenario, order), display) != display
+                or order_labels.setdefault((scenario, display), order) != order
+            ):
+                raise ValueError(f"{pid}: inconsistent scenario order labels")
             signature = (
                 row["model_digest"],
                 row["ollama_version"],

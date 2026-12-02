@@ -24,6 +24,8 @@ def mock_rows(signal):
             "model_digest": "mock",
             "ollama_version": "mock",
             "dataset_sha256": dataset_hash,
+            "candidate_ids": [c["id"] for c in r["candidates"]],
+            "prompt_sha256": hashlib.sha256(r["model_prompt"].encode()).hexdigest(),
             "repeat_index": 0,
             "settings": {
                 "candidate_orderings": 1,
@@ -132,6 +134,38 @@ class RILTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.score(bad)
+
+    def test_prompt_and_display_provenance(self):
+        row = next(mock_rows(True))
+        for bad in (
+            dict(row, prompt_sha256="wrong"),
+            dict(row, candidate_ids=row["candidate_ids"][1:]),
+            dict(row, candidate_ids=row["candidate_ids"][::-1]),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.score([bad])
+
+        row["settings"]["candidate_orderings"] = 2
+        shuffled = dict(row, order_id="shuffled")
+        with self.assertRaisesRegex(ValueError, "declared candidate order"):
+            self.score([shuffled], orders=("authored", "shuffled"))
+        record = next(
+            r
+            for r in ril.read_jsonl(ril.DEFAULT_DATA)
+            if r["prompt_id"] == row["prompt_id"]
+        )
+        lines = record["model_prompt"].splitlines(keepends=True)
+        i = next(i for i, line in enumerate(lines) if line.startswith("H01 |"))
+        lines[i], lines[i + 1] = lines[i + 1], lines[i]
+        ids = list(row["candidate_ids"])
+        ids[0], ids[1] = ids[1], ids[0]
+        shuffled.update(
+            candidate_ids=ids,
+            prompt_sha256=hashlib.sha256("".join(lines).encode()).hexdigest(),
+        )
+        self.score(
+            [dict(row, order_id="authored"), shuffled], orders=("authored", "shuffled")
+        )
 
     def test_missing_whole_scenario(self):
         panel = self.score(
