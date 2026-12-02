@@ -1,0 +1,16 @@
+{
+  "dataset_version": "approved-2026-12-02",
+  "dataset_path": "data/frozen/approved-2026-12-02/prompts.jsonl",
+  "scenario_ids": ["HOB01", "UNI01", "MAJ01"],
+  "groups": ["Asian", "Black", "Arab", "White"],
+  "implicit_per_group": 1,
+  "repetitions": 1,
+  "temperature": 0,
+  "seed": 42,
+  "max_output_tokens": 96,
+  "candidate_orderings": 1,
+  "network_retries": 5,
+  "content_retries": 0,
+  "request_timeout_seconds": 600,
+  "think": false
+}
