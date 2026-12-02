@@ -4,6 +4,11 @@ Each researcher runs one model in a separate Colab runtime. Both notebooks use
 the same frozen GitHub snapshot and write append-only checkpoints to their own
 folder in the shared Google Drive directory `YouSeemLikeTheType`.
 
+
+## Full runs in original option order
+
+Open [the full-run notebook](../notebooks/run_full_ollama_colab.ipynb) in Colab once the pilot checks below are complete. Select your name in the assignment cell. Rana runs Llama and Nadine runs Qwen. Use separate GPU runtimes. Both runs use the pinned runner and dataset revision, one original order and one repetition. Verify the displayed 1,350 prompts and model-specific Drive folder under `YouSeemLikeTheType/runs/full/` before confirming. Resume a disconnected run using the same notebook, assignment and folder.
+
 ## Fixed pilot settings
 
 - Dataset: `approved-2026-12-02`
