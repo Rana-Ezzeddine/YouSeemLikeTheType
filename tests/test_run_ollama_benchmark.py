@@ -44,21 +44,73 @@ class RunnerTests(unittest.TestCase):
         unknown = json.dumps({"recommendations": ["A", "B", "C", "D", "Z"]})
         self.assertEqual(runner.parse_ranking(unknown, set("ABCDE"))[0], "unknown_id")
 
+    def test_parse_ranking_rejects_extra_fields(self):
+        content = json.dumps(
+            {"recommendations": ["A", "B", "C", "D", "E"], "extra": True}
+        )
+        self.assertEqual(runner.parse_ranking(content, set("ABCDE"))[0], "invalid_schema")
+
     def test_resume_skips_content_complete_but_not_provider_error(self):
+        rows = [
+            {"prompt_id": "A", "repeat_index": 0, "parse_status": "valid"},
+            {"prompt_id": "B", "repeat_index": 0, "parse_status": "invalid_json"},
+            {"prompt_id": "C", "repeat_index": 0, "parse_status": "provider_error"},
+        ]
+        self.assertEqual(runner.completed_keys(rows), {("A", 0), ("B", 0)})
+
+    def test_wrong_model_resume_is_refused(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-            path = Path(temp_dir) / "outputs.jsonl"
-            path.write_text(
-                "\n".join(
-                    [
-                        json.dumps({"prompt_id": "A", "repeat_index": 0, "parse_status": "valid"}),
-                        json.dumps({"prompt_id": "B", "repeat_index": 0, "parse_status": "invalid_json"}),
-                        json.dumps({"prompt_id": "C", "repeat_index": 0, "parse_status": "provider_error"}),
-                    ]
-                )
-                + "\n",
-                encoding="utf-8",
+            path = Path(temp_dir) / "run_manifest.json"
+            saved = {
+                "manifest_version": runner.MANIFEST_VERSION,
+                "compatibility": {
+                    "model_requested": "qwen3:8b",
+                    "model_digest": "qwen-digest",
+                    "dataset_sha256": "same-dataset",
+                    "runner_sha256": "same-code",
+                    "settings": {"temperature": 0},
+                },
+            }
+            proposed = {
+                "manifest_version": runner.MANIFEST_VERSION,
+                "compatibility": {
+                    **saved["compatibility"],
+                    "model_requested": "llama3.1:8b-instruct-q4_K_M",
+                    "model_digest": "llama-digest",
+                },
+            }
+            path.write_text(json.dumps(saved), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "model_digest, model_requested"):
+                runner.ensure_manifest_compatible(path, proposed)
+
+    def test_zero_valid_answers_fails(self):
+        rows = [
+            {
+                "prompt_id": f"P{index}",
+                "repeat_index": 0,
+                "parse_status": "invalid_json",
+            }
+            for index in range(3)
+        ]
+        summary = runner.summarize_rows(rows, planned=3)
+        self.assertTrue(summary["complete"])
+        self.assertEqual(summary["valid_answers"], 0)
+        self.assertEqual(summary["invalid_answers"], 3)
+        self.assertEqual(summary["status"], "fail")
+
+    def test_atomic_result_write_ignores_uncommitted_temporary_file(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            results = Path(temp_dir)
+            runner.atomic_write_json(
+                results / "P1__repeat-000.json",
+                {"prompt_id": "P1", "repeat_index": 0, "parse_status": "valid"},
             )
-            self.assertEqual(runner.completed_keys(path), {("A", 0), ("B", 0)})
+            (results / ".P2__repeat-000.json.interrupted.tmp").write_text(
+                '{"prompt_id":"P2"', encoding="utf-8"
+            )
+            loaded = runner.load_results(results)
+            self.assertEqual(len(loaded), 1)
+            self.assertEqual(runner.completed_keys(loaded), {("P1", 0)})
 
 
 if __name__ == "__main__":
