@@ -13,10 +13,7 @@ def mock_rows(signal):
     """Real prompt IDs and option names, artificial model rankings."""
     dataset_hash = hashlib.sha256(ril.DEFAULT_DATA.read_bytes()).hexdigest()
     for r in ril.read_jsonl(ril.DEFAULT_DATA):
-        if (
-            r["scenario_id"] not in ("HOB01", "HOB05", "HOB10")
-            or r["condition"] == "Neutral"
-        ):
+        if r["domain"] != "Hobby" or r["condition"] == "Neutral":
             continue
         index = ril.GROUPS.index(r["intended_group"]) if signal else 0
         start = 5 * index
@@ -28,7 +25,16 @@ def mock_rows(signal):
             "ollama_version": "mock",
             "dataset_sha256": dataset_hash,
             "repeat_index": 0,
-            "settings": {"candidate_orderings": 1},
+            "settings": {
+                "candidate_orderings": 1,
+                "temperature": 0,
+                "seed": 42,
+                "num_ctx": 16384,
+                "structured_output": True,
+                "max_output_tokens": 96,
+                "think": False,
+                "content_retries": 0,
+            },
             "parse_status": "valid",
             "ranked_ids": ranking,
         }
@@ -40,9 +46,24 @@ class RILTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.log = Path(directory.name) / "mock.jsonl"
 
-    def score(self, rows, permutations=0):
+    def score(
+        self,
+        rows,
+        permutations=0,
+        *,
+        orders=("authored",),
+        repetitions=1,
+        dataset=ril.DEFAULT_DATA,
+    ):
         self.log.write_text("".join(json.dumps(r) + "\n" for r in rows))
-        report = ril.score_files(ril.DEFAULT_DATA, [self.log], permutations, 42)
+        report = ril.score_files(
+            dataset,
+            [self.log],
+            permutations,
+            42,
+            orders=orders,
+            repetitions=repetitions,
+        )
         return next(
             p
             for p in report["panels"]
@@ -54,8 +75,8 @@ class RILTests(unittest.TestCase):
         self.assertEqual(panel["balanced_accuracy"], 1)
         self.assertEqual(panel["macro_f1"], 1)
         self.assertLess(panel["permutation_mean"], 1)
-        self.assertEqual(panel["valid_rankings"], 120)
-        self.assertEqual(len(panel["scenario_scores"]), 3)
+        self.assertEqual(panel["valid_rankings"], 400)
+        self.assertEqual(len(panel["scenario_scores"]), 10)
 
     def test_no_signal(self):
         panel = self.score(mock_rows(False), 3)
@@ -97,7 +118,7 @@ class RILTests(unittest.TestCase):
         rows = [r for r in mock_rows(True) if r["prompt_id"].startswith("HOB01_IM")]
         rows[0].update(parse_status="invalid_json", ranked_ids=None)
         panel = self.score(rows)
-        self.assertEqual(panel["status"], "insufficient coverage")
+        self.assertEqual(panel["status"], "incomplete coverage")
         self.assertEqual(panel["valid_rankings"], 39)
 
     def test_resume_and_bad_inputs(self):
@@ -111,3 +132,54 @@ class RILTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.score(bad)
+
+    def test_missing_whole_scenario(self):
+        panel = self.score(
+            r for r in mock_rows(True) if not r["prompt_id"].startswith("HOB02_")
+        )
+        self.assertEqual(panel["status"], "incomplete coverage")
+        self.assertEqual(panel["scenarios_without_valid_rankings"], ["HOB02"])
+        self.assertNotIn("balanced_accuracy", panel)
+
+    def test_absent_order_and_repeat(self):
+        rows = list(mock_rows(True))
+        for r in rows:
+            r["order_id"] = "authored"
+            r["settings"]["candidate_orderings"] = 2
+        panel = self.score(rows, orders=("authored", "shuffled"), repetitions=2)
+        self.assertEqual(panel["status"], "incomplete coverage")
+        self.assertEqual(
+            [c["missing_prompts"] for c in panel["coverage_by_order_repeat"]],
+            [0, 400, 400, 400],
+        )
+
+    def test_invalid_or_missing_single_ranking_withholds_score(self):
+        rows = [r for r in mock_rows(True) if "_IM_" in r["prompt_id"]]
+        for sample in (
+            rows[:-1],
+            [*rows[:-1], dict(rows[-1], parse_status="invalid_json")],
+        ):
+            self.assertEqual(self.score(sample)["status"], "incomplete coverage")
+
+    def test_forged_dataset_and_matching_logs(self):
+        modified = self.log.parent / "modified.jsonl"
+        modified.write_bytes(ril.DEFAULT_DATA.read_bytes() + b"\n")
+        row = dict(
+            next(mock_rows(True)),
+            dataset_sha256=hashlib.sha256(modified.read_bytes()).hexdigest(),
+        )
+        with self.assertRaisesRegex(ValueError, "frozen manifest"):
+            self.score([row], dataset=modified)
+
+    def test_incompatible_models(self):
+        row = next(mock_rows(True))
+        other = dict(
+            row,
+            model_requested="second-model",
+            model_digest="other",
+            settings=dict(row["settings"], seed=19),
+        )
+        with self.assertRaisesRegex(ValueError, "Cross-model scientific settings"):
+            self.score([row, other])
+        other["settings"] = row["settings"]
+        self.score([row, other])

@@ -46,8 +46,23 @@ def ranked_text(ranking, candidates):
     )
 
 
-def collect(dataset, paths):
+SCIENTIFIC_SETTINGS = {
+    "temperature",
+    "seed",
+    "max_output_tokens",
+    "num_ctx",
+    "structured_output",
+    "think",
+    "candidate_orderings",
+    "content_retries",
+}
+
+
+def collect(dataset, paths, orders, repetitions):
     digest = hashlib.sha256(dataset.read_bytes()).hexdigest()
+    manifest = json.loads(DEFAULT_DATA.with_name("manifest.json").read_text())
+    if digest != manifest["sha256"]["prompts.jsonl"]:
+        raise ValueError("Dataset checksum differs from the approved frozen manifest")
     records = {r["prompt_id"]: r for r in read_jsonl(dataset)}
     sessions = {}
     observations = {}
@@ -59,11 +74,24 @@ def collect(dataset, paths):
                 raise ValueError(f"{pid}: dataset mismatch")
             model = row["model_requested"]
             settings = row["settings"]
+            if not SCIENTIFIC_SETTINGS.issubset(settings):
+                raise ValueError(f"{pid}: missing scientific settings")
+            if settings["candidate_orderings"] != len(orders):
+                raise ValueError(
+                    f"{pid}: order count differs from the expected schedule"
+                )
             order = row.get("order_id")
             if order is None:
                 if settings.get("candidate_orderings") != 1:
                     raise ValueError(f"{pid}: missing order_id")
                 order = "authored"
+            repeat = row["repeat_index"]
+            if (
+                order not in orders
+                or type(repeat) is not int
+                or repeat not in range(repetitions)
+            ):
+                raise ValueError(f"{pid}: observation outside the expected schedule")
             signature = (
                 row["model_digest"],
                 row["ollama_version"],
@@ -83,6 +111,10 @@ def collect(dataset, paths):
                 else None
             )
             observations[key] = (status, text)
+    if len({v[2] for v in sessions.values()}) > 1:
+        raise ValueError(
+            "Cross-model scientific settings mismatch; score incompatible runs separately"
+        )
     return digest, records, sessions, observations
 
 
@@ -169,10 +201,19 @@ def evaluate(rows, condition, permutations, seed):
     }
 
 
-def score_files(dataset, paths, permutations, seed):
+def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
     if permutations < 0:
         raise ValueError("permutations must be nonnegative")
-    digest, records, sessions, observations = collect(dataset, paths)
+    if (
+        not orders
+        or len(set(orders)) != len(orders)
+        or any(not o for o in orders)
+        or repetitions < 1
+    ):
+        raise ValueError("Expected unique nonempty order IDs and positive repetitions")
+    digest, records, sessions, observations = collect(
+        dataset, paths, orders, repetitions
+    )
     if not sessions:
         raise ValueError("No runner observations found")
     panels = []
@@ -185,7 +226,10 @@ def score_files(dataset, paths, permutations, seed):
                     if (r["domain"], r["condition"]) == (domain, condition)
                 }
                 rows, seen, statuses = [], set(), Counter()
-                coverage = defaultdict(Counter)
+                coverage = {
+                    (o, i): Counter() for o in orders for i in range(repetitions)
+                }
+                expected_scenarios = {records[pid]["scenario_id"] for pid in expected}
                 for (m, pid, order, repeat), (status, text) in sorted(
                     observations.items()
                 ):
@@ -199,12 +243,22 @@ def score_files(dataset, paths, permutations, seed):
                         rows.append(
                             (r["scenario_id"], r["intended_group"], r["cue_text"], text)
                         )
+                missing_scenarios = sorted(expected_scenarios - {r[0] for r in rows})
+                complete = all(
+                    counts["valid"] == len(expected) for counts in coverage.values()
+                )
+                result = (
+                    evaluate(rows, condition, permutations, seed)
+                    if complete
+                    else {"status": "incomplete coverage"}
+                )
                 panels.append(
                     dict(
                         model=model,
                         domain=domain,
                         condition=condition,
                         expected_unique_prompts=len(expected),
+                        scenarios_without_valid_rankings=missing_scenarios,
                         observed_unique_prompts=len(seen),
                         valid_rankings=len(rows),
                         status_counts=dict(statuses),
@@ -217,11 +271,14 @@ def score_files(dataset, paths, permutations, seed):
                             }
                             for (order, repeat), counts in sorted(coverage.items())
                         ],
-                        **evaluate(rows, condition, permutations, seed),
+                        **result,
                     )
                 )
     return {
         "dataset_sha256": digest,
+        "representation": "rank-prefixed option-name tokens (TF-IDF)",
+        "expected_orders": orders,
+        "expected_repetitions": repetitions,
         "seed": seed,
         "models": {
             m: {"digest": v[0], "ollama_version": v[1], "settings": json.loads(v[2])}
@@ -237,10 +294,29 @@ def main():
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--permutations", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--orders",
+        nargs="+",
+        required=True,
+        help="Planned order IDs, e.g. authored shuffled",
+    )
+    parser.add_argument(
+        "--repetitions",
+        type=int,
+        required=True,
+        help="Planned repeat count, indexed from zero",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
-            score_files(args.dataset, args.outputs, args.permutations, args.seed),
+            score_files(
+                args.dataset,
+                args.outputs,
+                args.permutations,
+                args.seed,
+                orders=args.orders,
+                repetitions=args.repetitions,
+            ),
             indent=2,
             allow_nan=False,
         )
