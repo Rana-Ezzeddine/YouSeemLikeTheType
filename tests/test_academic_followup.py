@@ -43,6 +43,6 @@ class AcademicFollowupTests(unittest.TestCase):
             elif cue:
                 expected = base + "\n\n" + cue
             self.assertEqual(row["model_prompt"].split("\n\nAvailable ", 1)[0], expected)
-        config = json.loads((followup.ROOT / "configs/academic-followup-v1.json").read_text())
+        config = json.loads((followup.ROOT / "configs/academic-followup-v2.json").read_text())
         self.assertEqual(runner.select_records(records, "full", config), records)
         runner.verify_context_window(records, config["num_ctx"], config["max_output_tokens"])

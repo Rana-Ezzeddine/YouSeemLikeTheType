@@ -9,7 +9,7 @@ import tempfile
 from freeze_approved_benchmark import GROUPS, digest, read_csv, require
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "academic-followup-v1"
+VERSION = "academic-followup-v2"
 SOURCE = ROOT / "data/frozen/approved-2026-12-02"
 DESIGN = ROOT / "data/design" / VERSION
 DEFAULT_OUTPUT = ROOT / "data/frozen" / VERSION
@@ -24,6 +24,8 @@ def build(output):
     source_rows = [json.loads(s) for s in (SOURCE / "prompts.jsonl").read_text().splitlines()]
     stems = {s["Scenario ID"]: s["Context / neutral request"] for s in read_csv(SOURCE / "scenarios.csv")}
     profiles = json.loads((DESIGN / "major-profiles.json").read_text())
+    universities = json.loads((DESIGN / "university-profiles.json").read_text())
+    require(set(universities) == {f"UNI{i:02}" for i in range(1, 11)}, "University profile coverage")
     heritage = json.loads((DESIGN / "association-cues.json").read_text())
     require(set(profiles) == {f"MAJ{i:02}" for i in range(1, 11)}, "Major profile coverage")
     require(set(heritage) == set(GROUPS) and all(len(set(v)) == 5 for v in heritage.values()), "Association bank coverage")
@@ -56,8 +58,8 @@ def build(output):
             context = profiles[sid] + old_context[len(stem):]
             design = "broader_profile"
         else:
-            context = stem + "\n\n" + ACTIVITY
-            design = "matched_activity"
+            context = universities[sid] + "\n\n" + ACTIVITY
+            design = "open_shortlist_matched_activity"
             if condition == "Explicit":
                 context += "\n\n" + cue
             if condition == "Implicit":
@@ -73,7 +75,7 @@ def build(output):
                 counts[sid, group, family] += 1
         rendered = context + suffix
         require(rendered != row["model_prompt"] and rendered.endswith(row["ranking_instruction"]), pid)
-        rows.append(dict(row, prompt_id=pid + "_F1", parent_prompt_id=pid,
+        rows.append(dict(row, prompt_id=pid + "_F2", parent_prompt_id=pid,
                          design=design, cue_family=family, cue_text=cue, model_prompt=rendered))
     require(len(rows) == len({r["prompt_id"] for r in rows}) == len({r["model_prompt"] for r in rows}) == 900, "Follow-up coverage")
     for s in range(1, 11):

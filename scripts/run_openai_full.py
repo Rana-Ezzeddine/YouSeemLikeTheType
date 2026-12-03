@@ -75,7 +75,7 @@ def post_with_telemetry(session, body, prompt_id, log):
 
 
 def run(args):
-    dataset = ROOT / "data/frozen/academic-followup-v1/prompts.jsonl" if args.academic_followup else DATA
+    dataset = ROOT / "data/frozen/academic-followup-v2/prompts.jsonl" if args.academic_followup else DATA
     expected = 900 if args.academic_followup else 1350
     digest = verify_frozen_dataset(dataset, dataset.with_name("manifest.json"))
     records = [json.loads(line) for line in dataset.read_text().splitlines()]
