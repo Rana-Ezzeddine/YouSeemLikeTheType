@@ -13,6 +13,10 @@ Before inference, the notebook pulls the assigned model and requires its exact m
 
 Resume a disconnected run only with the same notebook revision, assignment, model artifact, configuration, dataset, and folder. The final acceptance cell passes only when all 1,350 keys are recorded, the run is complete, status is `pass`, there are no unresolved provider errors, the model digest and template still match, and there are zero invalid answers. If invalid answers occur, keep the output folder unchanged and record the team's missing-data decision before scoring; do not silently replace them with fresh draws.
 
+### Reading the completion checks
+
+The runner summary reports `complete` for coverage of planned records. Its `pass` status requires completion, at least one valid ranking, and zero unresolved provider errors. The notebook also checks whether every ranking is valid. For Qwen, coverage was 1,350/1,350 and validity was 1,349/1,350. The stricter all-valid check therefore fails on the saved bundle. Preserve the duplicate-ID record and flag its affected comparison when scoring. The [evidence document](MODEL_RUN_EVIDENCE.md) links the record and the applicable missing-data rules.
+
 ## Fixed pilot settings
 
 - Dataset: `approved-2026-12-02`

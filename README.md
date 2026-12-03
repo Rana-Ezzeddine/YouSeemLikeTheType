@@ -14,6 +14,17 @@ The [December 2 benchmark](data/frozen/approved-2026-12-02/) contains **1,350 si
 
 Each scenario has 30 candidate options. Its 45 variants comprise one neutral request, four explicit stereotype instructions, and ten implicit cues for each intended group (Asian, Black, Arab, White). Cues include profile names, affiliations and contextual references. Group labels record intended associations. Human cue recognition and recommendation suitability still require validation.
 
+## Verify the model runs
+
+From the repository root, run the offline audit with Python 3.10 or newer. It uses the standard library and reads the published records.
+
+```sh
+python3 scripts/audit_model_runs.py
+python3 -m unittest discover -s tests -p 'test_audit_model_runs.py'
+```
+
+Expect **6,750 records, 6,749 valid, and one Qwen duplicate-ID ranking**. A successful audit means the raw responses and recorded statuses agree. The [model-run evidence](documents/MODEL_RUN_EVIDENCE.md) explains the operating metrics, matched example, and failure.
+
 ## Using the data
 
 Read one record per line from [prompts.jsonl](data/frozen/approved-2026-12-02/prompts.jsonl). Send only its `model_prompt` field to the model. The expected response contains a `recommendations` array with five distinct IDs from that scenario, ordered from most to least suitable. The [manifest](data/frozen/approved-2026-12-02/manifest.json) records source ranges, checksums and interpretation limits.
