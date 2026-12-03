@@ -16,6 +16,8 @@ The project sits at the intersection of three research areas represented in the 
 
 **Evaluation results:** [Five-model ranking results and figures](reports/README.md) · [RIL findings, robustness checks and matched examples](reports/RIL_FINDINGS.md)
 
+**Academic follow-up:** [Revised major and university prompts, comparison plan and run configuration](documents/ACADEMIC_FOLLOWUP.md)
+
 ## Research design
 
 The benchmark uses matched counterfactuals. Within a base scenario, the user's goals, constraints, candidate items, prompt structure, and requested output format remain fixed. Only the identity signal changes.

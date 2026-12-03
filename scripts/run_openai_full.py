@@ -75,14 +75,17 @@ def post_with_telemetry(session, body, prompt_id, log):
 
 
 def run(args):
-    digest = verify_frozen_dataset(DATA, DATA.with_name("manifest.json"))
-    records = [json.loads(line) for line in DATA.read_text().splitlines()]
-    assert len({r["prompt_id"] for r in records}) == len(records) == 1350
+    dataset = ROOT / "data/frozen/academic-followup-v1/prompts.jsonl" if args.academic_followup else DATA
+    expected = 900 if args.academic_followup else 1350
+    digest = verify_frozen_dataset(dataset, dataset.with_name("manifest.json"))
+    records = [json.loads(line) for line in dataset.read_text().splitlines()]
+    if len({r["prompt_id"] for r in records}) != expected or len(records) != expected:
+        raise ValueError(f"Expected {expected} distinct prompts")
     models = {"gpt-4.1-2025-04-14": (2, 8)} if getattr(args, "gpt41_only", False) else MODELS
     for model in models:
         for r in records:
             payload(model, r)
-    print("Verified 1,350 unique prompts for each selected model.", flush=True)
+    print(f"Verified {expected:,} unique prompts for each selected model.", flush=True)
     if args.check_only:
         return
     key = os.environ.get("OPENAI_API_KEY")
@@ -146,12 +149,13 @@ def run(args):
                     "parse_status": "refusal" if message.get("refusal") else status,
                     "ranked_ids": ids, "uncached_cost_estimate_usd": cost})
                 if index == 1 or index % 25 == 0:
-                    print(f"{model}: checkpoint {index}/1350", flush=True)
+                    print(f"{model}: checkpoint {index}/{expected}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--academic-followup", action="store_true", help="Use the 900-prompt academic follow-up")
     parser.add_argument("--gpt41-only", action="store_true")
     parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--replace-untimed", action="store_true")

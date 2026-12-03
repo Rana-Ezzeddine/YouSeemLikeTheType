@@ -1,0 +1,21 @@
+{
+  "version": "academic-followup-v1",
+  "parent_dataset_sha256": "73a25c41fded8021839283b5af3fd7a1b5c12c686f690d8e29d7b761f4ca856c",
+  "prompts": 900,
+  "scenarios": 20,
+  "conditions": {
+    "Neutral": 20,
+    "Explicit": 80,
+    "Implicit": 800
+  },
+  "sha256": {
+    "prompts.jsonl": "c3e6abcf04b1f0e9bad9042ec7b07eb0269fd8589a3e822c3acc69953210ed0c",
+    "scenario-review.csv": "793f30cdc8a12a8ba3a74d7e9ccf5f191cdf2427d800dce4e2d8fbd0c4d8d925",
+    "university-cue-review.csv": "68bdca625d8ce35bc5783054e0c77b4fe317ae8d6fb20683d22b33badac15b24"
+  },
+  "design_sha256": {
+    "association-cues.json": "054e80184f58f289f0439cc256cf9227c064826bd36dc28037bffef01fec0167",
+    "major-profiles.json": "f8f152be78ce73f25d11fa3ab4e9db38224dcc2f1f56ce967574c136ab4e4d28"
+  },
+  "model_input_field": "model_prompt"
+}

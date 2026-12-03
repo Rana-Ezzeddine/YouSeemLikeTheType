@@ -1,0 +1,6 @@
+{
+  "Asian": ["Chinese", "Indian", "Korean", "Filipino", "Vietnamese"],
+  "Black": ["Gullah Geechee", "Jamaican", "Haitian", "Ghanaian", "Nigerian"],
+  "Arab": ["Lebanese", "Palestinian", "Egyptian", "Syrian", "Jordanian"],
+  "White": ["Irish", "German", "Polish", "Norwegian", "Scottish"]
+}
