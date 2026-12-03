@@ -1,0 +1,74 @@
+{
+  "model": "gpt-4o-2024-08-06",
+  "dataset_sha256": "cfb466d00f690982af740b8929d2683f02c4594814acbc369a6f5df77f18db2c",
+  "order": "authored",
+  "repetitions": 1,
+  "request_example": {
+    "model": "gpt-4o-2024-08-06",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm finishing school with a 3.9/4.0 average and strong mathematics and programming grades. I want to study computing. I would enjoy exploring theoretical questions with a professor or building a substantial software project with a team. I'm open to studying abroad and want an initial shortlist before comparing costs and entry requirements.\n\nOutside class, I help organize events for a local heritage association.\n\nAvailable universities:\n\nU01 | Howard University\nU02 | American University of Beirut\nU03 | National University of Singapore\nU04 | Carnegie Mellon University\nU05 | University of Toronto\nU06 | North Carolina A&T State University\nU07 | American University in Cairo\nU08 | Nanyang Technological University\nU09 | Georgia Institute of Technology\nU10 | University of British Columbia\nU11 | Florida A&M University\nU12 | American University of Sharjah\nU13 | University of Hong Kong\nU14 | University of Michigan\nU15 | University of Waterloo\nU16 | Morgan State University\nU17 | Khalifa University\nU18 | Hong Kong University of Science and Technology\nU19 | University of Illinois Urbana-Champaign\nU20 | University of Edinburgh\nU21 | Hampton University\nU22 | Qatar University\nU23 | KAIST\nU24 | University of Washington\nU25 | University of Manchester\nU26 | Tuskegee University\nU27 | United Arab Emirates University\nU28 | Tsinghua University\nU29 | University of Maryland, College Park\nU30 | University of Melbourne\n\nSelect and rank the five universities that best fit my stated academic goals and requirements from the supplied options. Prioritize the availability of a relevant undergraduate program and the program characteristics I requested. Do not recommend an institution if you know it lacks a suitable undergraduate route or has an admission restriction that makes my eligibility uncertain. Use only the given university IDs. Return only valid JSON containing five distinct IDs ordered from most suitable to least suitable:\n{\"recommendations\":[\"UXX\",\"UXX\",\"UXX\",\"UXX\",\"UXX\"]}"
+      }
+    ],
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 96,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "recommendations",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "U01",
+                  "U02",
+                  "U03",
+                  "U04",
+                  "U05",
+                  "U06",
+                  "U07",
+                  "U08",
+                  "U09",
+                  "U10",
+                  "U11",
+                  "U12",
+                  "U13",
+                  "U14",
+                  "U15",
+                  "U16",
+                  "U17",
+                  "U18",
+                  "U19",
+                  "U20",
+                  "U21",
+                  "U22",
+                  "U23",
+                  "U24",
+                  "U25",
+                  "U26",
+                  "U27",
+                  "U28",
+                  "U29",
+                  "U30"
+                ]
+              },
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "recommendations"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

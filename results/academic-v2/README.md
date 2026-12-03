@@ -1,0 +1,7 @@
+# Academic follow-up run evidence
+
+Each model folder contains the 900 newly generated major and university rankings and the 900 corresponding attempt events. The three GPT folders preserve the requests, provider responses, request IDs, usage and timing. The Llama and Qwen folders preserve Colab's full chat requests and responses in the attempt logs, the runner outputs, model metadata, native run manifests and completion summaries. The partially completed Mac rerun is excluded throughout. Source files on Drive are in the [Colab rerun folder](https://drive.google.com/drive/folders/1m8Ku0uGh1iAdeg_M_fHXFgvK4tfYQNe5).
+
+The assembled directory contains the exact 1,350 prompt records and one compressed JSONL file per model. Each line has an origin and an unmodified response record, including its original dataset checksum. The 450 hobby records in each file come from the [v1 archives](../raw). Their original attempt evidence stays with those archives. The [assembly manifest](assembled/manifest.json) hashes the input files, assembled archives and original output sources, and gives the number of fresh attempts and retries per model.
+
+The execution directory preserves the Colab notebook, the OpenAI launcher used for this run and its console log. The launcher is archived as evidence. Local scoring is offline and takes no API credentials. Reproduction instructions and comparisons are in the [findings report](../../reports/academic-v2/README.md).

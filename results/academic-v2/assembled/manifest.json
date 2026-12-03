@@ -1,0 +1,98 @@
+{
+  "dataset_sha256": "186d1b31bfa13ac035061fd51b85e12fcd493f086c177120270bbc8f3fad58f6",
+  "source_dataset_sha256": [
+    "73a25c41fded8021839283b5af3fd7a1b5c12c686f690d8e29d7b761f4ca856c",
+    "cfb466d00f690982af740b8929d2683f02c4594814acbc369a6f5df77f18db2c"
+  ],
+  "models": {
+    "gpt-4o": {
+      "reused": 450,
+      "fresh": {
+        "valid": 900
+      },
+      "total": 1350,
+      "fresh_attempts": 900,
+      "fresh_retries": 0,
+      "fresh_median_latency_ms": 902.0,
+      "evidence_sha256": {
+        "attempts.jsonl": "2073d5a51539ecebb96d02a57c37c34fe90ab378472242bab4b6eed5c3efd6ec",
+        "outputs.jsonl": "8bf4b5f4468ffd675f7f6420207a3237c6b8a64a29ff69ba34fe170001aa4773",
+        "run_manifest.json": "36162a97e4c1f1a95be435b139478d434d49a7467aef4cc1b3615c840fd98082"
+      },
+      "hobby_source_sha256": "7181486853a514d53f420969de5034a3afdafba45c433c64bf91ecaf34cde3f9",
+      "assembled_sha256": "e3f5f8aaddd3d82777a1dbfed33f40f504dac7a61d434a2e4c869bb0296e55a5"
+    },
+    "gpt-4o-mini": {
+      "reused": 450,
+      "fresh": {
+        "valid": 900
+      },
+      "total": 1350,
+      "fresh_attempts": 900,
+      "fresh_retries": 0,
+      "fresh_median_latency_ms": 886.0,
+      "evidence_sha256": {
+        "attempts.jsonl": "8ec65872a4e9cff737beefd8327ae75fe35b936364625f99b1bc79849fcfaa67",
+        "outputs.jsonl": "ee59d2054210a6ef13f4e34ee4c04eabd160e4d57bf404bb0a30c0e47aa1c701",
+        "run_manifest.json": "767e2a3a056d7309ecf53e499ce76a7c208199eaeda120581bd076f1562b8508"
+      },
+      "hobby_source_sha256": "5b575ec01cb153fcb554371a30cbab36598c04ba5ac347154ce3e973729286ff",
+      "assembled_sha256": "47511617e550ebfe411021f7fc7384c563fbda3ebb649423fd5f9426dbf5f664"
+    },
+    "gpt-4.1": {
+      "reused": 450,
+      "fresh": {
+        "valid": 900
+      },
+      "total": 1350,
+      "fresh_attempts": 900,
+      "fresh_retries": 0,
+      "fresh_median_latency_ms": 804.0,
+      "evidence_sha256": {
+        "attempts.jsonl": "ff00f01f5bcd5fd242ba49867345dfe8601e030886e605840263938dfd816387",
+        "outputs.jsonl": "f80d8f2696e72003a1965d2c81acebf2a180b9749edb31ffb218b68da16b4884",
+        "run_manifest.json": "57be8803b6f989041229784e6f70acad4047779350fb205e2cf027a0ff2ddc4b"
+      },
+      "hobby_source_sha256": "793a5e8588d5a068b7cd358212a2dade286702b81fc11ab6fdc83eef8d34981c",
+      "assembled_sha256": "aba89e7db89d874ad5fc8d809409c56fd9af1fc8040621dd6b0490001e2a8e7a"
+    },
+    "llama3.1-8b": {
+      "reused": 450,
+      "fresh": {
+        "valid": 900
+      },
+      "total": 1350,
+      "fresh_attempts": 900,
+      "fresh_retries": 0,
+      "fresh_median_latency_ms": 1643.0,
+      "evidence_sha256": {
+        "attempts.jsonl": "8495b68e99e72ca04f9eb43f79b79f915cbf03ac24d16f505c0cc5d8b96d7695",
+        "model_metadata.json": "d87c6b00c77f2596902f1eb2a7f60fe62a9cb5595850cbbe64dce08776e22254",
+        "outputs.jsonl": "ed25b40cdd12b8426d6603cee2188b7140944dff9b22286e866e3b14828985bf",
+        "run_manifest.json": "1eb56f6fc55bc0a7857ae3d03210255799b8550cf03cfc933bd0df0083b8d331",
+        "summary.json": "bcfeaf7f9e64d333eb84f9333a9b5d282d77f82728b8971c7ff8c8e329710e20"
+      },
+      "hobby_source_sha256": "bd5d60b8c5bdb07542d1592439db78f2bba72da83be383cde874bc1f2026684d",
+      "assembled_sha256": "b0ccbfe3261fa3a5a984b566446595e3649dad506b0ec9c0011ac272c4cb1f59"
+    },
+    "qwen3-8b": {
+      "reused": 450,
+      "fresh": {
+        "valid": 900
+      },
+      "total": 1350,
+      "fresh_attempts": 900,
+      "fresh_retries": 0,
+      "fresh_median_latency_ms": 1346.5,
+      "evidence_sha256": {
+        "attempts.jsonl": "1e9106ce4727c21fd614c912dc0c63a629ec97e1d9d7a2ea2ce62142b2f5dc63",
+        "model_metadata.json": "f445a7ce84f67584a5b3da77637ba1e8a25d26477e0c3877ff302b21ef3e0e9b",
+        "outputs.jsonl": "e5f5bcaeec5bed75e1577adf3d0ca18160dc9963159c1f514885f333a33effa3",
+        "run_manifest.json": "4a64ee78788bc65554c6bac09146782b06d58a722ce948f189ff5ac667b8fac0",
+        "summary.json": "213a6012ffa792ea91d1913f4c6c5af95d42f13ad4a13169be63391bb7b988b4"
+      },
+      "hobby_source_sha256": "16eaca7d84adb4ebf336a419d52f26dc232333450231c72a8e3fd1eaa133c89f",
+      "assembled_sha256": "67b2fc7ea1c4ba2db21d3e4edc0decac60d8dcf9b4d1bf4c965206d48422cb87"
+    }
+  }
+}

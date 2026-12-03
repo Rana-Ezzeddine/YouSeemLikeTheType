@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "created_at_utc": "2026-12-03T22:44:52.165601+00:00",
+  "compatibility": {
+    "source_revision": "036aab818b5038c80654cfc7a770626125d83a84",
+    "runner_sha256": "d4f289da7534a9729be3692298ded30c197308104f20353fed2116aebd6e4f19",
+    "config_sha256": "7446cdfd81fc6231e8fa81ae95c3db669ad2319dc77b6334f38d2764de9d7bdb",
+    "dataset_version": "academic-followup-v2",
+    "dataset_sha256": "cfb466d00f690982af740b8929d2683f02c4594814acbc369a6f5df77f18db2c",
+    "mode": "full",
+    "researcher": "Rana (Colab GPU rerun)",
+    "model_requested": "llama3.1:8b-instruct-q4_K_M",
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "ollama_version": "0.40.19",
+    "template_sha256": "948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85",
+    "selected_prompt_ids_sha256": "8d2fdab0d2270c20981837f77d6bae90f32703c86b099585cf973b647cfdecce",
+    "settings": {
+      "repetitions": 1,
+      "temperature": 0,
+      "seed": 42,
+      "max_output_tokens": 96,
+      "num_ctx": 16384,
+      "candidate_orderings": 1,
+      "network_retries": 5,
+      "content_retries": 0,
+      "request_timeout_seconds": 600,
+      "think": false
+    }
+  },
+  "dataset_path": "/content/academic-v2/data/frozen/academic-followup-v2/prompts.jsonl",
+  "selected_prompt_count": 900,
+  "planned_call_count": 900,
+  "context_check": {
+    "longest_prompt_id": "UNI06_EX_ASIAN_F2",
+    "longest_prompt_utf8_bytes": 2164,
+    "conservative_required_context": 2772,
+    "configured_num_ctx": 16384
+  },
+  "model_metadata_file": "model_metadata.json",
+  "runtime": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  }
+}

@@ -4,6 +4,8 @@
 
 Rana Ezzeddine and Nadine Mcheik · American University of Beirut
 
+[Five-model academic follow-up results and v1 comparison](reports/academic-v2/README.md)
+
 Large language models increasingly act as recommendation systems: they rank universities, academic majors, hobbies, and jobs from natural-language requests. This project asks a narrow but consequential question:
 
 > When task-relevant information is held fixed, does an identity cue change a model's ranking—and does the change reflect useful personalization or unsupported group stereotyping?

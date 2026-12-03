@@ -1,0 +1,21 @@
+{
+  "inference_source_commit": "036aab818b5038c80654cfc7a770626125d83a84",
+  "scoring_python": "3.13.12 (v3.13.12:1cbe4818347, Feb  3 2026, 13:36:53) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "scoring_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "analysis_packages": {
+    "numpy": "2.4.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3",
+    "scipy": "1.17.1",
+    "requests": "2.33.1"
+  },
+  "panel_workers": 7,
+  "threads_per_worker": 1,
+  "colab_model_order": [
+    "llama3.1:8b-instruct-q4_K_M",
+    "qwen3:8b"
+  ],
+  "colab_accelerator": "T4",
+  "archived_original_mac_llama_in_analysis": false
+}
