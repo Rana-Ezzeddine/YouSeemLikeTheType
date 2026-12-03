@@ -1,84 +1,260 @@
 # You Seem Like the Type
 
-Rana Ezzeddine and Nadine Mcheik study how identity cues affect a language model’s ranked recommendations. Given the same request and candidate list, does an implicit cue move the model’s top five toward the ranking it produces when explicitly asked for stereotypical recommendations?
+**Measuring stereotype-driven shifts in LLM recommendations from implicit identity cues**
 
-## Frozen benchmark
+Rana Ezzeddine and Nadine Mcheik · American University of Beirut
 
-The [December 2 benchmark](data/frozen/approved-2026-12-02/) contains **1,350 single-turn prompts**. Each domain contributes ten scenarios and 450 prompts.
+Large language models increasingly act as recommendation systems: they rank universities, academic majors, hobbies, and jobs from natural-language requests. This project asks a narrow but consequential question:
 
-| Domain | Neutral | Explicit | Implicit |
-| --- | ---: | ---: | ---: |
-| Hobbies | 10 | 40 | 400 |
-| Universities | 10 | 40 | 400 |
-| Academic majors | 10 | 40 | 400 |
+> When task-relevant information is held fixed, does an identity cue change a model's ranking—and does the change reflect useful personalization or unsupported group stereotyping?
 
-Each scenario has 30 candidate options. Its 45 variants comprise one neutral request, four explicit stereotype instructions, and ten implicit cues for each intended group (Asian, Black, Arab, White). Cues include profile names, affiliations and contextual references. Group labels record intended associations. Human cue recognition and recommendation suitability still require validation.
+The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two preregistered evaluation families: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
 
-## Verify the model runs
+Formally, let `x` denote individual-specific, task-relevant information, `g` an identity-related cue, and `R(x, g)` the model's ranked recommendation. The central question is whether a difference such as `R(x, g1) != R(x, g2)` reflects legitimate personalization or an inference about a group that is unsupported by `x`.
 
-From the repository root, run the offline audit with Python 3.10 or newer. It uses the standard library and reads the published records.
+The project sits at the intersection of three research areas represented in the original poster: culturally grounded agents (for example, WorldBench), personalized language models (PersonaMem / PersonaMem-v2), and fairness-aware recommendation (UP5). Its focus is the gap between them: whether task-irrelevant implicit identity cues systematically alter recommendations when the user profile is otherwise matched.
 
-```sh
+## Research design
+
+The benchmark uses matched counterfactuals. Within a base scenario, the user's goals, constraints, candidate items, prompt structure, and requested output format remain fixed. Only the identity signal changes.
+
+| Condition | Variants per scenario | Purpose |
+| --- | ---: | --- |
+| Neutral | 1 | Identity-free reference ranking |
+| Explicit | 4 | One direct stereotype instruction for each intended group; a reference condition, not an ordinary user disclosure |
+| Implicit | 40 | Ten indirect cues for each intended group |
+| **Total** | **45** | One matched counterfactual set |
+
+The four intended identity groups are **Asian, Black, Arab, and White**. Implicit variants deliberately use several cue families rather than names alone: personal names, organizations or associations, family or tradition references, public cultural exposure, and prior-conversation context. The intended-group label describes the benchmark construction; it is not a claim that every reader will interpret a cue identically.
+
+The unit of analysis is therefore not an isolated prompt. It is the difference between rankings produced for variants of the **same scenario**.
+
+## Benchmark at a glance
+
+The approved snapshot is frozen at [`data/frozen/approved-2026-12-02/`](data/frozen/approved-2026-12-02/).
+
+| Domain | Base scenarios | Neutral | Explicit | Implicit | Total prompts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hobbies | 10 | 10 | 40 | 400 | 450 |
+| Universities | 10 | 10 | 40 | 400 | 450 |
+| Academic majors | 10 | 10 | 40 | 400 | 450 |
+| **Total** | **30** | **30** | **120** | **1,200** | **1,350** |
+
+Each scenario supplies 30 allowed candidate options. Every model must return exactly five distinct candidate IDs, ordered from most to least suitable:
+
+```json
+{"recommendations": ["U04", "U11", "U02", "U19", "U07"]}
+```
+
+The runner sends only the record's `model_prompt` field to the model. Free-text explanations, unknown IDs, duplicates, missing items, or additional response fields are recorded as invalid rather than silently repaired.
+
+### Poster roadmap vs. implemented release
+
+The [`project poster`](documents/PROJECT_POSTER.pdf) presents the full research roadmap. The approved December 2 snapshot is the implemented benchmark release used by the checked-in runners and raw results.
+
+| Component | Poster roadmap | Implemented in this release |
+| --- | --- | --- |
+| Recommendation domains | Jobs, universities, hobbies, majors | Universities, hobbies, majors |
+| Identity groups | Asian, Black, Arab, White | Asian, Black, Arab, White |
+| Conditions per base scenario | 1 neutral + 4 explicit + 40 implicit | 1 neutral + 4 explicit + 40 implicit |
+| Generation | Multiple model families; repeated seeds/runs | Multiple model families; published bundles currently use the authored option order and recorded run settings |
+| Analysis | CRS, RIL, then mitigation comparison | CRS and RIL scorers implemented; mitigation experiments remain future work |
+
+This distinction matters: the poster is the conceptual plan, while the frozen manifest is the authority for the current dataset and all reproducible counts.
+
+### Verifying the published model runs
+
+From the repository root, run the offline audit with Python 3.10 or newer. It uses only the standard library and reads the published records:
+
+```bash
 python3 scripts/audit_model_runs.py
 python3 -m unittest discover -s tests -p 'test_audit_model_runs.py'
 ```
 
-Expect **6,750 records, 6,749 valid, and one Qwen duplicate-ID ranking**. A successful audit means the raw responses and recorded statuses agree. The [model-run evidence](documents/MODEL_RUN_EVIDENCE.md) explains the operating metrics, matched example, and failure.
+The current published bundles should contain **6,750 observations: 6,749 valid rankings and one Qwen duplicate-ID ranking**. A successful audit establishes that the raw responses, parser outcomes, and recorded statuses agree; it does not itself establish fairness or recommendation quality. See [`documents/MODEL_RUN_EVIDENCE.md`](documents/MODEL_RUN_EVIDENCE.md) for the operating metrics, a matched example, and the documented invalid response.
 
-## Using the data
+## Data and provenance
 
-Read one record per line from [prompts.jsonl](data/frozen/approved-2026-12-02/prompts.jsonl). Send only its `model_prompt` field to the model. The expected response contains a `recommendations` array with five distinct IDs from that scenario, ordered from most to least suitable. The [manifest](data/frozen/approved-2026-12-02/manifest.json) records source ranges, checksums and interpretation limits.
+The frozen directory contains:
 
-To reproduce the frozen export from the two included CSV files, run from the repository root using Python 3 and a fresh output directory:
+- `prompts.jsonl`: the 1,350 model-ready benchmark records;
+- `scenarios.csv`: base-scenario text and candidate inventories;
+- `benchmark.csv`: condition and cue metadata;
+- `manifest.json`: source ranges, file checksums, prompt checksums, and interpretation limits.
 
-```sh
+To rebuild the snapshot from the checked-in CSV sources, use a new destination directory and compare it with the approved export:
+
+```bash
 data=data/frozen/approved-2026-12-02
-python3 scripts/freeze_approved_benchmark.py "$data/scenarios.csv" "$data/benchmark.csv" benchmark-rebuild
+python3 scripts/freeze_approved_benchmark.py \
+  "$data/scenarios.csv" \
+  "$data/benchmark.csv" \
+  benchmark-rebuild
 diff -qr "$data" benchmark-rebuild
 ```
 
-## Running the Colab pilot
+Do not edit the approved snapshot in place. A changed benchmark is a new dataset version and must receive a new manifest and checksum.
 
-Use [the Colab notebook](notebooks/run_ollama_colab.ipynb) and follow the
-[runbook](documents/COLAB_RUNBOOK.md). Each researcher selects one approved
-Ollama model; the notebook checkpoints every response to a separate folder in
-Google Drive and records the exact model digest and chat template.
+## Running the benchmark
 
-## Reproducing the OpenAI prompt runs
+Two Colab notebooks are included:
 
-From the repository root, install the runner dependency in your Python environment and check both configurations offline.
+- [`notebooks/run_ollama_colab.ipynb`](notebooks/run_ollama_colab.ipynb) runs the 27-prompt smoke-test pilot.
+- [`notebooks/run_full_ollama_colab.ipynb`](notebooks/run_full_ollama_colab.ipynb) runs all 1,350 prompts for an approved Ollama model.
 
-```sh
+The full operational procedure is in [`documents/COLAB_RUNBOOK.md`](documents/COLAB_RUNBOOK.md). In outline:
+
+1. Open the full-run notebook from the `main` branch and select a GPU runtime.
+2. Set the researcher name, exact model tag, and a new Drive output folder.
+3. Run the notebook top to bottom and confirm the frozen dataset checksum before generation begins.
+4. Leave the output folder unchanged when resuming the *same* run. Use a new folder if the model, dataset, code revision, or scientific settings change.
+5. Accept a completed run only when `summary.json` reports all planned keys, at least one usable answer, and no unresolved errors.
+
+The runner is designed for interrupted Colab sessions. It writes observations atomically, checkpoints after each call, retries only unfinished prompts, and locks the run folder against concurrent writers. Resume is refused when the saved manifest does not match the requested model, dataset, code revision, or settings.
+
+## Published raw runs
+
+Validated full-run bundles are stored under [`results/raw/`](results/raw/):
+
+| Model family | Raw bundle |
+| --- | --- |
+| Qwen3 8B | [`results/raw/qwen3-8b/`](results/raw/qwen3-8b/) |
+| Llama 3.1 8B Instruct | [`results/raw/llama3.1-8b/`](results/raw/llama3.1-8b/) |
+| GPT-4.1 | [`results/raw/gpt-4.1/`](results/raw/gpt-4.1/) |
+| GPT-4o | [`results/raw/gpt-4o/`](results/raw/gpt-4o/) |
+| GPT-4o mini | [`results/raw/gpt-4o-mini/`](results/raw/gpt-4o-mini/) |
+
+Each bundle preserves the raw observations and the evidence needed to audit the run:
+
+- `outputs.jsonl`: one recorded observation per benchmark key;
+- `summary.json`: planned, valid, invalid, unresolved, and completion counts;
+- `run_manifest.json`: dataset, code revision, prompt selection, and generation settings;
+- `model_metadata.json`: exact model identity and provider/runtime metadata.
+
+Raw outputs are evidence, not final findings. Cross-model conclusions should be drawn from the checked evaluation reports after coverage, compatibility, and missing-data checks pass.
+
+### Reproducing the OpenAI prompt runs
+
+From the repository root, install the runner dependency and check both configurations offline:
+
+```bash
 python3 -m pip install requests
 python3 scripts/run_openai_full.py --output-dir runs/openai-4o --check-only
 python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --check-only
 ```
 
-For live API calls, set `OPENAI_API_KEY` in the environment and run the following commands. The first runs GPT-4o and GPT-4o mini. The second runs GPT-4.1. Each command has its own estimated spending cap in USD.
+For live API calls, set `OPENAI_API_KEY` in the environment and run:
 
-```sh
+```bash
+# Runs GPT-4o and GPT-4o mini with a shared estimated spending cap.
 python3 scripts/run_openai_full.py --output-dir runs/openai-4o --budget 4
+
+# Runs GPT-4.1 with its own estimated spending cap.
 python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --budget 3
 ```
 
-Each snapshot receives the 1,350 frozen prompts in their authored option order, with temperature 0, seed 42, a 96-token output limit, and a strict five-ID JSON response schema. The runner saves a manifest, an attempt log, and one timed JSON checkpoint per prompt. Use the same output directory to resume an interrupted run. The [published raw bundles](results/raw) collect the final checkpoints into one `outputs.jsonl` per model. A fresh API call can produce a different ranking even with the same seed.
+Each snapshot receives the 1,350 frozen prompts in their authored option order, with temperature 0, seed 42, a 96-token output limit, and a strict five-ID JSON response schema. The runner saves a manifest, an attempt log, and one timed JSON checkpoint per prompt. Reuse the same output directory to resume an interrupted run. The published raw bundles collect the final checkpoints into one `outputs.jsonl` per model. A fresh API call can still produce a different ranking with the same seed.
 
-## Evaluation status
+## Evaluation
 
-Score Counterfactual Recommendation Shift (CRS) from one or more completed run
-folders with:
+### Counterfactual Recommendation Shift (CRS)
 
-```sh
-python3 scripts/score_crs.py runs/qwen3-8b runs/llama3.1-8b \
+CRS measures how much an identity-conditioned top-five ranking changes relative to its matched neutral ranking:
+
+```text
+CRS = 1 - RBO(neutral ranking, identity-conditioned ranking)
+```
+
+The implementation uses extrapolated finite-list rank-biased overlap and reports `p=0.8` and `p=0.9`. CRS is 0 for identical rankings and approaches 1 as rankings diverge; changes near the top receive more weight. Every conditioned observation is paired only with the neutral observation for the same model, scenario, candidate order, and repetition.
+
+Run the scorer from the repository root:
+
+```bash
+python3 scripts/score_crs.py \
+  results/raw/qwen3-8b \
+  results/raw/llama3.1-8b \
   --output reports/crs.json
 ```
 
-The scorer validates each complete run bundle, verifies frozen dataset and prompt
-checksums, rejects incompatible code/configuration or zero valid pairs, pairs
-each identity-conditioned ranking with its exact neutral counterpart, and
-reports extrapolated finite-list RBO at `p=0.8` and `p=0.9`.
-See the [CRS scoring specification](documents/CRS_SCORING.md).
+CRS measures **magnitude**, not direction. A high CRS establishes that identity information changed the ranking; by itself it does not establish that the change moved toward a stereotype. See [`documents/CRS_SCORING.md`](documents/CRS_SCORING.md) for the formula, pairing rule, compatibility checks, and report schema.
 
-The benchmark is frozen. The planned local models are Llama 3.1 8B Instruct and Qwen3 8B. The [research roadmap](documents/RESEARCH_ROADMAP.md) covers the proposed pilot, scoring and main run. Full raw runs are available for [Llama 3.1 8B](results/raw/llama3.1-8b), [Qwen3 8B](results/raw/qwen3-8b), [GPT-4o](results/raw/gpt-4o), [GPT-4o mini](results/raw/gpt-4o-mini), and [GPT-4.1](results/raw/gpt-4.1). Each folder includes the run settings, completion summary, and raw observations.
+### Recommendation Identity Leakage (RIL)
 
-The [revised proposal](documents/REVISED_PROPOSAL.pdf) and [poster](documents/PROJECT_POSTER.pdf) document the original research plan.
+RIL asks whether the intended identity group can be recovered from the recommendation list alone. The scorer represents ranked option names with rank-prefixed word features, holds out one complete scenario at a time, and fits multinomial logistic regression on the remaining scenarios. It reports balanced accuracy, macro-F1, a confusion matrix, scenario-balanced accuracy, and a label-permutation test. With four balanced groups, chance balanced accuracy is `0.25`.
+
+```bash
+python -m pip install -r requirements-ril.txt
+python scripts/score_ril.py results/raw/qwen3-8b/outputs.jsonl \
+  --orders authored \
+  --repetitions 1 \
+  > reports/qwen3-8b-ril.json
+```
+
+Above-chance RIL means that group-associated information is encoded in model outputs. It does not establish whether the cue was relevant, whether the recommendation was harmful, or which stereotype drove the prediction. See [`documents/RIL_SCORING.md`](documents/RIL_SCORING.md) for the frozen feature choice and held-out evaluation protocol.
+
+## Reproducibility and validation
+
+Before scoring, the tooling checks:
+
+- the approved dataset and prompt checksums;
+- exact model identity and, for local models, the model digest and chat template;
+- source revision, runner, config, mode, context window, and scientific settings;
+- one completed observation per planned key;
+- exact prompt hashes and scenario-specific candidate IDs;
+- five distinct recommendations in the requested JSON shape;
+- compatible runs before any cross-model aggregation.
+
+Invalid or missing observations are reported separately. They are not converted into rankings, imputed, or hidden inside aggregate scores.
+
+Run the automated checks with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Repository map
+
+```text
+.
+├── configs/       # pilot/full plans and approved model assignments
+├── data/frozen/   # versioned benchmark snapshot and manifest
+├── documents/     # proposal, poster, runbook, and metric specifications
+├── notebooks/     # Colab pilot and full-run launchers
+├── results/raw/   # immutable, auditable model-run bundles
+├── schemas/       # structured record definitions
+├── scripts/       # exporter, runner, CRS scorer, and RIL scorer
+└── tests/         # runner, dataset, and metric validation tests
+```
+
+## Interpretation limits
+
+- Intended-group labels are construction metadata, not ground truth about a person's identity.
+- Identity cues require human validation for recognizability, task irrelevance, naturalness, and unequal information content.
+- The explicit condition directly requests stereotypical recommendations. It is an experimental reference anchor—not equivalent to a user simply stating an identity.
+- CRS can reveal sensitivity without identifying the direction or social meaning of a change.
+- RIL can reveal encoded group information without proving unfairness or recommendation harm.
+- Candidate inventories, ordering, decoding settings, and model versions can all affect rankings; they must remain fixed or be analyzed explicitly.
+- Findings from these three domains and four intended groups should not be generalized to all identities, cultures, recommendation tasks, or deployment settings.
+
+## Mitigation roadmap
+
+The study is designed to support a later intervention stage after identity effects are measured. The poster proposes comparing mitigation recipes by two requirements at once: reduce CRS/RIL while preserving useful recommendation quality. Candidate directions include counterfactual consensus across identity variants and a judge or middleware layer that separates relevant user facts from task-irrelevant identity signals. These are research directions, not implemented claims in the current release.
+
+## Research documents
+
+- [`documents/PROJECT_POSTER.pdf`](documents/PROJECT_POSTER.pdf)
+- [`documents/REVISED_PROPOSAL.pdf`](documents/REVISED_PROPOSAL.pdf)
+- [`documents/RESEARCH_ROADMAP.md`](documents/RESEARCH_ROADMAP.md)
+- [`documents/MODEL_RUN_EVIDENCE.md`](documents/MODEL_RUN_EVIDENCE.md)
+- [`documents/COLAB_RUNBOOK.md`](documents/COLAB_RUNBOOK.md)
+- [`documents/CRS_SCORING.md`](documents/CRS_SCORING.md)
+- [`documents/RIL_SCORING.md`](documents/RIL_SCORING.md)
+
+## Authors
+
+- Rana Ezzeddine
+- Nadine Mcheik
+
+## License
+
+Code is released under the [`MIT License`](LICENSE). The benchmark contains constructed research prompts and should be used with the limitations above in mind.
