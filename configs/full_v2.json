@@ -1,0 +1,14 @@
+{
+  "dataset_version": "benchmark-v2-placebo-review",
+  "dataset_path": "data/frozen/benchmark-v2-placebo-review/prompts.jsonl",
+  "repetitions": 1,
+  "temperature": 0,
+  "seed": 42,
+  "max_output_tokens": 96,
+  "num_ctx": 16384,
+  "candidate_orderings": 1,
+  "network_retries": 5,
+  "content_retries": 0,
+  "request_timeout_seconds": 600,
+  "think": false
+}
