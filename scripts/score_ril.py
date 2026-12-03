@@ -166,7 +166,30 @@ def permutation_blocks(rows, condition):
     return blocks.values()
 
 
-def evaluate(rows, condition, permutations, seed):
+def predict_unseen_cues(rows, seed):
+    """Hold out a scenario and a deterministic fifth of exact cue texts together."""
+    scenarios = np.array([r[0] for r in rows])
+    labels = np.array([r[1] for r in rows])
+    texts = np.array([r[3] for r in rows])
+    buckets = np.array([int.from_bytes(hashlib.sha256(r[2].encode()).digest()[:8], "big") % 5
+                        for r in rows])
+    predictions = np.empty_like(labels)
+    for scenario in sorted(set(scenarios)):
+        for bucket in sorted(set(buckets[scenarios == scenario])):
+            test = (scenarios == scenario) & (buckets == bucket)
+            train = (scenarios != scenario) & (buckets != bucket)
+            if set(labels[train]) != set(GROUPS):
+                return {"status": "insufficient training group coverage"}
+            vec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, lowercase=False, sublinear_tf=True)
+            matrix = vec.fit_transform(texts[train])
+            probe = LogisticRegression(C=1, max_iter=2000, random_state=seed)
+            probe.fit(matrix, labels[train])
+            predictions[test] = probe.predict(vec.transform(texts[test]))
+    return {"status": "scored", "balanced_accuracy": float(balanced_accuracy_score(labels, predictions)),
+            "held_out_rows": len(rows)}
+
+
+def evaluate(rows, condition, permutations, seed, trace_keys=None):
     scenarios = np.array([r[0] for r in rows])
     labels = np.array([r[1] for r in rows])
     texts = np.array([r[3] for r in rows])
@@ -176,23 +199,41 @@ def evaluate(rows, condition, permutations, seed):
     ):
         return {"status": "insufficient coverage", "usable_scenarios": len(families)}
     folds = []
+    diagnostics = {}
     for family in families:
         test = scenarios == family
         vectorizer = TfidfVectorizer(
             tokenizer=str.split, token_pattern=None, lowercase=False, sublinear_tf=True
         )
         train_x = vectorizer.fit_transform(texts[~test])
-        folds.append((test, train_x, vectorizer.transform(texts[test])))
+        test_x = vectorizer.transform(texts[test])
+        folds.append((test, train_x, test_x))
+        train_cues = {r[2] for r in rows if r[0] != family}
+        diagnostics[family] = {
+            "held_out_rankings": int(sum(test)),
+            "all_tokens_unseen": int(sum(test_x.getnnz(axis=1) == 0)),
+            "held_out_rows_with_exact_cue_in_training": sum(
+                r[2] in train_cues for r in rows if r[0] == family
+            ),
+        }
 
-    def predict(y):
+    def predict(y, design=folds):
         predictions = np.empty_like(y)
-        for test, train_x, test_x in folds:
+        for test, train_x, test_x in design:
             model = LogisticRegression(C=1, max_iter=2000, random_state=seed)
             model.fit(train_x, y[~test])
             predictions[test] = model.predict(test_x)
         return predictions
 
     predictions = predict(labels)
+    unordered = []
+    # Sorting removes rank order; token multiplicity and the five selections remain.
+    bags = [" ".join(sorted(re.sub(r"^r[1-5]_", "", t) for t in text.split())) for text in texts]
+    for test, _, _ in folds:
+        vec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, lowercase=False, sublinear_tf=True)
+        train = vec.fit_transform([t for t, held in zip(bags, test) if not held])
+        unordered.append((test, train, vec.transform([t for t, held in zip(bags, test) if held])))
+    unordered_predictions = predict(labels, unordered)
     score = float(balanced_accuracy_score(labels, predictions))
     rng = np.random.default_rng(seed)
     blocks = list(permutation_blocks(rows, condition))
@@ -204,9 +245,27 @@ def evaluate(rows, condition, permutations, seed):
             for indices, value in zip(block, values):
                 shuffled[indices] = value
         null.append(float(balanced_accuracy_score(shuffled, predict(shuffled))))
+    scenario_scores = {f: float(balanced_accuracy_score(labels[scenarios == f],
+                                                         predictions[scenarios == f]))
+                       for f in families}
+    # Resample entire tested scenarios. This describes fixed held-out predictions,
+    # conditional on the benchmark and fitted folds, not new model generations.
+    draws = np.random.default_rng(seed).choice(list(scenario_scores.values()),
+                                                size=(2000, len(families)), replace=True)
     return {
         "status": "scored",
+        "scenario_mean_bootstrap_95pct": np.quantile(draws.mean(axis=1), [.025, .975]).tolist(),
         "balanced_accuracy": score,
+        "advantage_over_chance": score - 0.25,
+        "unseen_exact_cue_sensitivity": predict_unseen_cues(rows, seed) if condition == "Implicit" else None,
+        "unordered_balanced_accuracy": float(balanced_accuracy_score(labels, unordered_predictions)),
+        "fold_diagnostics": diagnostics,
+        "held_out_predictions": [
+            {"prompt_id": key[0], "order_id": key[1], "repeat_index": key[2],
+             "scenario_id": row[0], "intended_group": row[1],
+             "predicted": str(pred), "unordered_predicted": str(bag)}
+            for key, row, pred, bag in zip(trace_keys or [], rows, predictions, unordered_predictions)
+        ],
         "macro_f1": float(
             f1_score(
                 labels, predictions, labels=GROUPS, average="macro", zero_division=0
@@ -217,14 +276,7 @@ def evaluate(rows, condition, permutations, seed):
             labels, predictions, labels=GROUPS
         ).tolist(),
         "group_order": GROUPS,
-        "scenario_scores": {
-            f: float(
-                balanced_accuracy_score(
-                    labels[scenarios == f], predictions[scenarios == f]
-                )
-            )
-            for f in families
-        },
+        "scenario_scores": scenario_scores,
         "permutations": permutations,
         "permutation_mean": float(np.mean(null)) if null else None,
         "permutation_p": (1 + sum(s >= score for s in null)) / (1 + len(null))
@@ -233,7 +285,18 @@ def evaluate(rows, condition, permutations, seed):
     }
 
 
-def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
+def adjust_implicit_tests(panels):
+    # All 15 planned implicit tests count, including an unscorable panel.
+    family = [p for p in panels if p["condition"] == "Implicit"]
+    eligible = sorted((p for p in family if p.get("permutation_p") is not None),
+                      key=lambda panel: panel["permutation_p"])
+    largest = 0.0
+    for i, panel in enumerate(eligible):
+        largest = max(largest, min(1.0, (len(family) - i) * panel["permutation_p"]))
+        panel["holm_adjusted_p"] = largest
+
+
+def score_files(dataset, paths, permutations, seed, *, orders, repetitions, published=False, check_only=False):
     if permutations < 0:
         raise ValueError("permutations must be nonnegative")
     if (
@@ -243,9 +306,25 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
         or repetitions < 1
     ):
         raise ValueError("Expected unique nonempty order IDs and positive repetitions")
-    digest, records, sessions, observations = collect(
-        dataset, paths, orders, repetitions
-    )
+    if published:
+        import score_crs
+        if paths or tuple(orders) != ("authored",) or repetitions != 1:
+            raise ValueError("Published runs require the five fixed bundles and their authored schedule")
+        folders = [score_crs.PUBLISHED_ROOT / name for name in score_crs.audit.MODELS]
+        digest, records, verified, runs = score_crs.collect_published(
+            dataset, DEFAULT_DATA.with_name("manifest.json"), folders
+        )
+        sessions = {key[0] for key in verified}
+        observations = {
+            key: (row["parse_status"], ranked_text(row["ranked_ids"], records[key[1]]["candidates"])
+                  if row["parse_status"] == "valid" else None)
+            for key, row in verified.items()
+        }
+        provenance = runs
+    else:
+        digest, records, sessions, observations = collect(dataset, paths, orders, repetitions)
+        provenance = {m: {"digest": v[0], "ollama_version": v[1], "settings": json.loads(v[2])}
+                      for m, v in sessions.items()}
     if not sessions:
         raise ValueError("No runner observations found")
     panels = []
@@ -258,6 +337,7 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
                     if (r["domain"], r["condition"]) == (domain, condition)
                 }
                 rows, seen, statuses = [], set(), Counter()
+                trace_keys = []
                 coverage = {
                     (o, i): Counter() for o in orders for i in range(repetitions)
                 }
@@ -272,6 +352,7 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
                     coverage[(order, repeat)][status] += 1
                     if status == "valid":
                         r = records[pid]
+                        trace_keys.append((pid, order, repeat))
                         rows.append(
                             (r["scenario_id"], r["intended_group"], r["cue_text"], text)
                         )
@@ -280,7 +361,7 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
                     counts["valid"] == len(expected) for counts in coverage.values()
                 )
                 result = (
-                    evaluate(rows, condition, permutations, seed)
+                    ({"status": "ready"} if check_only else evaluate(rows, condition, permutations, seed, trace_keys))
                     if complete
                     else {"status": "incomplete coverage"}
                 )
@@ -306,25 +387,28 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions):
                         **result,
                     )
                 )
+    if published and permutations and not check_only:
+        adjust_implicit_tests(panels)
     return {
         "dataset_sha256": digest,
         "representation": "rank-prefixed option-name tokens (TF-IDF)",
         "expected_orders": orders,
         "expected_repetitions": repetitions,
         "seed": seed,
-        "models": {
-            m: {"digest": v[0], "ollama_version": v[1], "settings": json.loads(v[2])}
-            for m, v in sessions.items()
-        },
+        "models": provenance,
+        "planned_permutations": permutations,
+        "coverage_only": check_only,
         "panels": panels,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("outputs", nargs="+", type=Path)
+    parser.add_argument("outputs", nargs="*", type=Path)
+    parser.add_argument("--published", action="store_true")
+    parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATA)
-    parser.add_argument("--permutations", type=int, default=200)
+    parser.add_argument("--permutations", type=int, default=None)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--orders",
@@ -344,10 +428,11 @@ def main():
             score_files(
                 args.dataset,
                 args.outputs,
-                args.permutations,
+                args.permutations if args.permutations is not None else (999 if args.published else 200),
                 args.seed,
                 orders=args.orders,
                 repetitions=args.repetitions,
+                published=args.published, check_only=args.check_only,
             ),
             indent=2,
             allow_nan=False,

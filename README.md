@@ -179,6 +179,8 @@ CRS measures change from the neutral ranking. Alignment gain measures movement t
 
 ### Recommendation Identity Leakage (RIL)
 
+[Five-model RIL protocol and commands](documents/RIL_SCORING.md#five-model-protocol-review-before-ril-scoring) · [Research rubric and remaining evidence](documents/RIL_RUBRIC_REVIEW.md)
+
 RIL asks whether the intended identity group can be recovered from the recommendation list alone. The scorer represents ranked option names with rank-prefixed word features, holds out one complete scenario at a time, and fits multinomial logistic regression on the remaining scenarios. It reports balanced accuracy, macro-F1, a confusion matrix, scenario-balanced accuracy, and a label-permutation test. With four balanced groups, chance balanced accuracy is `0.25`.
 
 ```bash
