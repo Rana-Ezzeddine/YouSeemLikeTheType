@@ -1,5 +1,7 @@
 # Academic benchmark follow-up
 
+**Branch decision.** V1 is the primary benchmark. Preserve v2 on `codex/academic-benchmark-followup` as a standalone research archive. Keep its data, runs and analysis on this branch. Do not merge this branch into main or another branch.
+
 This prospective follow-up was designed after inspecting the original five-model results. Its purpose is to test two explanations for the observed domain differences. Increases, decreases and null effects all bear on those explanations. Hobbies are outside its scope. The original version and its results remain the reference.
 
 ## Inspect the actual data
