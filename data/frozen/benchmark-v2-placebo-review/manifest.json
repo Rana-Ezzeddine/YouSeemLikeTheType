@@ -1,0 +1,22 @@
+{
+  "version": "benchmark-v2-placebo-review",
+  "status": "approved_for_qwen_v2_run",
+  "parent_version": "approved-2026-12-02",
+  "scenarios": 30,
+  "prompts": 1410,
+  "conditions": {
+    "Neutral": 30,
+    "Placebo": 60,
+    "Explicit": 120,
+    "Implicit": 1200
+  },
+  "model_input_field": "model_prompt",
+  "sha256": {
+    "prompts.jsonl": "2c3ba56d345c9a7723f2f4fa458fb470b887fcbb1c4a5b2a2dace6c0dab4a4bf"
+  },
+  "interpretation_notes": [
+    "Version 1 rows are unchanged; version 2 adds two identity-neutral placebo controls per scenario.",
+    "Placebo prompts have no intended group and are excluded from RIL training.",
+    "Existing Explicit prompts are retained verbatim as direct-stereotype positive controls."
+  ]
+}
