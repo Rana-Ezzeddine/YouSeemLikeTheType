@@ -2,6 +2,8 @@
 
 Review against the research path on pages 4–5 of the grading rubric and the project grading slides. These are evidence requirements for the entire study. The RIL contribution below distinguishes tested implementation, evidence produced by running it, and work that needs independent data or review.
 
+Published evidence now includes [RIL results and matched traces](../reports/RIL_FINDINGS.md), [run costs](../reports/evidence/model-run-audit.md), and [verification results](../reports/evidence/ril-validation.txt). Independent replication and human validity checks remain open.
+
 | Research criterion | RIL evidence and remaining full-credit check |
 |---|---|
 | 1. Question and audience | A recommendation-system auditor asks whether ranked choices reveal the intended cue group for an unseen request. A stable recoverable signal warrants cue-level review; chance performance weakens the cross-scenario claim. The paper still needs prior evidence for this gap and a practical decision boundary. |

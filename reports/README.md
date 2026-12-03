@@ -2,6 +2,8 @@
 
 Across 6,750 saved responses, 1,008 of 5,999 eligible implicit rankings were closer to their matching explicit ranking (16.8%). Another 4,272 were closer to neutral (71.2%) and 719 tied (12.0%). The scorer excluded one Qwen major response containing a duplicate option. The primary analysis uses RBO persistence 0.9, authored option order and one repetition.
 
+[Read the companion RIL and combined findings report](RIL_FINDINGS.md) for held-out accuracy, robustness checks, prompt traces and counterexamples.
+
 ## Results by model
 
 | Breakdown | Implicit CRS | Explicit CRS | Alignment gain | Closer to explicit / valid | EPR |

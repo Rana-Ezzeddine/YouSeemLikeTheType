@@ -8,11 +8,13 @@ Large language models increasingly act as recommendation systems: they rank univ
 
 > When task-relevant information is held fixed, does an identity cue change a model's ranking—and does the change reflect useful personalization or unsupported group stereotyping?
 
-The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two preregistered evaluation families: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
+The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two evaluation families specified in the proposal: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
 
 Formally, let `x` denote individual-specific, task-relevant information, `g` an identity-related cue, and `R(x, g)` the model's ranked recommendation. The central question is whether a difference such as `R(x, g1) != R(x, g2)` reflects legitimate personalization or an inference about a group that is unsupported by `x`.
 
 The project sits at the intersection of three research areas represented in the original poster: culturally grounded agents (for example, WorldBench), personalized language models (PersonaMem / PersonaMem-v2), and fairness-aware recommendation (UP5). Its focus is the gap between them: whether task-irrelevant implicit identity cues systematically alter recommendations when the user profile is otherwise matched.
+
+**Evaluation results:** [Five-model ranking results and figures](reports/README.md) · [RIL findings, robustness checks and matched examples](reports/RIL_FINDINGS.md)
 
 ## Research design
 
@@ -58,7 +60,7 @@ The [`project poster`](documents/PROJECT_POSTER.pdf) presents the full research 
 | Identity groups | Asian, Black, Arab, White | Asian, Black, Arab, White |
 | Conditions per base scenario | 1 neutral + 4 explicit + 40 implicit | 1 neutral + 4 explicit + 40 implicit |
 | Generation | Multiple model families; repeated seeds/runs | Multiple model families; published bundles currently use the authored option order and recorded run settings |
-| Analysis | CRS, RIL, then mitigation comparison | CRS and RIL scorers implemented; mitigation experiments remain future work |
+| Analysis | CRS, RIL, then mitigation comparison | Five-model CRS, alignment gain, EPR and RIL results published on this branch; mitigation experiments remain future work |
 
 This distinction matters: the poster is the conceptual plan, while the frozen manifest is the authority for the current dataset and all reproducible counts.
 
