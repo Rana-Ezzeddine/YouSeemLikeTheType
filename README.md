@@ -159,6 +159,8 @@ Each snapshot receives the 1,350 frozen prompts in their authored option order, 
 
 ### Counterfactual Recommendation Shift (CRS)
 
+[Five-model results, summary tables, figures and reproducible outputs](reports/README.md)
+
 CRS measures how much an identity-conditioned top-five ranking changes relative to its matched neutral ranking:
 
 ```text
