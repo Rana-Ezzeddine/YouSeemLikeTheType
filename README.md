@@ -165,18 +165,15 @@ CRS measures how much an identity-conditioned top-five ranking changes relative 
 CRS = 1 - RBO(neutral ranking, identity-conditioned ranking)
 ```
 
-The implementation uses extrapolated finite-list rank-biased overlap and reports `p=0.8` and `p=0.9`. CRS is 0 for identical rankings and approaches 1 as rankings diverge; changes near the top receive more weight. Every conditioned observation is paired only with the neutral observation for the same model, scenario, candidate order, and repetition.
-
-Run the scorer from the repository root:
+Use the offline preflight to validate all five original run bundles and count eligible comparisons. The evaluation command below additionally computes CRS, alignment gain, and Explicit Proximity Rate (EPR). Both use the saved rankings.
 
 ```bash
-python3 scripts/score_crs.py \
-  results/raw/qwen3-8b \
-  results/raw/llama3.1-8b \
-  --output reports/crs.json
+python3 scripts/score_crs.py --published --check-only
+# Run when ready to evaluate:
+python3 scripts/score_crs.py --published --output reports/ranking-evaluation.json
 ```
 
-CRS measures **magnitude**, not direction. A high CRS establishes that identity information changed the ranking; by itself it does not establish that the change moved toward a stereotype. See [`documents/CRS_SCORING.md`](documents/CRS_SCORING.md) for the formula, pairing rule, compatibility checks, and report schema.
+CRS measures change from the neutral ranking. Alignment gain measures movement toward the same-group explicit ranking. EPR gives the fraction of eligible implicit rankings closer to that explicit ranking than to neutral. The primary analysis uses `p=0.9` and the sensitivity analysis uses `p=0.8`. See [pairing rules, denominators and report fields](documents/CRS_SCORING.md).
 
 ### Recommendation Identity Leakage (RIL)
 

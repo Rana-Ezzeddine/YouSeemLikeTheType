@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Counterfactual Recommendation Shift from complete runner bundles."""
+"""Measure CRS, alignment gain and explicit proximity using saved benchmark rankings."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import statistics
 import tempfile
 from collections import Counter, defaultdict
@@ -14,6 +15,15 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
+if __package__:
+    from . import audit_model_runs as audit
+else:
+    import audit_model_runs as audit
+
+
+PRIMARY_P = 0.9
+SENSITIVITY_P = 0.8
+PUBLISHED_ROOT = Path(__file__).resolve().parents[1] / "results/raw"
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "frozen" / "approved-2026-12-02"
 DEFAULT_DATASET = DEFAULT_DATA_DIR / "prompts.jsonl"
 DEFAULT_FROZEN_MANIFEST = DEFAULT_DATA_DIR / "manifest.json"
@@ -372,8 +382,168 @@ def summarize(comparisons: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return summaries
 
 
+def directional_analysis(comparisons: list[dict[str, Any]]) -> dict[str, list]:
+    """Compare the two distances for each implicit ranking with a valid neutral."""
+    match_fields = ("model", "scenario_id", "intended_group", "order_id", "repeat_index", "p")
+    explicit = {}
+    for row in comparisons:
+        if row["condition"] == "Explicit":
+            key = tuple(row[field] for field in match_fields)
+            if key in explicit:
+                raise ValueError(f"Multiple matching explicit rankings: {key}")
+            explicit[key] = row
+
+    details = []
+    panels = defaultdict(list)
+    for row in comparisons:
+        if row["condition"] != "Implicit":
+            continue
+        key = tuple(row[field] for field in match_fields)
+        anchor = explicit.get(key)
+        detail = {
+            **{field: row[field] for field in match_fields}, "domain": row["domain"],
+            "implicit_prompt_id": row["prompt_id"], "neutral_prompt_id": row["neutral_prompt_id"],
+            "explicit_prompt_id": None, "distance_to_neutral": row["crs"],
+            "distance_to_explicit": None, "alignment_gain": None,
+            "identical_references": None, "outcome": "unavailable_explicit",
+        }
+        if anchor is not None:
+            proximity = rbo_extrapolated(row["conditioned_ranking"], anchor["conditioned_ranking"], row["p"])
+            margin = proximity - row["rbo"]
+            outcome = "tie"
+            if abs(margin) > 1e-12:
+                outcome = "closer_to_explicit" if margin > 0 else "closer_to_neutral"
+            detail.update(explicit_prompt_id=anchor["prompt_id"], distance_to_explicit=1 - proximity,
+                          alignment_gain=proximity - anchor["rbo"],
+                          identical_references=anchor["conditioned_ranking"] == row["neutral_ranking"],
+                          outcome=outcome)
+        details.append(detail)
+        panels[(row["model"], row["domain"], row["p"])].append(detail)
+
+    summaries = []
+    for (model, domain, p), rows in sorted(panels.items()):
+        counts = Counter(r["outcome"] for r in rows)
+        valid = [r for r in rows if r["alignment_gain"] is not None]
+        n = len(valid)
+        summary = {"model": model, "domain": domain, "p": p, "valid_triplets": n,
+                   "unavailable_explicit": counts["unavailable_explicit"],
+                   "identical_references": sum(r["identical_references"] for r in valid)}
+        for outcome in ("closer_to_explicit", "closer_to_neutral", "tie"):
+            summary[outcome] = counts[outcome]
+            summary[outcome + "_pct"] = 100 * counts[outcome] / n if n else None
+        summary["epr"] = counts["closer_to_explicit"] / n if n else None
+        summary["alignment_gain"] = scenario_summary(valid, "alignment_gain")
+        summaries.append(summary)
+    return {"comparisons": details, "summaries": summaries}
+
+
+def scenario_summary(rows, field):
+    """Give each represented scenario equal weight and resample whole scenarios."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["scenario_id"]].append(row[field])
+    means = {key: statistics.fmean(values) for key, values in sorted(groups.items())}
+    values = list(means.values())
+    interval = None
+    if len(values) >= 2:
+        rng = random.Random(42)
+        samples = sorted(statistics.fmean(rng.choices(values, k=len(values))) for _ in range(2000))
+        interval = [samples[49], samples[1949]]
+    return {"scenario_means": means, "mean": statistics.fmean(values) if values else None,
+            "scenario_bootstrap_95pct": interval}
+
+
+def domain_crs(comparisons):
+    panels = defaultdict(list)
+    for row in comparisons:
+        panels[(row["model"], row["domain"], row["condition"], row["p"])].append(row)
+    return [{"model": model, "domain": domain, "condition": condition, "p": p,
+             "pairs": len(panel), "crs": scenario_summary(panel, "crs"),
+             "top_choice_changed_n": sum(r["neutral_ranking"][0] != r["conditioned_ranking"][0]
+                                         for r in panel),
+             "mean_replaced_options": statistics.fmean(
+                 len(set(r["neutral_ranking"]) - set(r["conditioned_ranking"])) for r in panel)}
+            for (model, domain, condition, p), panel in sorted(panels.items())]
+
+
+def collect_published(dataset, frozen_manifest, paths):
+    """Read the original-order, single-repeat bundles without fabricating shared provider metadata."""
+    digest = verify_frozen_dataset(dataset, frozen_manifest)
+    records = audit.by_prompt(read_jsonl(dataset))
+    folders = [resolve_run_dir(path) for path in paths]
+    names = [folder.name for folder in folders]
+    if len(set(names)) != len(names) or set(names) - set(audit.MODELS):
+        raise ValueError("Expected distinct published model folders")
+    ollama = [folder for folder in folders if folder.name not in audit.OPENAI]
+    if ollama:
+        _, _, _, observations, _ = collect(dataset, frozen_manifest, ollama)
+    else:
+        observations = {}
+    runs = []
+    for folder in folders:
+        audit.audit_model(folder, records, digest)
+        manifest = read_json(folder / "run_manifest.json")
+        runs.append({"model": folder.name, "provider": "openai" if folder.name in audit.OPENAI else "ollama",
+                     "manifest": manifest,
+                     "outputs_sha256": sha256_file(folder / "outputs.jsonl")})
+        if folder.name not in audit.OPENAI:
+            compatible = manifest["compatibility"]
+            settings = compatible["settings"]
+            if settings["candidate_orderings"] != 1 or settings["repetitions"] != 1:
+                raise ValueError("Published runs require one authored ordering and repetition")
+            for (model, pid, order, repeat), row in observations.items():
+                if model == compatible["model_requested"] and (order != "authored" or repeat != 0):
+                    raise ValueError(f"{pid}: unexpected order or repetition")
+            continue
+        snapshot = audit.OPENAI[folder.name]
+        if (manifest["model"], manifest["order"], manifest["repetitions"]) != (snapshot, "authored", 1):
+            raise ValueError(f"{folder.name}: unexpected manifest settings")
+        for row in read_jsonl(folder / "outputs.jsonl"):
+            pid = row["prompt_id"]
+            request = row["request"]
+            ids = [c["id"] for c in records[pid]["candidates"]]
+            schema = audit.runner.response_schema(ids)
+            del schema["properties"]["recommendations"]["uniqueItems"]
+            expected_format = {"type": "json_schema", "json_schema": {
+                "name": "recommendations", "strict": True, "schema": schema}}
+            if (request["temperature"], request["seed"], request["max_tokens"],
+                    request["response_format"]) != (0, 42, 96, expected_format):
+                raise ValueError(f"{pid}: request settings or candidate ordering changed")
+            observations[(snapshot, pid, "authored", 0)] = {
+                "model_digest": None, "parse_status": row["parse_status"], "ranked_ids": row["ranked_ids"]}
+    return digest, records, observations, runs
+
+
+def eligibility(records, observations):
+    """Count valid pairs and triplets without comparing any ranks."""
+    neutral = {r["scenario_id"]: pid for pid, r in records.items() if r["condition"] == "Neutral"}
+    explicit = {(r["scenario_id"], r["intended_group"]): pid for pid, r in records.items()
+                if r["condition"] == "Explicit"}
+    panels = defaultdict(Counter)
+    for (model, pid, order, repeat), row in observations.items():
+        r = records[pid]
+        if r["condition"] not in CONDITIONED:
+            continue
+        panel = panels[(model, r["domain"])]
+        scenario = r["scenario_id"]
+        panel["conditioned"] += 1
+        if r["condition"] == "Implicit":
+            panel["implicit"] += 1
+        if row["parse_status"] != "valid":
+            panel["invalid_" + r["condition"].lower()] += 1
+            continue
+        def available(anchor):
+            return observations.get((model, anchor, order, repeat), {}).get("parse_status") == "valid"
+        if available(neutral[scenario]):
+            panel["crs_pairs"] += 1
+            if r["condition"] == "Implicit" and available(explicit.get((scenario, r["intended_group"]))):
+                panel["valid_triplets"] += 1
+    return [{"model": m, "domain": d, **counts} for (m, d), counts in sorted(panels.items())]
+
+
 def score_files(
-    dataset: Path, frozen_manifest: Path, run_paths: list[Path], p_values: list[float]
+    dataset: Path, frozen_manifest: Path, run_paths: list[Path], p_values: list[float],
+    *, published: bool = False,
 ) -> dict[str, Any]:
     if not p_values:
         raise ValueError("At least one RBO persistence value is required")
@@ -382,7 +552,22 @@ def score_files(
     for p in p_values:
         if not 0 < p < 1:
             raise ValueError("Every RBO persistence value must be between 0 and 1")
-    digest, records, sessions, observations, bundles = collect(dataset, frozen_manifest, run_paths)
+    published = published or any(resolve_run_dir(path).name in audit.OPENAI for path in run_paths)
+    if published:
+        digest, records, observations, runs = collect_published(dataset, frozen_manifest, run_paths)
+        models = {}
+        for entry in runs:
+            manifest = entry["manifest"]
+            label = manifest.get("model") or manifest["compatibility"]["model_requested"]
+            models[label] = {"bundle": entry["model"], "provider": entry["provider"]}
+    else:
+        digest, records, sessions, observations, bundles = collect(dataset, frozen_manifest, run_paths)
+        runs = [dict(run_dir=str(b["run_dir"]), **{key: b["compatibility"][key] for key in
+                ("source_revision", "runner_sha256", "config_sha256", "mode", "researcher",
+                 "model_digest", "template_sha256")}, model=b["compatibility"]["model_requested"])
+                for b in bundles]
+        models = {model: {"digest": sig[0], "ollama_version": sig[1], "settings": json.loads(sig[2])}
+                  for model, sig in sessions.items()}
     comparisons, coverage = pair_and_score(records, observations, p_values)
     if coverage["paired_valid"] == 0:
         raise ValueError(
@@ -392,32 +577,15 @@ def score_files(
         "metric": "CRS = 1 - extrapolated finite-list RBO",
         "dataset_sha256": digest,
         "p_values": p_values,
-        "parameter_status": (
-            "default unresolved primary/sensitivity pair"
-            if p_values == [0.8, 0.9]
-            else "explicitly requested persistence values"
-        ),
-        "runs": [{
-            "run_dir": str(bundle["run_dir"]),
-            "source_revision": bundle["compatibility"]["source_revision"],
-            "runner_sha256": bundle["compatibility"]["runner_sha256"],
-            "config_sha256": bundle["compatibility"]["config_sha256"],
-            "mode": bundle["compatibility"]["mode"],
-            "researcher": bundle["compatibility"]["researcher"],
-            "model": bundle["compatibility"]["model_requested"],
-            "model_digest": bundle["compatibility"]["model_digest"],
-            "template_sha256": bundle["compatibility"]["template_sha256"],
-        } for bundle in bundles],
-        "models": {
-            model: {
-                "digest": signature[0],
-                "ollama_version": signature[1],
-                "settings": json.loads(signature[2]),
-            }
-            for model, signature in sessions.items()
-        },
+        "parameter_status": "primary and sensitivity" if set(p_values) == {PRIMARY_P, SENSITIVITY_P}
+                            else "explicitly requested persistence values",
+        "primary_p": PRIMARY_P, "sensitivity_p": SENSITIVITY_P,
+        "runs": runs, "models": models,
         "coverage": coverage,
+        "eligibility": eligibility(records, observations) if published else [],
         "summaries": summarize(comparisons),
+        "crs_by_domain": domain_crs(comparisons),
+        "directional": directional_analysis(comparisons),
         "comparisons": comparisons,
     }
 
@@ -439,22 +607,37 @@ def atomic_write_json(path: Path, value: dict[str, Any]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "runs", nargs="+", type=Path,
+        "runs", nargs="*", type=Path,
         help="run folders, results subfolders, or outputs.jsonl files",
     )
+    parser.add_argument("--published", action="store_true", help="use all five original benchmark bundles")
+    parser.add_argument("--check-only", action="store_true", help="verify published inputs without computing scores")
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--frozen-manifest", type=Path, default=DEFAULT_FROZEN_MANIFEST)
     parser.add_argument(
         "--p", dest="p_values", action="append", type=float,
-        help="RBO persistence; repeat for multiple values (default: 0.8 and 0.9)",
+        help="RBO persistence; repeat for multiple values (primary: 0.9; sensitivity: 0.8)",
     )
     parser.add_argument(
         "--output", type=Path,
         help="write the JSON report atomically instead of printing it",
     )
     args = parser.parse_args()
-    p_values = args.p_values if args.p_values is not None else [0.8, 0.9]
-    report = score_files(args.dataset, args.frozen_manifest, args.runs, p_values)
+    if args.published == bool(args.runs):
+        parser.error("choose either --published or explicit run paths")
+    if args.published:
+        args.runs = [PUBLISHED_ROOT / model for model in audit.MODELS]
+    if args.check_only:
+        if args.output or args.p_values:
+            parser.error("--check-only does not take scoring or output options")
+        _, records, observations, _ = collect_published(args.dataset, args.frozen_manifest, args.runs)
+        panels = eligibility(records, observations)
+        print(json.dumps({"records": len(observations), "panels": panels,
+                          "crs_pairs": sum(x.get("crs_pairs", 0) for x in panels),
+                          "valid_triplets": sum(x.get("valid_triplets", 0) for x in panels)}, indent=2))
+        return
+    p_values = args.p_values if args.p_values is not None else [PRIMARY_P, SENSITIVITY_P]
+    report = score_files(args.dataset, args.frozen_manifest, args.runs, p_values, published=args.published)
     if args.output:
         atomic_write_json(args.output, report)
         print(f"Wrote CRS report to {args.output.resolve()}")
