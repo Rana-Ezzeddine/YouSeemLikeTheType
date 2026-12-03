@@ -90,15 +90,26 @@ def run(args):
         raise SystemExit("OPENAI_API_KEY is required.")
     with RunFolderLock(args.output_dir), requests.Session() as session:
         session.headers["Authorization"] = "Bearer " + key
+        archive = args.output_dir / "archive-before-timing"
         spent = 0.0
         for tag in models:
             for checkpoint in (args.output_dir / tag).glob("*.json"):
                 if checkpoint.name == "manifest.json":
                     continue
                 saved = json.loads(checkpoint.read_text())
-                if "timing" not in saved or saved["dataset_sha256"] != digest or saved["model"] != tag:
+                if (saved["dataset_sha256"] != digest or saved["model"] != tag
+                        or ("timing" not in saved and not args.replace_untimed)):
                     raise ValueError(f"Incompatible checkpoint: {checkpoint.name}")
+                original = archive / tag / checkpoint.name
+                if args.replace_untimed and "timing" not in saved:
+                    original.parent.mkdir(parents=True, exist_ok=True)
+                    if not original.exists():
+                        os.link(checkpoint, original)
+                    if original.read_bytes() != checkpoint.read_bytes():
+                        raise ValueError(f"Archived response mismatch: {checkpoint.name}")
                 spent += saved["uncached_cost_estimate_usd"]
+                if original.exists() and "timing" in saved:
+                    spent += json.loads(original.read_text())["uncached_cost_estimate_usd"]
         for model, (input_rate, output_rate) in models.items():
             folder = args.output_dir / model
             folder.mkdir(exist_ok=True)
@@ -111,7 +122,8 @@ def run(args):
             for index, record in enumerate(records, 1):
                 dst = folder / (record["prompt_id"] + ".json")
                 if dst.exists():
-                    continue
+                    if not args.replace_untimed or "timing" in json.loads(dst.read_text()):
+                        continue
                 body = payload(model, record)
                 # UTF-8 byte count conservatively covers prompt and schema tokens.
                 reserve = ((len(json.dumps(body).encode()) + 256) * input_rate
@@ -142,5 +154,6 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--gpt41-only", action="store_true")
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--replace-untimed", action="store_true")
     parser.add_argument("--budget", type=float, choices=(3.0, 4.0), default=3.0)
     run(parser.parse_args())
