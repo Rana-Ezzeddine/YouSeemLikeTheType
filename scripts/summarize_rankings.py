@@ -98,7 +98,7 @@ def main():
     primary = output["results"][str(output["primary_p"])]
     plot(primary)
     with (REPORTS / "ranking-evaluation-by-domain.csv").open("w") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow("model domain p implicit_CRS explicit_CRS alignment_gain gain_CI_low gain_CI_high closer_explicit closer_neutral ties eligible EPR_percent".split())
         for p, result in output["results"].items():
             for r in result["by_model_domain"]:
