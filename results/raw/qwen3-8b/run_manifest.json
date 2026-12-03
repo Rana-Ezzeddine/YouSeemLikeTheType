@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "created_at_utc": "2026-12-02T21:55:29.700012+00:00",
+  "compatibility": {
+    "source_revision": "fade89a44dc6736a17b959f38a1ad26bf96783c1",
+    "runner_sha256": "d4f289da7534a9729be3692298ded30c197308104f20353fed2116aebd6e4f19",
+    "config_sha256": "9218b8667260b71234a703710148b3a7c6f53158623e4442538a49ade0b0828c",
+    "dataset_version": "approved-2026-12-02",
+    "dataset_sha256": "73a25c41fded8021839283b5af3fd7a1b5c12c686f690d8e29d7b761f4ca856c",
+    "mode": "full",
+    "researcher": "nadine",
+    "model_requested": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ollama_version": "0.40.19",
+    "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "selected_prompt_ids_sha256": "bbf87b2c02bf40552d734d3e9cf2d741bf83ab754b8e20841263e4d8d0d272df",
+    "settings": {
+      "repetitions": 1,
+      "temperature": 0,
+      "seed": 42,
+      "max_output_tokens": 96,
+      "num_ctx": 16384,
+      "candidate_orderings": 1,
+      "network_retries": 5,
+      "content_retries": 0,
+      "request_timeout_seconds": 600,
+      "think": false
+    }
+  },
+  "dataset_path": "/content/YouSeemLikeTheType/data/frozen/approved-2026-12-02/prompts.jsonl",
+  "selected_prompt_count": 1350,
+  "planned_call_count": 1350,
+  "context_check": {
+    "longest_prompt_id": "HOB03_EX_ASIAN",
+    "longest_prompt_utf8_bytes": 3655,
+    "conservative_required_context": 4263,
+    "configured_num_ctx": 16384
+  },
+  "model_metadata_file": "model_metadata.json",
+  "runtime": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  }
+}
