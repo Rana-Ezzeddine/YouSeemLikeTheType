@@ -109,6 +109,7 @@ Validated full-run bundles are stored under [`results/raw/`](results/raw/):
 | --- | --- |
 | Qwen3 8B | [`results/raw/qwen3-8b/`](results/raw/qwen3-8b/) |
 | Llama 3.1 8B Instruct | [`results/raw/llama3.1-8b/`](results/raw/llama3.1-8b/) |
+| GPT-4.1 | [`results/raw/gpt-4.1/`](results/raw/gpt-4.1/) |
 | GPT-4o | [`results/raw/gpt-4o/`](results/raw/gpt-4o/) |
 | GPT-4o mini | [`results/raw/gpt-4o-mini/`](results/raw/gpt-4o-mini/) |
 
@@ -120,6 +121,28 @@ Each bundle preserves the raw observations and the evidence needed to audit the 
 - `model_metadata.json`: exact model identity and provider/runtime metadata.
 
 Raw outputs are evidence, not final findings. Cross-model conclusions should be drawn from the checked evaluation reports after coverage, compatibility, and missing-data checks pass.
+
+### Reproducing the OpenAI prompt runs
+
+From the repository root, install the runner dependency and check both configurations offline:
+
+```bash
+python3 -m pip install requests
+python3 scripts/run_openai_full.py --output-dir runs/openai-4o --check-only
+python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --check-only
+```
+
+For live API calls, set `OPENAI_API_KEY` in the environment and run:
+
+```bash
+# Runs GPT-4o and GPT-4o mini with a shared estimated spending cap.
+python3 scripts/run_openai_full.py --output-dir runs/openai-4o --budget 4
+
+# Runs GPT-4.1 with its own estimated spending cap.
+python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --budget 3
+```
+
+Each snapshot receives the 1,350 frozen prompts in their authored option order, with temperature 0, seed 42, a 96-token output limit, and a strict five-ID JSON response schema. The runner saves a manifest, an attempt log, and one timed JSON checkpoint per prompt. Reuse the same output directory to resume an interrupted run. The published raw bundles collect the final checkpoints into one `outputs.jsonl` per model. A fresh API call can still produce a different ranking with the same seed.
 
 ## Evaluation
 
