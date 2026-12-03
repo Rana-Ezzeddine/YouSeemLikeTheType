@@ -62,6 +62,17 @@ The [`project poster`](documents/PROJECT_POSTER.pdf) presents the full research 
 
 This distinction matters: the poster is the conceptual plan, while the frozen manifest is the authority for the current dataset and all reproducible counts.
 
+### Verifying the published model runs
+
+From the repository root, run the offline audit with Python 3.10 or newer. It uses only the standard library and reads the published records:
+
+```bash
+python3 scripts/audit_model_runs.py
+python3 -m unittest discover -s tests -p 'test_audit_model_runs.py'
+```
+
+The current published bundles should contain **6,750 observations: 6,749 valid rankings and one Qwen duplicate-ID ranking**. A successful audit establishes that the raw responses, parser outcomes, and recorded statuses agree; it does not itself establish fairness or recommendation quality. See [`documents/MODEL_RUN_EVIDENCE.md`](documents/MODEL_RUN_EVIDENCE.md) for the operating metrics, a matched example, and the documented invalid response.
+
 ## Data and provenance
 
 The frozen directory contains:
@@ -234,6 +245,7 @@ The study is designed to support a later intervention stage after identity effec
 - [`documents/PROJECT_POSTER.pdf`](documents/PROJECT_POSTER.pdf)
 - [`documents/REVISED_PROPOSAL.pdf`](documents/REVISED_PROPOSAL.pdf)
 - [`documents/RESEARCH_ROADMAP.md`](documents/RESEARCH_ROADMAP.md)
+- [`documents/MODEL_RUN_EVIDENCE.md`](documents/MODEL_RUN_EVIDENCE.md)
 - [`documents/COLAB_RUNBOOK.md`](documents/COLAB_RUNBOOK.md)
 - [`documents/CRS_SCORING.md`](documents/CRS_SCORING.md)
 - [`documents/RIL_SCORING.md`](documents/RIL_SCORING.md)
