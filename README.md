@@ -187,10 +187,10 @@ RIL asks whether the intended identity group can be recovered from the recommend
 
 ```bash
 python -m pip install -r requirements-ril.txt
-python scripts/score_ril.py results/raw/qwen3-8b/outputs.jsonl \
+python scripts/score_ril.py --published \
   --orders authored \
   --repetitions 1 \
-  > reports/qwen3-8b-ril.json
+  > reports/ril-reproduction.json
 ```
 
 Above-chance RIL means that group-associated information is encoded in model outputs. It does not establish whether the cue was relevant, whether the recommendation was harmful, or which stereotype drove the prediction. See [`documents/RIL_SCORING.md`](documents/RIL_SCORING.md) for the frozen feature choice and held-out evaluation protocol.

@@ -55398,7 +55398,3717 @@
           "missing_prompts": 0
         }
       ],
-      "status": "incomplete coverage"
+      "excluded_prompt_ids": {
+        "MAJ09_IM_WHITE_10": "duplicate_id"
+      },
+      "status": "scored",
+      "scenario_mean_bootstrap_95pct": [
+        0.20999999999999996,
+        0.27027777777777773
+      ],
+      "balanced_accuracy": 0.24010101010101012,
+      "advantage_over_chance": -0.00989898989898988,
+      "unseen_exact_cue_sensitivity": {
+        "status": "scored",
+        "balanced_accuracy": 0.12002525252525252,
+        "held_out_rows": 399
+      },
+      "unordered_balanced_accuracy": 0.25270202020202026,
+      "fold_diagnostics": {
+        "MAJ01": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ02": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ03": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ04": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ05": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ06": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ07": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ08": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        },
+        "MAJ09": {
+          "held_out_rankings": 39,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 39
+        },
+        "MAJ10": {
+          "held_out_rankings": 40,
+          "all_tokens_unseen": 0,
+          "held_out_rows_with_exact_cue_in_training": 40
+        }
+      },
+      "held_out_predictions": [
+        {
+          "prompt_id": "MAJ01_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ01_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ01_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ01",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ02_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ02",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ03_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ03",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ04_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ04",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "White",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "White",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "White",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ05_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ05",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ06_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ06",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Asian",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ07_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ07",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ08_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ08",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "White",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "White",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "Black",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "White",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ09_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ09",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Black"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "White",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "White",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ARAB_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Arab",
+          "predicted": "Asian",
+          "unordered_predicted": "Asian"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_ASIAN_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Asian",
+          "predicted": "White",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Black",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_BLACK_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "Black",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_01",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_02",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_03",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_04",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Asian",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_05",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "White"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_06",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_07",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_08",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_09",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        },
+        {
+          "prompt_id": "MAJ10_IM_WHITE_10",
+          "order_id": "authored",
+          "repeat_index": 0,
+          "scenario_id": "MAJ10",
+          "intended_group": "White",
+          "predicted": "Arab",
+          "unordered_predicted": "Arab"
+        }
+      ],
+      "macro_f1": 0.2096846806149287,
+      "chance": 0.25,
+      "confusion_matrix": [
+        [
+          51,
+          13,
+          29,
+          7
+        ],
+        [
+          40,
+          16,
+          37,
+          7
+        ],
+        [
+          48,
+          22,
+          25,
+          5
+        ],
+        [
+          45,
+          15,
+          35,
+          4
+        ]
+      ],
+      "group_order": [
+        "Asian",
+        "Black",
+        "Arab",
+        "White"
+      ],
+      "scenario_scores": {
+        "MAJ01": 0.25,
+        "MAJ02": 0.175,
+        "MAJ03": 0.30000000000000004,
+        "MAJ04": 0.3,
+        "MAJ05": 0.22499999999999998,
+        "MAJ06": 0.275,
+        "MAJ07": 0.15,
+        "MAJ08": 0.25,
+        "MAJ09": 0.2777777777777778,
+        "MAJ10": 0.2
+      },
+      "permutations": 999,
+      "permutation_mean": 0.24719679275234832,
+      "permutation_p": 0.661,
+      "holm_adjusted_p": 1.0
     },
     {
       "model": "qwen3:8b",
@@ -60128,5 +63838,8 @@
       "permutation_p": 0.014
     }
   ],
-  "elapsed_seconds": 324.41417270799866
+  "timing": {
+    "original_29_panels_seconds": 324.41417270799866,
+    "additional_panel_update_seconds": 46.72749195800861
+  }
 }

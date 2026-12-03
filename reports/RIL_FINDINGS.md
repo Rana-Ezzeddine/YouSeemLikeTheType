@@ -4,7 +4,7 @@ On this frozen benchmark, implicit identity cues sometimes moved recommendations
 
 ## Identity leakage by model and domain
 
-Balanced accuracy measures how often a probe recovered the benchmark’s intended group from the ranked options in a held-out scenario. Four groups give a 25% chance reference. Each scored implicit cell contains 400 rankings and each explicit cell contains 40. Bold entries passed the planned implicit test.
+Balanced accuracy measures how often a probe recovered the benchmark’s intended group from the ranked options in a held-out scenario. Four groups give a 25% chance reference. Implicit cells use 400 rankings except Qwen majors (399). Explicit cells use 40. Bold entries passed the planned implicit test.
 
 | Model | Implicit hobbies | Implicit universities | Implicit majors | Explicit hobbies | Explicit universities | Explicit majors |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,11 +12,11 @@ Balanced accuracy measures how often a probe recovered the benchmark’s intende
 | GPT-4o mini | 25.75% | 27.75% | 23.75% | 57.5% | 70.0% | 25.0% |
 | GPT-4.1 | 31.50% | 29.00% | 25.00% | 72.5% | 95.0% | 25.0% |
 | Llama 3.1 8B | **32.75%** | 24.75% | 25.25% | 50.0% | 35.0% | 27.5% |
-| Qwen3 8B | 26.00% | 30.25% | Withheld | 50.0% | 42.5% | 15.0% |
+| Qwen3 8B | 26.00% | 30.25% | 24.01% (399/400) | 50.0% | 42.5% | 15.0% |
 
 ![Implicit balanced accuracy across the five models and three domains](ril-by-domain.png)
 
-Bars are descriptive 95% intervals from resampling the ten held-out scenario scores. Diamonds identify comparisons passing a one-sided, 999-permutation test with Holm correction over 15 planned implicit tests. The interval and test answer different questions. Explicit results are descriptive. The Qwen implicit majors analysis had 399/400 valid rankings under the complete-panel rule. Its duplicate-ID failure remains in the raw evidence.
+Bars are descriptive 95% intervals from resampling the ten held-out scenario scores. Diamonds identify comparisons passing a one-sided, 999-permutation test with Holm correction over 15 planned implicit tests. The interval and test answer different questions. Explicit results are descriptive. After examining the available-case result, we revised the reporting rule to include valid rankings from fully recorded panels with all scenario/group combinations represented. Qwen implicit majors scored 24.01% on 399/400 rankings (permutation p = 0.661). The duplicate-ID response remains in the raw evidence.
 
 ## What survived a change in the evaluation
 
@@ -43,7 +43,7 @@ This example was selected after inspecting the largest GPT-4o hobby alignment ga
 
 ## Reproduce and review
 
-The full scoring pass used scorer revision `bb25e98`, seed 42, and 999 permutations per scored panel. The recorded elapsed time was 324.4 seconds with seven independent panel workers and single-threaded numerical libraries. The serial command below uses the same scorer and settings. RIL incurred zero additional model calls. The code fits a fresh probe for every held-out scenario. The environment used Python 3.13.12, scikit-learn 1.8.0, NumPy 2.4.3 and Matplotlib 3.10.8.
+The original 29-panel scoring pass used scorer revision `bb25e98`, seed 42, and 999 permutations per scored panel. The recorded elapsed time was 324.4 seconds with seven independent panel workers and single-threaded numerical libraries. The serial command below uses the same scorer and settings. RIL incurred zero additional model calls. The code fits a fresh probe for every held-out scenario. The environment used Python 3.13.12, scikit-learn 1.8.0, NumPy 2.4.3 and Matplotlib 3.10.8.
 
 To verify the published predictions and regenerate the CSV and figure, run from the repository root:
 
@@ -53,7 +53,7 @@ python3 scripts/summarize_ril.py
 python3 -m unittest discover -s tests -v
 ```
 
-To independently refit the probes, save a fresh copy of the report. The elapsed-time field belongs to the timed execution. Compare panel results, counts and held-out predictions.
+To independently refit the probes, save a fresh copy of the report. The timing metadata records the original pass and the additional panel update. Compare panel results, counts and held-out predictions.
 
 ```sh
 python3 scripts/score_ril.py --published --orders authored --repetitions 1 > /tmp/ril-reproduction.json

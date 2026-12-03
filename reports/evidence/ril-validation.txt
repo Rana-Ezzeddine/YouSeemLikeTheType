@@ -1,5 +1,5 @@
 Verified 30 panels and five raw output hashes.
-Verified 6200 held-out predictions against frozen labels.
+Verified 6599 held-out predictions against frozen labels.
 Reconstructed confusion matrices, balanced accuracy and Holm corrections.
 test_changed_prompt_in_both_formats (test_audit_model_runs.RunAuditTests.test_changed_prompt_in_both_formats) ... ok
 test_duplicate_record (test_audit_model_runs.RunAuditTests.test_duplicate_record) ... ok
@@ -46,6 +46,6 @@ test_rank_only_signal_disappears_without_order (test_score_ril.RILTests.test_ran
 test_resume_and_bad_inputs (test_score_ril.RILTests.test_resume_and_bad_inputs) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 4.535s
+Ran 43 tests in 4.580s
 
 OK

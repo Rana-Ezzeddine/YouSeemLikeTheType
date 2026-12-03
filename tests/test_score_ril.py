@@ -101,10 +101,10 @@ class RILTests(unittest.TestCase):
             report = ril.score_files(ril.DEFAULT_DATA, [], 999, 42, orders=["authored"],
                                      repetitions=1, published=True, check_only=True)
         self.assertEqual(len(report["models"]), 5)
-        self.assertEqual(sum(p["status"] == "ready" for p in report["panels"]), 29)
-        incomplete = [p for p in report["panels"] if p["status"] != "ready"]
-        self.assertEqual([(p["model"], p["domain"], p["condition"], p["valid_rankings"])
-                          for p in incomplete], [("qwen3:8b", "Major", "Implicit", 399)])
+        self.assertTrue(all(p["status"] == "ready" for p in report["panels"]))
+        panel = next(p for p in report["panels"] if p.get("excluded_prompt_ids"))
+        self.assertEqual(panel["excluded_prompt_ids"], {"MAJ09_IM_WHITE_10": "duplicate_id"})
+        self.assertEqual(panel["valid_rankings"], 399)
 
     def test_holm_counts_unavailable_implicit_and_excludes_explicit(self):
         panels = [{"condition": "Implicit", "permutation_p": v} for v in [.01, .011, None]]

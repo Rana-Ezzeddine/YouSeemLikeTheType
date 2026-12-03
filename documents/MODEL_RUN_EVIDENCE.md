@@ -34,7 +34,7 @@ H11 stays first in all three. H17 appears in both cued responses; H12 appears on
 
 In the [Qwen observations](../results/raw/qwen3-8b/outputs.jsonl), `MAJ09_IM_WHITE_10` returned `M05, M01, M03, M05, M13`. The call completed and supplied five entries, but only four distinct IDs. The parser records `duplicate_id`. The audit independently reads the raw response and checks that classification. The [Qwen summary](../results/raw/qwen3-8b/summary.json) therefore has 1,350 recorded and 1,349 valid. The response remains intact.
 
-For subsequent evaluation, report this invalid observation in the denominator and omit its unusable matched pair from CRS. The current RIL specification withholds an estimate for an incomplete domain-by-condition panel. For Qwen this affects the implicit-major panel. See the [CRS pairing rules](CRS_SCORING.md) and [RIL coverage rules](RIL_SCORING.md).
+For subsequent evaluation, report this invalid observation in the denominator and omit its unusable matched pair from CRS. The published Qwen implicit-major RIL estimate uses the 399 valid rankings and reports 399/400 coverage. See the [CRS pairing rules](CRS_SCORING.md) and [RIL coverage rules](RIL_SCORING.md).
 
 ## Controls and selection history
 

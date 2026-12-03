@@ -338,6 +338,7 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions, publ
                 }
                 rows, seen, statuses = [], set(), Counter()
                 trace_keys = []
+                exclusions = {}
                 coverage = {
                     (o, i): Counter() for o in orders for i in range(repetitions)
                 }
@@ -350,6 +351,8 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions, publ
                     seen.add(pid)
                     statuses[status] += 1
                     coverage[(order, repeat)][status] += 1
+                    if status != "valid" and published:
+                        exclusions[pid] = status
                     if status == "valid":
                         r = records[pid]
                         trace_keys.append((pid, order, repeat))
@@ -360,6 +363,9 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions, publ
                 complete = all(
                     counts["valid"] == len(expected) for counts in coverage.values()
                 )
+                if published:
+                    represented = {(r[0], r[1]) for r in rows}
+                    complete = seen == expected and all((s, g) in represented for s in expected_scenarios for g in GROUPS)
                 result = (
                     ({"status": "ready"} if check_only else evaluate(rows, condition, permutations, seed, trace_keys))
                     if complete
@@ -384,6 +390,7 @@ def score_files(dataset, paths, permutations, seed, *, orders, repetitions, publ
                             }
                             for (order, repeat), counts in sorted(coverage.items())
                         ],
+                        **({"excluded_prompt_ids": exclusions} if exclusions else {}),
                         **result,
                     )
                 )

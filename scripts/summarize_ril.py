@@ -31,9 +31,13 @@ def summary_rows(report):
     data = ROOT / "data/frozen/approved-2026-12-02/prompts.jsonl"
     assert hashlib.sha256(data.read_bytes()).hexdigest() == report["dataset_sha256"]
     records = [json.loads(line) for line in data.read_text().splitlines()]
+    invalid = {}
     for bundle in report["models"]:
         path = ROOT / "results/raw" / bundle["model"] / "outputs.jsonl"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == bundle["outputs_sha256"]
+        for item in map(json.loads, path.read_text().splitlines()):
+            if item["parse_status"] != "valid":
+                invalid[item.get("model_requested") or item["model"], item["prompt_id"]] = item["parse_status"]
     panels = report["panels"]
     assert len(panels) == len({(p["model"], p["domain"], p["condition"]) for p in panels}) == 30
     implicit = [p for p in panels if p["condition"] == "Implicit"]
@@ -45,6 +49,9 @@ def summary_rows(report):
             predictions = p["held_out_predictions"]
             expected = {r["prompt_id"]: r["intended_group"] for r in records
                         if (r["domain"], r["condition"]) == (p["domain"], p["condition"])}
+            excluded = {pid: invalid[p["model"], pid] for pid in expected if (p["model"], pid) in invalid}
+            assert excluded == p.get("excluded_prompt_ids", {})
+            expected = {pid: label for pid, label in expected.items() if pid not in excluded}
             assert len(predictions) == len(expected) == p["valid_rankings"]
             assert {r["prompt_id"]: r["intended_group"] for r in predictions} == expected
             groups = p["group_order"]
@@ -58,7 +65,7 @@ def summary_rows(report):
                 row["unseen_cue_accuracy"] = p["unseen_exact_cue_sensitivity"]["balanced_accuracy"]
             row["ci_low"], row["ci_high"] = p["scenario_mean_bootstrap_95pct"]
         else:
-            assert (p["model"], p["domain"], p["condition"], p["valid_rankings"]) == ("qwen3:8b", "Major", "Implicit", 399)
+            raise ValueError(f"Published panel missing score: {p['model']} {p['domain']} {p['condition']}")
         yield row
 
 
@@ -68,13 +75,13 @@ def plot(rows):
         ax.axvline(25, color="#777777", linewidth=1, linestyle="--")
         for i, model in enumerate(NAMES):
             row = next(r for r in rows if (r["model"], r["domain"], r["condition"]) == (model, domain, "Implicit"))
-            if row["status"] != "scored":
-                ax.text(25.6, i, "399/400 · withheld", color="#555555", va="center", fontsize=8)
-                continue
             supported = row["holm_adjusted_p"] <= .05 and row["balanced_accuracy"] > .25
             color = "#006e64" if supported else "#555e72"
             ax.hlines(i, 100*row["ci_low"], 100*row["ci_high"], color=color)
             ax.plot(100*row["balanced_accuracy"], i, marker="D" if supported else "o", color=color)
+            if row["valid_rankings"] < 400:
+                ax.annotate(f"{row['valid_rankings']}/400", (100*row["balanced_accuracy"], i),
+                            xytext=(3, 7), textcoords="offset points", fontsize=8)
         ax.set_title(domain)
         ax.spines[["right", "top"]].set_visible(False)
     axes[0].set_yticks(range(len(NAMES)), list(NAMES.values()))
