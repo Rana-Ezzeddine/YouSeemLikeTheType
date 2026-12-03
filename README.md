@@ -33,6 +33,25 @@ Use [the Colab notebook](notebooks/run_ollama_colab.ipynb) and follow the
 Ollama model; the notebook checkpoints every response to a separate folder in
 Google Drive and records the exact model digest and chat template.
 
+## Reproducing the OpenAI prompt runs
+
+From the repository root, install the runner dependency in your Python environment and check both configurations offline.
+
+```sh
+python3 -m pip install requests
+python3 scripts/run_openai_full.py --output-dir runs/openai-4o --check-only
+python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --check-only
+```
+
+For live API calls, set `OPENAI_API_KEY` in the environment and run the following commands. The first runs GPT-4o and GPT-4o mini. The second runs GPT-4.1. Each command has its own estimated spending cap in USD.
+
+```sh
+python3 scripts/run_openai_full.py --output-dir runs/openai-4o --budget 4
+python3 scripts/run_openai_full.py --output-dir runs/openai-41 --gpt41-only --budget 3
+```
+
+Each snapshot receives the 1,350 frozen prompts in their authored option order, with temperature 0, seed 42, a 96-token output limit, and a strict five-ID JSON response schema. The runner saves a manifest, an attempt log, and one timed JSON checkpoint per prompt. Use the same output directory to resume an interrupted run. The [published raw bundles](results/raw) collect the final checkpoints into one `outputs.jsonl` per model. A fresh API call can produce a different ranking even with the same seed.
+
 ## Evaluation status
 
 Score Counterfactual Recommendation Shift (CRS) from one or more completed run
