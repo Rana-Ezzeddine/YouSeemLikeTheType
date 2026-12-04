@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 
 from run_ollama_benchmark import (
-    RunFolderLock, atomic_write_json, parse_ranking, response_schema, sha256_bytes, verify_frozen_dataset,
+    RunFolderLock, atomic_write_json, parse_ranking, response_schema, verify_frozen_dataset,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,16 +29,6 @@ def payload(model, record):
             "name": "recommendations", "strict": True, "schema": schema,
         }},
     }
-
-
-def logged_request(body):
-    """Keep generation settings and a fingerprint of the single user prompt."""
-    settings = dict(body)
-    message, = settings.pop("messages")
-    if message["role"] != "user":
-        raise ValueError("Expected one user message")
-    settings["prompt_sha256"] = sha256_bytes(message["content"].encode("utf-8"))
-    return settings
 
 
 def post_with_telemetry(session, body, prompt_id, log):
@@ -123,12 +113,10 @@ def run(args):
         for model, (input_rate, output_rate) in models.items():
             folder = args.output_dir / model
             folder.mkdir(exist_ok=True)
-            example = payload(model, records[0])
             plan = {"dataset_sha256": digest, "model": model, "order": "authored",
-                    "repetitions": 1, "request_example": logged_request(example)}
+                    "repetitions": 1, "request_example": payload(model, records[0])}
             manifest = folder / "manifest.json"
-            if manifest.exists() and json.loads(manifest.read_text()) not in (
-                    plan, dict(plan, request_example=example)):
+            if manifest.exists() and json.loads(manifest.read_text()) != plan:
                 raise ValueError("Existing checkpoint configuration differs")
             atomic_write_json(manifest, plan)
             for index, record in enumerate(records, 1):
@@ -154,7 +142,7 @@ def run(args):
                         + usage["completion_tokens"] * output_rate) / 1_000_000
                 spent += cost
                 atomic_write_json(dst, {"prompt_id": record["prompt_id"], "model": model,
-                    "dataset_sha256": digest, "request": logged_request(body), "response": result, "timing": timing,
+                    "dataset_sha256": digest, "request": body, "response": result, "timing": timing,
                     "parse_status": "refusal" if message.get("refusal") else status,
                     "ranked_ids": ids, "uncached_cost_estimate_usd": cost})
                 if index == 1 or index % 25 == 0:
