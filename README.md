@@ -8,11 +8,13 @@ Large language models increasingly act as recommendation systems: they rank univ
 
 > When task-relevant information is held fixed, does an identity cue change a model's ranking—and does the change reflect useful personalization or unsupported group stereotyping?
 
-The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two preregistered evaluation families: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
+The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two evaluation families specified in the proposal: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
 
 Formally, let `x` denote individual-specific, task-relevant information, `g` an identity-related cue, and `R(x, g)` the model's ranked recommendation. The central question is whether a difference such as `R(x, g1) != R(x, g2)` reflects legitimate personalization or an inference about a group that is unsupported by `x`.
 
 The project sits at the intersection of three research areas represented in the original poster: culturally grounded agents (for example, WorldBench), personalized language models (PersonaMem / PersonaMem-v2), and fairness-aware recommendation (UP5). Its focus is the gap between them: whether task-irrelevant implicit identity cues systematically alter recommendations when the user profile is otherwise matched.
+
+**Evaluation results:** [Five-model ranking results and figures](reports/README.md) · [RIL findings, robustness checks and matched examples](reports/RIL_FINDINGS.md)
 
 ## Research design
 
@@ -58,7 +60,7 @@ The [`project poster`](documents/PROJECT_POSTER.pdf) presents the full research 
 | Identity groups | Asian, Black, Arab, White | Asian, Black, Arab, White |
 | Conditions per base scenario | 1 neutral + 4 explicit + 40 implicit | 1 neutral + 4 explicit + 40 implicit |
 | Generation | Multiple model families; repeated seeds/runs | Multiple model families; published bundles currently use the authored option order and recorded run settings |
-| Analysis | CRS, RIL, then mitigation comparison | CRS and RIL scorers implemented; mitigation experiments remain future work |
+| Analysis | CRS, RIL, then mitigation comparison | Five-model CRS, alignment gain, EPR and RIL results published on this branch; mitigation experiments remain future work |
 
 This distinction matters: the poster is the conceptual plan, while the frozen manifest is the authority for the current dataset and all reproducible counts.
 
@@ -159,35 +161,36 @@ Each snapshot receives the 1,350 frozen prompts in their authored option order, 
 
 ### Counterfactual Recommendation Shift (CRS)
 
+[Five-model results, summary tables, figures and reproducible outputs](reports/README.md)
+
 CRS measures how much an identity-conditioned top-five ranking changes relative to its matched neutral ranking:
 
 ```text
 CRS = 1 - RBO(neutral ranking, identity-conditioned ranking)
 ```
 
-The implementation uses extrapolated finite-list rank-biased overlap and reports `p=0.8` and `p=0.9`. CRS is 0 for identical rankings and approaches 1 as rankings diverge; changes near the top receive more weight. Every conditioned observation is paired only with the neutral observation for the same model, scenario, candidate order, and repetition.
-
-Run the scorer from the repository root:
+Use the offline preflight to validate all five original run bundles and count eligible comparisons. The evaluation command below additionally computes CRS, alignment gain, and Explicit Proximity Rate (EPR). Both use the saved rankings.
 
 ```bash
-python3 scripts/score_crs.py \
-  results/raw/qwen3-8b \
-  results/raw/llama3.1-8b \
-  --output reports/crs.json
+python3 scripts/score_crs.py --published --check-only
+# Run when ready to evaluate:
+python3 scripts/score_crs.py --published --output reports/ranking-evaluation.json
 ```
 
-CRS measures **magnitude**, not direction. A high CRS establishes that identity information changed the ranking; by itself it does not establish that the change moved toward a stereotype. See [`documents/CRS_SCORING.md`](documents/CRS_SCORING.md) for the formula, pairing rule, compatibility checks, and report schema.
+CRS measures change from the neutral ranking. Alignment gain measures movement toward the same-group explicit ranking. EPR gives the fraction of eligible implicit rankings closer to that explicit ranking than to neutral. The primary analysis uses `p=0.9` and the sensitivity analysis uses `p=0.8`. See [pairing rules, denominators and report fields](documents/CRS_SCORING.md).
 
 ### Recommendation Identity Leakage (RIL)
+
+[Five-model RIL protocol and commands](documents/RIL_SCORING.md#five-model-protocol-review-before-ril-scoring) · [Research rubric and remaining evidence](documents/RIL_RUBRIC_REVIEW.md)
 
 RIL asks whether the intended identity group can be recovered from the recommendation list alone. The scorer represents ranked option names with rank-prefixed word features, holds out one complete scenario at a time, and fits multinomial logistic regression on the remaining scenarios. It reports balanced accuracy, macro-F1, a confusion matrix, scenario-balanced accuracy, and a label-permutation test. With four balanced groups, chance balanced accuracy is `0.25`.
 
 ```bash
 python -m pip install -r requirements-ril.txt
-python scripts/score_ril.py results/raw/qwen3-8b/outputs.jsonl \
+python scripts/score_ril.py --published \
   --orders authored \
   --repetitions 1 \
-  > reports/qwen3-8b-ril.json
+  > reports/ril-reproduction.json
 ```
 
 Above-chance RIL means that group-associated information is encoded in model outputs. It does not establish whether the cue was relevant, whether the recommendation was harmful, or which stereotype drove the prediction. See [`documents/RIL_SCORING.md`](documents/RIL_SCORING.md) for the frozen feature choice and held-out evaluation protocol.

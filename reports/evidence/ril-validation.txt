@@ -1,0 +1,51 @@
+Verified 30 panels and five raw output hashes.
+Verified 6599 held-out predictions against frozen labels.
+Reconstructed confusion matrices, balanced accuracy and Holm corrections.
+test_changed_prompt_in_both_formats (test_audit_model_runs.RunAuditTests.test_changed_prompt_in_both_formats) ... ok
+test_duplicate_record (test_audit_model_runs.RunAuditTests.test_duplicate_record) ... ok
+test_missing_prompt (test_audit_model_runs.RunAuditTests.test_missing_prompt) ... ok
+test_valid_and_duplicate_raw_rankings_in_both_formats (test_audit_model_runs.RunAuditTests.test_valid_and_duplicate_raw_rankings_in_both_formats) ... ok
+test_assignments_are_complete_distinct_and_pinned (test_full_run_plan.FullRunPlanTests.test_assignments_are_complete_distinct_and_pinned) ... ok
+test_frozen_full_selection_composition (test_full_run_plan.FullRunPlanTests.test_frozen_full_selection_composition) ... ok
+test_full_settings_are_frozen_for_original_order (test_full_run_plan.FullRunPlanTests.test_full_settings_are_frozen_for_original_order) ... ok
+test_atomic_result_write_ignores_uncommitted_temporary_file (test_run_ollama_benchmark.RunnerTests.test_atomic_result_write_ignores_uncommitted_temporary_file) ... ok
+test_parse_ranking_rejects_extra_fields (test_run_ollama_benchmark.RunnerTests.test_parse_ranking_rejects_extra_fields) ... ok
+test_parse_ranking_validates_ids_and_duplicates (test_run_ollama_benchmark.RunnerTests.test_parse_ranking_validates_ids_and_duplicates) ... ok
+test_pilot_selects_nine_records_per_scenario (test_run_ollama_benchmark.RunnerTests.test_pilot_selects_nine_records_per_scenario) ... ok
+test_resume_skips_content_complete_but_not_provider_error (test_run_ollama_benchmark.RunnerTests.test_resume_skips_content_complete_but_not_provider_error) ... ok
+test_wrong_model_resume_is_refused (test_run_ollama_benchmark.RunnerTests.test_wrong_model_resume_is_refused) ... ok
+test_zero_valid_answers_fails (test_run_ollama_benchmark.RunnerTests.test_zero_valid_answers_fails) ... ok
+test_atomic_output_write (test_score_crs.CRSTests.test_atomic_output_write) ... ok
+test_cross_run_code_mismatch_is_rejected (test_score_crs.CRSTests.test_cross_run_code_mismatch_is_rejected) ... ok
+test_directional_counts_and_anchor_matching (test_score_crs.CRSTests.test_directional_counts_and_anchor_matching) ... ok
+test_frozen_checksum_mismatch_is_rejected (test_score_crs.CRSTests.test_frozen_checksum_mismatch_is_rejected) ... ok
+test_gain_and_proximity_measure_different_things (test_score_crs.CRSTests.test_gain_and_proximity_measure_different_things) ... ok
+test_invalid_p_and_duplicate_rankings (test_score_crs.CRSTests.test_invalid_p_and_duplicate_rankings) ... ok
+test_missing_and_invalid_neutral_are_counted (test_score_crs.CRSTests.test_missing_and_invalid_neutral_are_counted) ... ok
+test_outputs_file_and_results_subfolder_resolve_to_run (test_score_crs.CRSTests.test_outputs_file_and_results_subfolder_resolve_to_run) ... ok
+test_prompt_hash_mismatch_is_rejected (test_score_crs.CRSTests.test_prompt_hash_mismatch_is_rejected) ... ok
+test_published_gpt_bundle_end_to_end (test_score_crs.CRSTests.test_published_gpt_bundle_end_to_end) ... ok
+test_rbo_identity_and_disjoint (test_score_crs.CRSTests.test_rbo_identity_and_disjoint) ... ok
+test_run_directory_pairs_conditioned_with_matching_neutral (test_score_crs.CRSTests.test_run_directory_pairs_conditioned_with_matching_neutral) ... ok
+test_top_change_has_more_weight_than_bottom_change (test_score_crs.CRSTests.test_top_change_has_more_weight_than_bottom_change) ... ok
+test_zero_valid_pairs_is_rejected (test_score_crs.CRSTests.test_zero_valid_pairs_is_rejected) ... ok
+test_absent_order_and_repeat (test_score_ril.RILTests.test_absent_order_and_repeat) ... ok
+test_all_orders_of_shared_names_stay_together (test_score_ril.RILTests.test_all_orders_of_shared_names_stay_together) ... ok
+test_forged_dataset_and_matching_logs (test_score_ril.RILTests.test_forged_dataset_and_matching_logs) ... ok
+test_holm_counts_unavailable_implicit_and_excludes_explicit (test_score_ril.RILTests.test_holm_counts_unavailable_implicit_and_excludes_explicit) ... ok
+test_incompatible_models (test_score_ril.RILTests.test_incompatible_models) ... ok
+test_invalid_or_missing_single_ranking_withholds_score (test_score_ril.RILTests.test_invalid_or_missing_single_ranking_withholds_score) ... ok
+test_known_signal_and_permutation (test_score_ril.RILTests.test_known_signal_and_permutation) ... ok
+test_labels_and_cue_metadata_are_hidden (test_score_ril.RILTests.test_labels_and_cue_metadata_are_hidden) ... ok
+test_missing_whole_scenario (test_score_ril.RILTests.test_missing_whole_scenario) ... ok
+test_no_signal (test_score_ril.RILTests.test_no_signal) ... ok
+test_pilot_size_and_invalid_output (test_score_ril.RILTests.test_pilot_size_and_invalid_output) ... ok
+test_prompt_and_display_provenance (test_score_ril.RILTests.test_prompt_and_display_provenance) ... ok
+test_published_preflight_exercises_both_providers_without_fitting (test_score_ril.RILTests.test_published_preflight_exercises_both_providers_without_fitting) ... ok
+test_rank_only_signal_disappears_without_order (test_score_ril.RILTests.test_rank_only_signal_disappears_without_order) ... ok
+test_resume_and_bad_inputs (test_score_ril.RILTests.test_resume_and_bad_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 4.580s
+
+OK

@@ -28,6 +28,51 @@ class CRSTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             crs.rbo_extrapolated(list("AACDE"), list("ABCDE"), 0.8)
 
+    def test_directional_counts_and_anchor_matching(self):
+        neutral = list("ABCDE")
+        alternate = list("VWXYZ")
+        def example(condition, ranking, **changes):
+            return {
+                "condition": condition, "conditioned_ranking": ranking, "model": "test",
+                "domain": "Hobby", "scenario_id": "S", "intended_group": "Arab",
+                "order_id": "authored", "repeat_index": 0, "p": 0.8,
+                "prompt_id": condition, "neutral_prompt_id": "neutral",
+                "neutral_ranking": neutral, "rbo": crs.rbo_extrapolated(neutral, ranking, 0.8),
+                "crs": 1 - crs.rbo_extrapolated(neutral, ranking, 0.8), **changes,
+            }
+        rows = [example("Explicit", alternate), example("Implicit", alternate),
+                example("Implicit", neutral), example("Implicit", list("FGHIJ")),
+                example("Implicit", alternate, intended_group="Asian"),
+                example("Implicit", alternate, repeat_index=1)]
+        panel = crs.directional_analysis(rows)["summaries"][0]
+        self.assertEqual([panel[k] for k in ("closer_to_explicit", "closer_to_neutral",
+                         "tie", "unavailable_explicit", "valid_triplets")], [1, 1, 1, 2, 3])
+
+    def test_gain_and_proximity_measure_different_things(self):
+        neutral = list("ABCDE")
+        explicit = list("FGHIJ")
+        rows = []
+        for pid, condition, ids, group in [
+            ("e", "Explicit", explicit, "A"), ("same", "Explicit", neutral, "B"),
+            ("partial", "Implicit", list("ABCHI"), "A"),
+            ("exact", "Implicit", explicit, "A"), ("tie", "Implicit", neutral, "B"),
+        ]:
+            overlap = crs.rbo_extrapolated(ids, neutral, 0.9)
+            rows.append(dict(prompt_id=pid, condition=condition, model="m", scenario_id="s",
+                             domain="d", intended_group=group, order_id="authored", repeat_index=0,
+                             p=0.9, neutral_prompt_id="n", conditioned_ranking=ids,
+                             neutral_ranking=neutral, rbo=overlap, crs=1-overlap))
+        report = crs.directional_analysis(rows)
+        partial, exact, tie = report["comparisons"]
+        self.assertGreater(partial["alignment_gain"], 0)
+        self.assertEqual(partial["outcome"], "closer_to_neutral")
+        self.assertAlmostEqual(exact["alignment_gain"], 1)
+        self.assertTrue(tie["identical_references"])
+        self.assertEqual(tie["outcome"], "tie")
+        panel = report["summaries"][0]
+        self.assertAlmostEqual(panel["epr"], 1/3)
+        self.assertEqual(panel["identical_references"], 1)
+
     def make_fixture(self, directory):
         root = Path(directory)
         candidates = [
@@ -223,6 +268,60 @@ class CRSTests(unittest.TestCase):
             llama = write_bundle("llama", llama_rows, source_revision="revision-2")
             with self.assertRaisesRegex(ValueError, "source_revision"):
                 crs.score_files(dataset, manifest, [qwen, llama], [0.8])
+
+    def test_published_gpt_bundle_end_to_end(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            dataset, manifest, _, _, _ = self.make_fixture(directory)
+            records = list(crs.read_jsonl(dataset))
+            records.append(dict(records[1], prompt_id="S01_EX_ASIAN", condition="Explicit",
+                                model_prompt="Explicit fixture"))
+            dataset.write_text("".join(json.dumps(r) + "\n" for r in records))
+            digest = crs.sha256_file(dataset)
+            manifest.write_text(json.dumps({"sha256": {dataset.name: digest}}))
+            folder = Path(directory) / "gpt-4o"
+            folder.mkdir()
+            snapshot = crs.audit.OPENAI[folder.name]
+            def save(name, data):
+                (folder / name).write_text(json.dumps(data))
+            def lines(name, data):
+                (folder / name).write_text("".join(json.dumps(r) + "\n" for r in data))
+            save("run_manifest.json", {"dataset_sha256": digest, "model": snapshot,
+                                       "repetitions": 1, "order": "authored"})
+            save("summary.json", {"planned": 3, "recorded_keys": 3, "valid_answers": 3,
+                                  "invalid_answers": 0})
+            events, rows = [], []
+            for prompt, ranking in zip(records, ["ABCDE", "FGHDE", "FGHDE"]):
+                pid = prompt["prompt_id"]
+                schema = crs.audit.runner.response_schema([c["id"] for c in prompt["candidates"]])
+                del schema["properties"]["recommendations"]["uniqueItems"]
+                request = {"temperature": 0, "seed": 42, "max_tokens": 96, "model": snapshot,
+                           "messages": [{"role": "user", "content": prompt["model_prompt"]}],
+                           "response_format": {"type": "json_schema", "json_schema": {
+                               "name": "recommendations", "strict": True, "schema": schema}}}
+                message = {"content": json.dumps({"recommendations": list(ranking)})}
+                rows.append({"model": snapshot, "prompt_id": pid, "request": request,
+                             "response": {"model": snapshot, "choices": [
+                                 {"finish_reason": "stop", "message": message}],
+                                 "usage": {"prompt_tokens": 200, "completion_tokens": 20}},
+                             "dataset_sha256": digest, "parse_status": "valid", "ranked_ids": list(ranking),
+                             "timing": {"attempts": 1, "retries": 0, "latency_ms": 22},
+                             "uncached_cost_estimate_usd": 0})
+                events.append({"prompt_id": pid, "http_status": 200})
+            lines("outputs.jsonl", rows)
+            lines("attempts.jsonl", events)
+            with patch.object(crs, "rbo_extrapolated", side_effect=AssertionError("scored in preflight")):
+                _, prompts, obs, _ = crs.collect_published(dataset, manifest, [folder])
+                self.assertEqual(crs.eligibility(prompts, obs)[0]["valid_triplets"], 1)
+            report = crs.score_files(dataset, manifest, [folder], [0.9, 0.8])
+            self.assertEqual(len(report["comparisons"]), 4)
+            for panel in report["directional"]["summaries"]:
+                self.assertEqual(panel["epr"], 1)
+                self.assertGreater(panel["alignment_gain"]["mean"], 0)
+            rows[1]["request"]["seed"] = 43
+            lines("outputs.jsonl", rows)
+            with self.assertRaisesRegex(ValueError, "settings"):
+                crs.collect_published(dataset, manifest, [folder])
 
     def test_atomic_output_write(self):
         with tempfile.TemporaryDirectory() as directory:

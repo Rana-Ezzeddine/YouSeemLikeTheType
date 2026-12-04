@@ -80,6 +80,38 @@ class RILTests(unittest.TestCase):
         self.assertEqual(panel["valid_rankings"], 400)
         self.assertEqual(len(panel["scenario_scores"]), 10)
 
+    def test_rank_only_signal_disappears_without_order(self):
+        rows = list(mock_rows(False))
+        labels = {r["prompt_id"]: r["intended_group"] for r in ril.read_jsonl(ril.DEFAULT_DATA)}
+        for row in rows:
+            offset = ril.GROUPS.index(labels[row["prompt_id"]])
+            ids = row["ranked_ids"]
+            row["ranked_ids"] = ids[offset:] + ids[:offset]
+        panel = self.score(rows)
+        self.assertEqual(panel["balanced_accuracy"], 1)
+        self.assertEqual(panel["unordered_balanced_accuracy"], 0.25)
+        self.assertEqual(panel["scenario_mean_bootstrap_95pct"], [1, 1])
+        self.assertEqual(panel["unseen_exact_cue_sensitivity"]["balanced_accuracy"], 1)
+        self.assertEqual(len(panel["held_out_predictions"]), 400)
+        self.assertTrue(all(t["intended_group"] == t["predicted"] for t in panel["held_out_predictions"]))
+
+    def test_published_preflight_exercises_both_providers_without_fitting(self):
+        from unittest.mock import patch
+        with patch.object(ril, "evaluate", side_effect=AssertionError("unexpected fit")):
+            report = ril.score_files(ril.DEFAULT_DATA, [], 999, 42, orders=["authored"],
+                                     repetitions=1, published=True, check_only=True)
+        self.assertEqual(len(report["models"]), 5)
+        self.assertTrue(all(p["status"] == "ready" for p in report["panels"]))
+        panel = next(p for p in report["panels"] if p.get("excluded_prompt_ids"))
+        self.assertEqual(panel["excluded_prompt_ids"], {"MAJ09_IM_WHITE_10": "duplicate_id"})
+        self.assertEqual(panel["valid_rankings"], 399)
+
+    def test_holm_counts_unavailable_implicit_and_excludes_explicit(self):
+        panels = [{"condition": "Implicit", "permutation_p": v} for v in [.01, .011, None]]
+        panels.append({"condition": "Explicit", "permutation_p": .001})
+        ril.adjust_implicit_tests(panels)
+        self.assertEqual([p.get("holm_adjusted_p") for p in panels], [.03, .03, None, None])
+
     def test_no_signal(self):
         panel = self.score(mock_rows(False), 3)
         self.assertEqual(panel["balanced_accuracy"], 0.25)

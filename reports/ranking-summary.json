@@ -1,0 +1,732 @@
+{
+  "dataset_sha256": "73a25c41fded8021839283b5af3fd7a1b5c12c686f690d8e29d7b761f4ca856c",
+  "primary_p": 0.9,
+  "sensitivity_p": 0.8,
+  "aggregation": "Equal-weight scenario means within each model/domain, then equal-weight panels. EPR pools counts and includes ties.",
+  "results": {
+    "0.9": {
+      "overall": {
+        "implicit_crs": 0.15980384844017093,
+        "explicit_crs": 0.3778586333333333,
+        "alignment_gain": 0.01337008200854701,
+        "crs_pairs": 6599,
+        "closer_to_explicit": 1008,
+        "closer_to_neutral": 4272,
+        "tie": 719,
+        "valid_triplets": 5999,
+        "epr_pct": 16.802800466744458
+      },
+      "by_model": {
+        "gpt-4o-2024-08-06": {
+          "implicit_crs": 0.13882549583333334,
+          "explicit_crs": 0.43970200000000004,
+          "alignment_gain": 0.02662838333333334,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 182,
+          "closer_to_neutral": 941,
+          "tie": 77,
+          "valid_triplets": 1200,
+          "epr_pct": 15.166666666666666
+        },
+        "gpt-4o-mini-2024-07-18": {
+          "implicit_crs": 0.12738749583333334,
+          "explicit_crs": 0.32922324999999997,
+          "alignment_gain": 0.017238225,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 178,
+          "closer_to_neutral": 857,
+          "tie": 165,
+          "valid_triplets": 1200,
+          "epr_pct": 14.833333333333334
+        },
+        "gpt-4.1-2025-04-14": {
+          "implicit_crs": 0.1457853625,
+          "explicit_crs": 0.502246375,
+          "alignment_gain": 0.018093266666666667,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 102,
+          "closer_to_neutral": 981,
+          "tie": 117,
+          "valid_triplets": 1200,
+          "epr_pct": 8.5
+        },
+        "llama3.1:8b-instruct-q4_K_M": {
+          "implicit_crs": 0.1887789375,
+          "explicit_crs": 0.2629695833333333,
+          "alignment_gain": -0.004357616666666666,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 314,
+          "closer_to_neutral": 636,
+          "tie": 250,
+          "valid_triplets": 1200,
+          "epr_pct": 26.166666666666668
+        },
+        "qwen3:8b": {
+          "implicit_crs": 0.19824195053418803,
+          "explicit_crs": 0.35515195833333335,
+          "alignment_gain": 0.009248151709401716,
+          "crs_pairs": 1319,
+          "closer_to_explicit": 232,
+          "closer_to_neutral": 857,
+          "tie": 110,
+          "valid_triplets": 1199,
+          "epr_pct": 19.34945788156797
+        }
+      },
+      "by_domain": {
+        "Hobby": {
+          "implicit_crs": 0.1790778475,
+          "explicit_crs": 0.415698225,
+          "alignment_gain": 0.0310425875,
+          "crs_pairs": 2200,
+          "closer_to_explicit": 299,
+          "closer_to_neutral": 1562,
+          "tie": 139,
+          "valid_triplets": 2000,
+          "epr_pct": 14.95
+        },
+        "University": {
+          "implicit_crs": 0.18062576,
+          "explicit_crs": 0.5430728,
+          "alignment_gain": 0.017354505000000003,
+          "crs_pairs": 2200,
+          "closer_to_explicit": 275,
+          "closer_to_neutral": 1576,
+          "tie": 149,
+          "valid_triplets": 2000,
+          "epr_pct": 13.75
+        },
+        "Major": {
+          "implicit_crs": 0.11970793782051281,
+          "explicit_crs": 0.174804875,
+          "alignment_gain": -0.008286846474358973,
+          "crs_pairs": 2199,
+          "closer_to_explicit": 434,
+          "closer_to_neutral": 1134,
+          "tie": 431,
+          "valid_triplets": 1999,
+          "epr_pct": 21.710855427713856
+        }
+      },
+      "by_model_domain": [
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "Hobby",
+          "closer_to_explicit": 22,
+          "closer_to_neutral": 351,
+          "tie": 27,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1633801875,
+          "explicit_crs": 0.539658625,
+          "alignment_gain": 0.035525062499999996,
+          "gain_ci95": [
+            0.0016609625000000004,
+            0.0740275125
+          ],
+          "epr_pct": 5.5
+        },
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "Major",
+          "closer_to_explicit": 58,
+          "closer_to_neutral": 264,
+          "tie": 78,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.0818265,
+          "explicit_crs": 0.16868049999999998,
+          "alignment_gain": 0.005235587499999998,
+          "gain_ci95": [
+            -0.021626125000000006,
+            0.0311486125
+          ],
+          "epr_pct": 14.5
+        },
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "University",
+          "closer_to_explicit": 22,
+          "closer_to_neutral": 366,
+          "tie": 12,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1921494,
+          "explicit_crs": 0.7984,
+          "alignment_gain": 0.013519150000000002,
+          "gain_ci95": [
+            -0.0035249624999999993,
+            0.033139312500000004
+          ],
+          "epr_pct": 5.5
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "Hobby",
+          "closer_to_explicit": 51,
+          "closer_to_neutral": 345,
+          "tie": 4,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.17273675,
+          "explicit_crs": 0.429250625,
+          "alignment_gain": 0.049952500000000004,
+          "gain_ci95": [
+            0.023420312500000002,
+            0.07890372500000001
+          ],
+          "epr_pct": 12.75
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "Major",
+          "closer_to_explicit": 114,
+          "closer_to_neutral": 245,
+          "tie": 41,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.09689865,
+          "explicit_crs": 0.17050537500000001,
+          "alignment_gain": 0.015452775000000007,
+          "gain_ci95": [
+            -0.02075372499999999,
+            0.058390599999999994
+          ],
+          "epr_pct": 28.5
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "University",
+          "closer_to_explicit": 17,
+          "closer_to_neutral": 351,
+          "tie": 32,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1468410875,
+          "explicit_crs": 0.71935,
+          "alignment_gain": 0.014479875000000007,
+          "gain_ci95": [
+            -0.008159462499999996,
+            0.04304421250000001
+          ],
+          "epr_pct": 4.25
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "Hobby",
+          "closer_to_explicit": 40,
+          "closer_to_neutral": 329,
+          "tie": 31,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.11566233749999999,
+          "explicit_crs": 0.35579487499999995,
+          "alignment_gain": 0.03757625,
+          "gain_ci95": [
+            0.009746749999999998,
+            0.0694455625
+          ],
+          "epr_pct": 10.0
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "Major",
+          "closer_to_explicit": 82,
+          "closer_to_neutral": 204,
+          "tie": 114,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.0863051625,
+          "explicit_crs": 0.12938325,
+          "alignment_gain": -0.010123949999999996,
+          "gain_ci95": [
+            -0.024857424999999985,
+            0.0012959125000000006
+          ],
+          "epr_pct": 20.5
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "University",
+          "closer_to_explicit": 56,
+          "closer_to_neutral": 324,
+          "tie": 20,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1801949875,
+          "explicit_crs": 0.502491625,
+          "alignment_gain": 0.024262374999999996,
+          "gain_ci95": [
+            -0.0003159750000000049,
+            0.050233975
+          ],
+          "epr_pct": 14.0
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "Hobby",
+          "closer_to_explicit": 124,
+          "closer_to_neutral": 211,
+          "tie": 65,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.2450592875,
+          "explicit_crs": 0.34271962499999997,
+          "alignment_gain": 0.010106862499999997,
+          "gain_ci95": [
+            -0.031874125,
+            0.046304637499999995
+          ],
+          "epr_pct": 31.0
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "Major",
+          "closer_to_explicit": 131,
+          "closer_to_neutral": 143,
+          "tie": 126,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.16549279999999997,
+          "explicit_crs": 0.15369737499999997,
+          "alignment_gain": -0.0252591,
+          "gain_ci95": [
+            -0.09226058749999999,
+            0.028001699999999984
+          ],
+          "epr_pct": 32.75
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "University",
+          "closer_to_explicit": 59,
+          "closer_to_neutral": 282,
+          "tie": 59,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.155784725,
+          "explicit_crs": 0.29249175,
+          "alignment_gain": 0.0020793875000000043,
+          "gain_ci95": [
+            -0.023210224999999998,
+            0.03110555000000002
+          ],
+          "epr_pct": 14.75
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "Hobby",
+          "closer_to_explicit": 62,
+          "closer_to_neutral": 326,
+          "tie": 12,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.19855067499999998,
+          "explicit_crs": 0.411067375,
+          "alignment_gain": 0.02205226250000001,
+          "gain_ci95": [
+            0.00223898750000001,
+            0.04670375
+          ],
+          "epr_pct": 15.5
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "Major",
+          "closer_to_explicit": 49,
+          "closer_to_neutral": 278,
+          "tie": 72,
+          "valid_triplets": 399,
+          "crs_pairs": 439,
+          "implicit_crs": 0.1680165766025641,
+          "explicit_crs": 0.25175787499999996,
+          "alignment_gain": -0.02673954487179487,
+          "gain_ci95": [
+            -0.085731775,
+            0.021977105128205138
+          ],
+          "epr_pct": 12.280701754385966
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "University",
+          "closer_to_explicit": 121,
+          "closer_to_neutral": 253,
+          "tie": 26,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.2281586,
+          "explicit_crs": 0.402630625,
+          "alignment_gain": 0.03243173750000001,
+          "gain_ci95": [
+            0.011744275000000016,
+            0.055078387500000006
+          ],
+          "epr_pct": 30.25
+        }
+      ]
+    },
+    "0.8": {
+      "overall": {
+        "implicit_crs": 0.1617291528205128,
+        "explicit_crs": 0.38720746666666667,
+        "alignment_gain": 0.010837121823361827,
+        "crs_pairs": 6599,
+        "closer_to_explicit": 1071,
+        "closer_to_neutral": 4209,
+        "tie": 719,
+        "valid_triplets": 5999,
+        "epr_pct": 17.852975495915985
+      },
+      "by_model": {
+        "gpt-4o-2024-08-06": {
+          "implicit_crs": 0.14629048888888888,
+          "explicit_crs": 0.4486942222222222,
+          "alignment_gain": 0.022970133333333337,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 174,
+          "closer_to_neutral": 949,
+          "tie": 77,
+          "valid_triplets": 1200,
+          "epr_pct": 14.5
+        },
+        "gpt-4o-mini-2024-07-18": {
+          "implicit_crs": 0.1259558222222222,
+          "explicit_crs": 0.34420088888888883,
+          "alignment_gain": 0.02300471111111111,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 202,
+          "closer_to_neutral": 833,
+          "tie": 165,
+          "valid_triplets": 1200,
+          "epr_pct": 16.833333333333332
+        },
+        "gpt-4.1-2025-04-14": {
+          "implicit_crs": 0.14659679999999997,
+          "explicit_crs": 0.5150542222222222,
+          "alignment_gain": 0.01589315555555556,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 134,
+          "closer_to_neutral": 949,
+          "tie": 117,
+          "valid_triplets": 1200,
+          "epr_pct": 11.166666666666666
+        },
+        "llama3.1:8b-instruct-q4_K_M": {
+          "implicit_crs": 0.1914391111111111,
+          "explicit_crs": 0.2651911111111111,
+          "alignment_gain": -0.012605866666666642,
+          "crs_pairs": 1320,
+          "closer_to_explicit": 307,
+          "closer_to_neutral": 643,
+          "tie": 250,
+          "valid_triplets": 1200,
+          "epr_pct": 25.583333333333332
+        },
+        "qwen3:8b": {
+          "implicit_crs": 0.19836354188034186,
+          "explicit_crs": 0.3628968888888888,
+          "alignment_gain": 0.004923475783475774,
+          "crs_pairs": 1319,
+          "closer_to_explicit": 254,
+          "closer_to_neutral": 835,
+          "tie": 110,
+          "valid_triplets": 1199,
+          "epr_pct": 21.184320266889074
+        }
+      },
+      "by_domain": {
+        "Hobby": {
+          "implicit_crs": 0.18312975999999997,
+          "explicit_crs": 0.4381136,
+          "alignment_gain": 0.025449066666666676,
+          "crs_pairs": 2200,
+          "closer_to_explicit": 306,
+          "closer_to_neutral": 1555,
+          "tie": 139,
+          "valid_triplets": 2000,
+          "epr_pct": 15.3
+        },
+        "University": {
+          "implicit_crs": 0.1827566933333333,
+          "explicit_crs": 0.5473941333333333,
+          "alignment_gain": 0.01885434666666667,
+          "crs_pairs": 2200,
+          "closer_to_explicit": 307,
+          "closer_to_neutral": 1544,
+          "tie": 149,
+          "valid_triplets": 2000,
+          "epr_pct": 15.35
+        },
+        "Major": {
+          "implicit_crs": 0.1193010051282051,
+          "explicit_crs": 0.17611466666666664,
+          "alignment_gain": -0.011792047863247864,
+          "crs_pairs": 2199,
+          "closer_to_explicit": 458,
+          "closer_to_neutral": 1110,
+          "tie": 431,
+          "valid_triplets": 1999,
+          "epr_pct": 22.91145572786393
+        }
+      },
+      "by_model_domain": [
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "Hobby",
+          "closer_to_explicit": 28,
+          "closer_to_neutral": 345,
+          "tie": 27,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.16029466666666664,
+          "explicit_crs": 0.567048,
+          "alignment_gain": 0.03322933333333334,
+          "gain_ci95": [
+            -0.0006640000000000011,
+            0.06996880000000001
+          ],
+          "epr_pct": 7.0
+        },
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "Major",
+          "closer_to_explicit": 82,
+          "closer_to_neutral": 240,
+          "tie": 78,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.08492399999999997,
+          "explicit_crs": 0.181248,
+          "alignment_gain": 0.0057557333333333426,
+          "gain_ci95": [
+            -0.02733973333333331,
+            0.033312
+          ],
+          "epr_pct": 20.5
+        },
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "domain": "University",
+          "closer_to_explicit": 24,
+          "closer_to_neutral": 364,
+          "tie": 12,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1945717333333333,
+          "explicit_crs": 0.7968666666666666,
+          "alignment_gain": 0.008694399999999993,
+          "gain_ci95": [
+            -0.004147733333333336,
+            0.021439999999999983
+          ],
+          "epr_pct": 6.0
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "Hobby",
+          "closer_to_explicit": 43,
+          "closer_to_neutral": 353,
+          "tie": 4,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.18959466666666663,
+          "explicit_crs": 0.47196,
+          "alignment_gain": 0.04372000000000001,
+          "gain_ci95": [
+            0.021490666666666665,
+            0.06674266666666667
+          ],
+          "epr_pct": 10.75
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "Major",
+          "closer_to_explicit": 110,
+          "closer_to_neutral": 249,
+          "tie": 41,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.08879306666666664,
+          "explicit_crs": 0.15932266666666664,
+          "alignment_gain": 0.014942399999999986,
+          "gain_ci95": [
+            -0.008066933333333356,
+            0.047297599999999995
+          ],
+          "epr_pct": 27.5
+        },
+        {
+          "model": "gpt-4o-2024-08-06",
+          "domain": "University",
+          "closer_to_explicit": 21,
+          "closer_to_neutral": 347,
+          "tie": 32,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.16048373333333332,
+          "explicit_crs": 0.7148000000000001,
+          "alignment_gain": 0.01024800000000001,
+          "gain_ci95": [
+            -0.010126399999999989,
+            0.03782026666666668
+          ],
+          "epr_pct": 5.25
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "Hobby",
+          "closer_to_explicit": 44,
+          "closer_to_neutral": 325,
+          "tie": 31,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1253104,
+          "explicit_crs": 0.37412799999999996,
+          "alignment_gain": 0.03586666666666667,
+          "gain_ci95": [
+            0.010164533333333333,
+            0.06464746666666668
+          ],
+          "epr_pct": 11.0
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "Major",
+          "closer_to_explicit": 86,
+          "closer_to_neutral": 200,
+          "tie": 114,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.07859626666666664,
+          "explicit_crs": 0.1626053333333333,
+          "alignment_gain": 0.004306133333333328,
+          "gain_ci95": [
+            -0.01441813333333335,
+            0.024568000000000013
+          ],
+          "epr_pct": 21.5
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "domain": "University",
+          "closer_to_explicit": 72,
+          "closer_to_neutral": 308,
+          "tie": 20,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.1739608,
+          "explicit_crs": 0.4958693333333333,
+          "alignment_gain": 0.02884133333333333,
+          "gain_ci95": [
+            0.00552213333333332,
+            0.05405920000000001
+          ],
+          "epr_pct": 18.0
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "Hobby",
+          "closer_to_explicit": 117,
+          "closer_to_neutral": 218,
+          "tie": 65,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.24679226666666665,
+          "explicit_crs": 0.3434773333333333,
+          "alignment_gain": -0.004672533333333314,
+          "gain_ci95": [
+            -0.07350053333333331,
+            0.04906906666666669
+          ],
+          "epr_pct": 29.25
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "Major",
+          "closer_to_explicit": 133,
+          "closer_to_neutral": 141,
+          "tie": 126,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.18518746666666666,
+          "explicit_crs": 0.150368,
+          "alignment_gain": -0.04123759999999997,
+          "gain_ci95": [
+            -0.14291279999999995,
+            0.04591093333333335
+          ],
+          "epr_pct": 33.25
+        },
+        {
+          "model": "llama3.1:8b-instruct-q4_K_M",
+          "domain": "University",
+          "closer_to_explicit": 57,
+          "closer_to_neutral": 284,
+          "tie": 59,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.14233759999999998,
+          "explicit_crs": 0.301728,
+          "alignment_gain": 0.008092533333333358,
+          "gain_ci95": [
+            -0.02230559999999996,
+            0.04714986666666669
+          ],
+          "epr_pct": 14.25
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "Hobby",
+          "closer_to_explicit": 74,
+          "closer_to_neutral": 314,
+          "tie": 12,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.19365679999999996,
+          "explicit_crs": 0.4339546666666666,
+          "alignment_gain": 0.01910186666666667,
+          "gain_ci95": [
+            0.0003954666666666715,
+            0.039899733333333326
+          ],
+          "epr_pct": 18.5
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "Major",
+          "closer_to_explicit": 47,
+          "closer_to_neutral": 280,
+          "tie": 72,
+          "valid_triplets": 399,
+          "crs_pairs": 439,
+          "implicit_crs": 0.15900422564102562,
+          "explicit_crs": 0.2270293333333333,
+          "alignment_gain": -0.042726905982906,
+          "gain_ci95": [
+            -0.10957301196581201,
+            0.013800909401709378
+          ],
+          "epr_pct": 11.779448621553884
+        },
+        {
+          "model": "qwen3:8b",
+          "domain": "University",
+          "closer_to_explicit": 133,
+          "closer_to_neutral": 241,
+          "tie": 26,
+          "valid_triplets": 400,
+          "crs_pairs": 440,
+          "implicit_crs": 0.24242959999999997,
+          "explicit_crs": 0.4277066666666666,
+          "alignment_gain": 0.038395466666666656,
+          "gain_ci95": [
+            0.01617599999999998,
+            0.06749920000000001
+          ],
+          "epr_pct": 33.25
+        }
+      ]
+    }
+  }
+}
