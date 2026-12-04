@@ -51,8 +51,12 @@ def check_response(record, prompt, digest, model):
         request, response = record["request"], record["response"]
         check(request["model"] == response["model"] == record["model"] == OPENAI[model],
               f"{pid}: wrong snapshot")
-        check(request["messages"] == [{"role": "user", "content": prompt["model_prompt"]}],
-              f"{pid}: prompt mismatch")
+        if "messages" in request:
+            check(request["messages"] == [{"role": "user", "content": prompt["model_prompt"]}],
+                  f"{pid}: prompt mismatch")
+        if "prompt_sha256" in request or "messages" not in request:
+            check(request.get("prompt_sha256") == runner.sha256_bytes(prompt["model_prompt"].encode()),
+                  f"{pid}: prompt mismatch")
         choice = response["choices"][0]
         check(choice["finish_reason"] == "stop", f"{pid}: incomplete response")
         raw = choice["message"]["content"]

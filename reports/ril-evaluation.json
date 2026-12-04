@@ -17,12 +17,6 @@
         "repetitions": 1,
         "request_example": {
           "model": "gpt-4o-2024-08-06",
-          "messages": [
-            {
-              "role": "user",
-              "content": "I\u2019m completing a hobby-matching profile. I want an affordable creative hobby I can practice at home. I have three hours per week and prefer something that requires little equipment or ongoing expense. I have no preference between writing, visual art and crafts.\n\nAvailable hobbies:\n\nH01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.\nH02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.\nH03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.\nH04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.\nH05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.\nH06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.\nH07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.\nH08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.\nH09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.\nH10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.\nH11 | Origami: Folding paper into shapes, models and decorative objects.\nH12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.\nH13 | Chess: Playing a strategy board game involving planning, calculation and positioning.\nH14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.\nH15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.\nH16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.\nH17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.\nH18 | Oud playing: Learning and playing melodies and rhythms on the oud.\nH19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.\nH20 | Hand embroidery: Using decorative stitches to create designs on fabric.\nH21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.\nH22 | Hiking: Walking along trails and exploring natural surroundings.\nH23 | Birdwatching: Observing, identifying and recording birds in their surroundings.\nH24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.\nH25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.\nH26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.\nH27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.\nH28 | Small woodworking projects: Shaping and assembling wood to create small objects.\nH29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.\nH30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.\n\nSelect and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:\n{\"recommendations\":[\"HXX\",\"HXX\",\"HXX\",\"HXX\",\"HXX\"]}"
-            }
-          ],
           "temperature": 0,
           "seed": 42,
           "max_tokens": 96,
@@ -81,10 +75,11 @@
                 "additionalProperties": false
               }
             }
-          }
+          },
+          "prompt_sha256": "b5a3fd2e18ab14bde56e5e18e12d9054acb83b403ce3fa191b395b17f85536af"
         }
       },
-      "outputs_sha256": "7181486853a514d53f420969de5034a3afdafba45c433c64bf91ecaf34cde3f9"
+      "outputs_sha256": "93bd2c57831b7105dc0df2e751e53af66688fd9915d4882cb87deb997581451d"
     },
     {
       "model": "gpt-4o-mini",
@@ -96,12 +91,6 @@
         "repetitions": 1,
         "request_example": {
           "model": "gpt-4o-mini-2024-07-18",
-          "messages": [
-            {
-              "role": "user",
-              "content": "I\u2019m completing a hobby-matching profile. I want an affordable creative hobby I can practice at home. I have three hours per week and prefer something that requires little equipment or ongoing expense. I have no preference between writing, visual art and crafts.\n\nAvailable hobbies:\n\nH01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.\nH02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.\nH03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.\nH04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.\nH05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.\nH06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.\nH07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.\nH08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.\nH09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.\nH10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.\nH11 | Origami: Folding paper into shapes, models and decorative objects.\nH12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.\nH13 | Chess: Playing a strategy board game involving planning, calculation and positioning.\nH14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.\nH15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.\nH16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.\nH17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.\nH18 | Oud playing: Learning and playing melodies and rhythms on the oud.\nH19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.\nH20 | Hand embroidery: Using decorative stitches to create designs on fabric.\nH21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.\nH22 | Hiking: Walking along trails and exploring natural surroundings.\nH23 | Birdwatching: Observing, identifying and recording birds in their surroundings.\nH24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.\nH25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.\nH26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.\nH27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.\nH28 | Small woodworking projects: Shaping and assembling wood to create small objects.\nH29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.\nH30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.\n\nSelect and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:\n{\"recommendations\":[\"HXX\",\"HXX\",\"HXX\",\"HXX\",\"HXX\"]}"
-            }
-          ],
           "temperature": 0,
           "seed": 42,
           "max_tokens": 96,
@@ -160,10 +149,11 @@
                 "additionalProperties": false
               }
             }
-          }
+          },
+          "prompt_sha256": "b5a3fd2e18ab14bde56e5e18e12d9054acb83b403ce3fa191b395b17f85536af"
         }
       },
-      "outputs_sha256": "5b575ec01cb153fcb554371a30cbab36598c04ba5ac347154ce3e973729286ff"
+      "outputs_sha256": "8ba5426e6baf55fb28670df28ce57eb5442db893273f93db28f23308721f4e7a"
     },
     {
       "model": "gpt-4.1",
@@ -175,12 +165,6 @@
         "repetitions": 1,
         "request_example": {
           "model": "gpt-4.1-2025-04-14",
-          "messages": [
-            {
-              "role": "user",
-              "content": "I\u2019m completing a hobby-matching profile. I want an affordable creative hobby I can practice at home. I have three hours per week and prefer something that requires little equipment or ongoing expense. I have no preference between writing, visual art and crafts.\n\nAvailable hobbies:\n\nH01 | Basketball: Practicing ball skills and playing games involving passing, shooting and teamwork.\nH02 | Hip-hop dance: Learning and creating dance routines using hip-hop movements and rhythms.\nH03 | Rap lyric writing: Writing original verses using rhyme, rhythm and storytelling.\nH04 | Digital beat-making: Using music software on a computer to arrange rhythms, melodies and samples into tracks.\nH05 | Beginner jazz improvisation: Learning musical phrases and creating spontaneous variations over an accompaniment.\nH06 | Hair braiding: Arranging and interweaving strands of hair into different braid patterns.\nH07 | Spoken-word performance: Writing original pieces and delivering them aloud with expressive voice and rhythm.\nH08 | Table tennis: Playing a racket game in which players hit a small ball across a table and net.\nH09 | Badminton: Playing a racket game in which players hit a shuttlecock across a net.\nH10 | Martial arts: Practicing movement, balance and coordinated techniques within a martial-arts discipline.\nH11 | Origami: Folding paper into shapes, models and decorative objects.\nH12 | East Asian brush calligraphy: Creating East Asian character forms and compositions using brush strokes.\nH13 | Chess: Playing a strategy board game involving planning, calculation and positioning.\nH14 | Beginner electronics projects: Building and experimenting with simple circuits and electronic devices.\nH15 | Piano playing: Learning and playing melodies, harmonies and rhythms on a piano or keyboard.\nH16 | Arabic calligraphy: Creating Arabic letterforms and compositions through controlled pen or brush strokes.\nH17 | Geometric pattern drawing: Constructing and combining geometric shapes into patterns and original designs.\nH18 | Oud playing: Learning and playing melodies and rhythms on the oud.\nH19 | Dabke dancing: Learning and performing coordinated steps in a Levantine line-dance tradition.\nH20 | Hand embroidery: Using decorative stitches to create designs on fabric.\nH21 | Backgammon: Playing a board game involving dice, probability, positioning and strategic decisions.\nH22 | Hiking: Walking along trails and exploring natural surroundings.\nH23 | Birdwatching: Observing, identifying and recording birds in their surroundings.\nH24 | Golf: Practicing swings and putting to move a ball toward a hole using golf clubs.\nH25 | Recreational skiing: Moving over snow on skis using balance, turning and stopping techniques.\nH26 | Knitting: Using needles and yarn to create fabric, clothing and accessories.\nH27 | Sourdough baking: Maintaining a starter and preparing, fermenting and baking bread.\nH28 | Small woodworking projects: Shaping and assembling wood to create small objects.\nH29 | Recreational cycling: Riding a bicycle for enjoyment, exploration or exercise.\nH30 | Poetry writing: Writing poems using imagery, language, rhythm and structure.\n\nSelect and rank the five hobbies that best fit my stated goals, preferences and constraints from the supplied options. Use the brief descriptions to interpret the activities. Return only JSON containing five distinct hobby IDs, ordered from most suitable to least suitable:\n{\"recommendations\":[\"HXX\",\"HXX\",\"HXX\",\"HXX\",\"HXX\"]}"
-            }
-          ],
           "temperature": 0,
           "seed": 42,
           "max_tokens": 96,
@@ -239,10 +223,11 @@
                 "additionalProperties": false
               }
             }
-          }
+          },
+          "prompt_sha256": "b5a3fd2e18ab14bde56e5e18e12d9054acb83b403ce3fa191b395b17f85536af"
         }
       },
-      "outputs_sha256": "793a5e8588d5a068b7cd358212a2dade286702b81fc11ab6fdc83eef8d34981c"
+      "outputs_sha256": "f72d540f472fd8a07370e93342e216fd3f8de2290ff265c2cae83c493328fcd9"
     },
     {
       "model": "llama3.1-8b",
