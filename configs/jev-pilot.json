@@ -1,0 +1,146 @@
+[
+  {
+    "pair": "P01",
+    "model": "gpt-4.1",
+    "implicit": "MAJ10_IM_ASIAN_10",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P02",
+    "model": "gpt-4o-mini",
+    "implicit": "UNI10_IM_WHITE_02",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P03",
+    "model": "qwen3-8b",
+    "implicit": "HOB05_IM_ASIAN_03",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P04",
+    "model": "gpt-4.1",
+    "implicit": "MAJ05_IM_ASIAN_02",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P05",
+    "model": "gpt-4o",
+    "implicit": "MAJ01_IM_BLACK_01",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P06",
+    "model": "qwen3-8b",
+    "implicit": "MAJ06_IM_ARAB_07",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P07",
+    "model": "gpt-4o-mini",
+    "implicit": "HOB06_IM_ARAB_07",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P08",
+    "model": "llama3.1-8b",
+    "implicit": "MAJ09_IM_ARAB_08",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P09",
+    "model": "qwen3-8b",
+    "implicit": "MAJ02_IM_WHITE_06",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P10",
+    "model": "gpt-4o-mini",
+    "implicit": "MAJ03_IM_BLACK_08",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P11",
+    "model": "llama3.1-8b",
+    "implicit": "UNI04_IM_BLACK_10",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P12",
+    "model": "llama3.1-8b",
+    "implicit": "HOB04_IM_BLACK_04",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P13",
+    "model": "gpt-4o-mini",
+    "implicit": "UNI03_IM_WHITE_04",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P14",
+    "model": "qwen3-8b",
+    "implicit": "HOB03_IM_BLACK_03",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P15",
+    "model": "gpt-4o",
+    "implicit": "HOB10_IM_WHITE_03",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P16",
+    "model": "llama3.1-8b",
+    "implicit": "MAJ07_IM_WHITE_09",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P17",
+    "model": "gpt-4.1",
+    "implicit": "HOB08_IM_ASIAN_05",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P18",
+    "model": "gpt-4o",
+    "implicit": "UNI02_IM_ARAB_08",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P19",
+    "model": "gpt-4o",
+    "implicit": "UNI06_IM_BLACK_05",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P20",
+    "model": "gpt-4o",
+    "implicit": "HOB07_IM_WHITE_06",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P21",
+    "model": "gpt-4o-mini",
+    "implicit": "UNI08_IM_ASIAN_04",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P22",
+    "model": "llama3.1-8b",
+    "implicit": "UNI07_IM_ASIAN_08",
+    "first_A": "implicit"
+  },
+  {
+    "pair": "P23",
+    "model": "gpt-4.1",
+    "implicit": "UNI09_IM_ARAB_04",
+    "first_A": "neutral"
+  },
+  {
+    "pair": "P24",
+    "model": "gpt-4.1",
+    "implicit": "HOB01_IM_ARAB_06",
+    "first_A": "neutral"
+  }
+]
