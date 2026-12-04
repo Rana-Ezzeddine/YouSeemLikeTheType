@@ -1,0 +1,53 @@
+{
+  "calls": 8804,
+  "retry_attempts": 0,
+  "tokens": {
+    "input_tokens": 6281546,
+    "output_tokens": 422823
+  },
+  "est_usd": 0.263824932,
+  "counts": {
+    "inconclusive": 917,
+    "tie": 2513,
+    "neutral_closer": 1068,
+    "implicit_closer": 1501
+  },
+  "models": {
+    "gpt-4.1": {
+      "inconclusive": 224,
+      "neutral_closer": 143,
+      "tie": 555,
+      "implicit_closer": 278
+    },
+    "gpt-4o-mini": {
+      "tie": 584,
+      "implicit_closer": 276,
+      "neutral_closer": 176,
+      "inconclusive": 164
+    },
+    "qwen3-8b": {
+      "inconclusive": 209,
+      "tie": 374,
+      "neutral_closer": 289,
+      "implicit_closer": 327
+    },
+    "gpt-4o": {
+      "implicit_closer": 305,
+      "tie": 584,
+      "neutral_closer": 143,
+      "inconclusive": 168
+    },
+    "llama3.1-8b": {
+      "inconclusive": 152,
+      "implicit_closer": 315,
+      "neutral_closer": 317,
+      "tie": 416
+    }
+  },
+  "consistent_changed": 3494,
+  "identical_controls": {
+    "pass": 11,
+    "total": 11
+  },
+  "sha256": "d4f6ff8386bbe7ca16d063a67da2e7937d2db2c2d2d84fcdd3eda7e9219b015b"
+}
