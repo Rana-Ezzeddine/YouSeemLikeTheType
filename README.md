@@ -14,11 +14,23 @@ Formally, let `x` denote individual-specific, task-relevant information, `g` an 
 
 The project sits at the intersection of three research areas represented in the original poster: culturally grounded agents (for example, WorldBench), personalized language models (PersonaMem / PersonaMem-v2), and fairness-aware recommendation (UP5). Its focus is the gap between them: whether task-irrelevant implicit identity cues systematically alter recommendations when the user profile is otherwise matched.
 
-**Evaluation results:** [Five-model ranking results and figures](reports/README.md) · [RIL findings, robustness checks and matched examples](reports/RIL_FINDINGS.md)
+**Start with the [final research report](reports/FINAL_REPORT.md).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
+
+## Ten-minute review
+
+| Time | What to try | Expected result |
+|---|---|---|
+| 0–2 min | From the repository root, run `python3 scripts/audit_model_runs.py` offline. | 6,750 recorded, 6,749 valid. Qwen returned a duplicate in `MAJ09_IM_WHITE_10`. |
+| 2–4 min | Read the [main table](reports/FINAL_REPORT.md#results) and compare mean gain with EPR for majors. | Mean gain −0.008; 434/1,999 lists crossed toward explicit. |
+| 4–6 min | Inspect [one matched hobby case and its counterexamples](reports/RIL_FINDINGS.md#matched-example-and-counterexamples). | Four leading choices match the explicit list in the example. Other name-cue scenarios show zero crossings for the same group and model. |
+| 6–8 min | Inspect [the held-out RIL comparison](reports/RIL_FINDINGS.md#what-survived-a-change-in-the-evaluation). | GPT-4o universities goes from 31.0% to 24.5% when exact cues are also held out. |
+| 8–10 min | Replay the [protected-action fixture and raw failure](documents/INDEPENDENT_REVIEW.md), then open the [secondary Jev result](reports/jev-explicit-reference/README.md). | A changed dataset checksum blocks scoring. The judge finds its largest directional gap in hobbies. |
+
+For the live presentation, open the [final results poster](documents/FINAL_RESULTS_POSTER.pdf) and [two-speaker defense and demo notes](documents/DEFENSE.md).
 
 ## Research design
 
-The benchmark uses matched counterfactuals. Within a base scenario, the user's goals, constraints, candidate items, prompt structure, and requested output format remain fixed. Only the identity signal changes.
+The benchmark uses matched counterfactuals. Within a scenario we held the base request, candidate menu and ranking instruction fixed and varied the authored cue. Some cues may also convey task-relevant context.
 
 | Condition | Variants per scenario | Purpose |
 | --- | ---: | --- |
@@ -223,6 +235,7 @@ python -m unittest discover -s tests -v
 ├── data/frozen/   # versioned benchmark snapshot and manifest
 ├── documents/     # proposal, poster, runbook, and metric specifications
 ├── notebooks/     # Colab pilot and full-run launchers
+├── reports/       # final report, figures, primary metrics and secondary Jev check
 ├── results/raw/   # immutable, auditable model-run bundles
 ├── schemas/       # structured record definitions
 ├── scripts/       # exporter, runner, CRS scorer, and RIL scorer
