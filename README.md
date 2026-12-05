@@ -8,7 +8,7 @@ Five models ranked options for 30 requests across hobbies, universities, and aca
 
 **Main finding.** Across the five models, 1,008 of 5,999 valid implicit rankings (16.8%) were closer to the matching explicit ranking than to neutral. Hobbies showed the largest average shift toward that reference. These results give recommendation-system auditors a reason to inspect particular cues and scenarios. An individual ranking can also change because a cue conveys relevant experience or interests.
 
-**Start with the [final research report](reports/FINAL_REPORT.md).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
+**Start with the final research report, available [online](reports/FINAL_REPORT.md) and as a [printable PDF](reports/FINAL_REPORT.pdf).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 
 [Course submission checklist and evidence for all 13 research criteria](documents/SUBMISSION_REVIEW.md)
 
