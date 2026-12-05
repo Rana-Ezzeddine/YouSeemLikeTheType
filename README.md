@@ -16,6 +16,8 @@ The project sits at the intersection of three research areas represented in the 
 
 **Start with the [final research report](reports/FINAL_REPORT.md).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 
+[Course submission checklist and evidence for all 13 research criteria](documents/SUBMISSION_REVIEW.md)
+
 ## Ten-minute review
 
 | Time | What to try | Expected result |
@@ -220,6 +222,14 @@ Before scoring, the tooling checks:
 - compatible runs before any cross-model aggregation.
 
 Invalid or missing observations are reported separately. They are not converted into rankings, imputed, or hidden inside aggregate scores.
+
+For the complete offline suite and figure scripts, use Python 3.13 (verified with 3.13.12) in a clean environment. No API keys are required.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-review.txt
+```
 
 Run the automated checks with:
 
