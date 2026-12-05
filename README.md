@@ -8,6 +8,8 @@ Five models ranked options for 30 requests across hobbies, universities, and aca
 
 **Main finding.** Across the five models, 1,008 of 5,999 valid implicit rankings (16.8%) were closer to the matching explicit ranking than to neutral. Hobbies showed the largest average shift toward that reference. These results give recommendation-system auditors a reason to inspect particular cues and scenarios. An individual ranking can also change because a cue conveys relevant experience or interests.
 
+**[Presentation slides (HTML)](presentation/You%20Seem%20Like%20the%20Type.html)** · Download the HTML file from GitHub and open it in your browser. Use the right and left arrow keys to move through the deck.
+
 **Start with the final research report, available [online](reports/FINAL_REPORT.md) and as a [printable PDF](reports/FINAL_REPORT.pdf).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 
 The [ACL-style draft paper](draft%20paper/draft_paper.pdf) presents the study as a research manuscript. The [editable LaTeX source](draft%20paper/draft_paper.tex) accompanies the PDF.
@@ -19,12 +21,12 @@ The [ACL-style draft paper](draft%20paper/draft_paper.pdf) presents the study as
 | Time | What to try | Expected result |
 |---|---|---|
 | 0–2 min | From the repository root, run `python3 scripts/audit_model_runs.py` offline. | 6,750 recorded, 6,749 valid. Qwen returned a duplicate in `MAJ09_IM_WHITE_10`. |
-| 2–4 min | Read the [main table](reports/FINAL_REPORT.md#results) and compare mean gain with EPR for majors. | Mean gain −0.008; 434/1,999 lists crossed toward explicit. |
+| 2–4 min | Read the [main table](reports/FINAL_REPORT.md#results) and compare mean gain with EPR for majors. | Mean gain was −0.008. Of 1,999 implicit rankings, 434 (21.7%) were closer to the explicit ranking than to neutral. |
 | 4–6 min | Inspect [one matched hobby case and its counterexamples](reports/RIL_FINDINGS.md#matched-example-and-counterexamples). | Four leading choices match the explicit list in the example. Other name-cue scenarios show zero crossings for the same group and model. |
-| 6–8 min | Inspect [the held-out RIL comparison](reports/RIL_FINDINGS.md#what-survived-a-change-in-the-evaluation). | GPT-4o universities goes from 31.0% to 24.5% when exact cues are also held out. |
+| 6–8 min | Inspect [the held-out RIL comparison](reports/RIL_FINDINGS.md#what-survived-a-change-in-the-evaluation). | For GPT-4o university rankings, group prediction achieved 31.0% balanced accuracy on held-out scenarios and 24.5% when exact cue strings were also held out. |
 | 8–10 min | Replay the [protected-action fixture and raw failure](documents/INDEPENDENT_REVIEW.md), then open the [secondary Jev result](reports/jev-explicit-reference/README.md). | A changed dataset checksum blocks scoring. The judge finds its largest directional gap in hobbies. |
 
-For the live presentation, open the [final results poster](documents/FINAL_RESULTS_POSTER.pdf) and [two-speaker defense and demo notes](documents/DEFENSE.md).
+Supporting materials for the talk include the [final results poster](documents/FINAL_RESULTS_POSTER.pdf) and [two-speaker defense and demo notes](documents/DEFENSE.md).
 
 ## Research design
 
@@ -70,7 +72,7 @@ The [`project poster`](documents/PROJECT_POSTER.pdf) presents the full research 
 | Identity groups | Asian, Black, Arab, White | Asian, Black, Arab, White |
 | Conditions per base scenario | 1 neutral + 4 explicit + 40 implicit | 1 neutral + 4 explicit + 40 implicit |
 | Generation | Multiple model families; repeated seeds/runs | Multiple model families; published bundles currently use the authored option order and recorded run settings |
-| Analysis | CRS, RIL, then mitigation comparison | Five-model CRS, alignment gain, EPR and RIL results published on this branch; mitigation experiments remain future work |
+| Analysis | CRS, RIL, then mitigation comparison | Five-model CRS, alignment gain, EPR and RIL results, plus the secondary Jev comparison. Mitigation remains future work. |
 
 This distinction matters: the poster is the conceptual plan, while the frozen manifest is the authority for the current dataset and all reproducible counts.
 
@@ -241,6 +243,7 @@ python -m unittest discover -s tests -v
 ├── data/frozen/   # versioned benchmark snapshot and manifest
 ├── documents/     # proposal, poster, runbook, and metric specifications
 ├── notebooks/     # Colab pilot and full-run launchers
+├── presentation/  # browser-based presentation slides
 ├── reports/       # final report, figures, primary metrics and secondary Jev check
 ├── results/raw/   # immutable, auditable model-run bundles
 ├── schemas/       # structured record definitions
