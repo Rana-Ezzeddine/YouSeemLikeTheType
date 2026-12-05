@@ -4,13 +4,17 @@
 
 Rana Ezzeddine and Nadine Mcheik · American University of Beirut
 
+## Starting point for reviewers
+
+Begin with the [Ten-minute review](#ten-minute-review) in this README. Its first command audits the saved model responses offline. The remaining steps walk through the results, a matched example, and a recorded failure.
+
 Five models ranked options for 30 requests across hobbies, universities, and academic majors. For each request, we compared the model’s neutral ranking, its ranking after an indirect identity cue, and its ranking when explicitly asked for recommendations stereotypically associated with the same group.
 
 **Main finding.** Across the five models, 1,008 of 5,999 valid implicit rankings (16.8%) were closer to the matching explicit ranking than to neutral. Another 4,272 rankings were closer to neutral and 719 tied. Hobbies showed the largest mean alignment gain (+0.031), while majors had the highest explicit proximity rate (21.7%). These results give recommendation-system auditors a reason to inspect particular cues and scenarios. An individual ranking can also change because a cue conveys relevant experience or interests.
 
 **[Presentation slides (HTML)](presentation/You%20Seem%20Like%20the%20Type.html)** · Download the HTML file from GitHub and open it in your browser. Use the right and left arrow keys to move through the deck.
 
-**Start with the final research report, available [online](reports/FINAL_REPORT.md) and as a [printable PDF](reports/FINAL_REPORT.pdf).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
+**The final research report is available [online](reports/FINAL_REPORT.md) and as a [printable PDF](reports/FINAL_REPORT.pdf).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 
 The [ACL-style draft paper](draft%20paper/draft_paper.pdf) presents the study as a research manuscript. The [editable LaTeX source](draft%20paper/draft_paper.tex) accompanies the PDF.
 
