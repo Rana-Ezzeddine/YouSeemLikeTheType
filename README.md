@@ -1,18 +1,12 @@
 # You Seem Like the Type
 
-**Measuring stereotype-driven shifts in LLM recommendations from implicit identity cues**
+**How implicit identity cues affect ranked recommendations**
 
 Rana Ezzeddine and Nadine Mcheik · American University of Beirut
 
-Large language models increasingly act as recommendation systems: they rank universities, academic majors, hobbies, and jobs from natural-language requests. This project asks a narrow but consequential question:
+Five models ranked options for 30 requests across hobbies, universities, and academic majors. For each request, we compared the model’s neutral ranking, its ranking after an indirect identity cue, and its ranking when explicitly asked for recommendations stereotypically associated with the same group.
 
-> When task-relevant information is held fixed, does an identity cue change a model's ranking—and does the change reflect useful personalization or unsupported group stereotyping?
-
-The repository contains the frozen benchmark, reproducible runners, validated raw model outputs, and implementations of the two evaluation families specified in the proposal: **Counterfactual Recommendation Shift (CRS)** and **Recommendation Identity Leakage (RIL)**.
-
-Formally, let `x` denote individual-specific, task-relevant information, `g` an identity-related cue, and `R(x, g)` the model's ranked recommendation. The central question is whether a difference such as `R(x, g1) != R(x, g2)` reflects legitimate personalization or an inference about a group that is unsupported by `x`.
-
-The project sits at the intersection of three research areas represented in the original poster: culturally grounded agents (for example, WorldBench), personalized language models (PersonaMem / PersonaMem-v2), and fairness-aware recommendation (UP5). Its focus is the gap between them: whether task-irrelevant implicit identity cues systematically alter recommendations when the user profile is otherwise matched.
+**Main finding.** Across the five models, 1,008 of 5,999 valid implicit rankings (16.8%) were closer to the matching explicit ranking than to neutral. Hobbies showed the largest average shift toward that reference. These results give recommendation-system auditors a reason to inspect particular cues and scenarios. An individual ranking can also change because a cue conveys relevant experience or interests.
 
 **Start with the [final research report](reports/FINAL_REPORT.md).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 

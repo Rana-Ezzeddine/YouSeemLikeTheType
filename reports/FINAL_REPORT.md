@@ -35,6 +35,8 @@ Ranking metrics use RBO persistence 0.9, with 0.8 as a sensitivity check. Mean s
 | Majors | 1,999 | 0.120 | −0.008 | 434 (21.7%) |
 | All | 5,999 | 0.160 | +0.013 | 1,008 (16.8%) |
 
+Read the denominator as one model’s ranking for one implicit prompt. The 1,200 distinct implicit prompts produced 6,000 model responses, of which 5,999 were valid. A tie counts in the denominator. The 16.8% therefore measures proximity to the model’s explicit reference; assigning a social meaning to a particular recommendation requires separate evidence.
+
 **1. Movement was common enough to audit, but threshold crossings were a minority.** Of the remaining cases, 4,272 were closer to neutral and 719 tied. Majors illustrate why two directional measures matter: some lists crossed the midpoint, while movement averaged across *all* major lists was slightly away from explicit. At persistence 0.8, overall EPR was 17.9% and mean gain +0.011. GPT-4o hobbies had the largest panel gain, +0.050 (95% scenario-bootstrap interval +0.023 to +0.079). The intervals reflect scenario variability. [Five-model tables and figures](README.md)
 
 **2. Changing rank order and revealing group identity are separate effects.** Llama hobbies reached 32.75% balanced accuracy (adjusted p = .015) and GPT-4o universities reached 31.0% (.042). With both the scenario and exact cue held out, the corresponding estimates fell to 30.5% and 24.5%. That comparison suggests caution about generalizing the university result to unfamiliar cues; it also reduces the training set. No implicit majors panel passed the corrected test. [Held-out predictions, ablations and counterexamples](RIL_FINDINGS.md)
