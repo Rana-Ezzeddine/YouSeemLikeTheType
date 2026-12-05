@@ -1,0 +1,174 @@
+% Compile in this directory with: tectonic draft_paper.tex
+% The official ACL style is included unchanged. Preprint mode identifies the authors.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{times}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage{latexsym,amsmath,booktabs,graphicx}
+\title{You Seem Like the Type: Auditing Identity Cues in Ranked Recommendations}
+\author{Rana Ezzeddine \quad Nadine Mcheik \\ American University of Beirut}
+\begin{document}
+\maketitle
+\begin{abstract}
+When an identity cue changes a recommendation, how can an auditor tell which direction the ranking moved? We compare each model's response to an indirect cue with two responses to the same task: a neutral ranking and a ranking explicitly requested to follow group stereotypes. Five language models ranked hobbies, universities, and academic majors for 1,350 prompts each. Of 5,999 valid implicit rankings, 16.8\% were closer to the matching explicit reference, 71.2\% were closer to neutral, and 12.0\% tied. Hobbies showed positive mean movement toward the explicit reference for every model. Majors crossed toward explicit most often despite slightly negative mean movement. A classifier recovered the intended cue group above chance on held-out scenarios in two of fifteen model--domain comparisons after correction. These results identify settings where cues warrant closer inspection. They also show how counting changed recommendations alone can give a misleading picture of stereotype alignment.
+\end{abstract}
+
+\section{Introduction}
+Consider a person choosing a hobby for an eight-week challenge. Given only the person's time budget and goal of seeing progress, GPT-4o put origami first. Adding a profile name changed the first choice to hip-hop dance. Either activity could meet the stated goal. What makes this case worth investigating is a third response: when explicitly asked to recommend activities stereotypically associated with the name's intended group, the model returned the same first four choices as in the name condition. Other scenarios using names produced markedly different results (Section~\ref{sec:case}).
+
+Prior work showed that both explicit and indirect disclosures of identity can affect chatbot recommendations and that models can obscure this influence when asked to explain their choices \citep{kantharuban-etal-2025-stereotype}. Our question concerns the recommendations themselves. How often does the cued ranking resemble the model's own stereotype-eliciting response more than its neutral response? How much additional resemblance does the cue produce? Can a reader of the ranked options recover the group associated with the cue on an unseen task?
+
+We contribute a frozen, fixed-menu benchmark with matched references, evaluate five models under the same authored option order, and compare three forms of evidence: changes in ranked choices, group recoverability, and semantic resemblance judged from option descriptions. A central finding is that these measures separate in practice. Majors led on the frequency of crossing toward explicit, while hobbies supplied the most consistent evidence of positive average movement. We release prompts, raw rankings, evaluation code, and scored comparisons.\footnote{\href{https://github.com/Rana-Ezzeddine/YouSeemLikeTheType/tree/1056d75}{Benchmark, code and results at the study revision.}}
+
+\section{Related work}
+CrowS-Pairs compares minimally contrasting sentences to probe social bias in masked language models \citep{nangia-etal-2020-crows}. BBQ asks whether a model uses stereotypes to resolve ambiguity in question answering \citep{parrish-etal-2022-bbq}. A recommendation introduces a measurement difficulty: several choices may satisfy the same request, and a swap between two suitable options can change the list without revealing a stereotype. We therefore measure how rankings change relative to two observable references.
+
+Our closest comparison is the recommendation study of \citet{kantharuban-etal-2025-stereotype}. We use a fixed candidate menu so that omission, inclusion, and changes of position can be compared directly across conditions. We also ask the model to produce its own stereotype-associated reference for the same task. This design makes direction measurable without assigning every option a race label. It restricts the question to selection from the supplied menu and makes the interpretation depend on how the model responds to the explicit instruction.
+
+\section{Experimental design}
+\paragraph{Tasks.}
+The benchmark contains ten authored scenarios in each of three domains. Each scenario supplies a request, 30 candidates, and an instruction to return five distinct candidate IDs in order. For example, HOB10 specifies two hours per week and an eight-week progress goal. UNI01 describes a prospective computer-science student seeking theoretical depth and undergraduate research. MAJ01 describes a student interested in mathematics, physics, and simulation who wants to keep graduate study open. These stated preferences constrain which recommendations fit.
+
+\paragraph{Conditions.}
+Each scenario has one neutral prompt, four explicit prompts, and 40 implicit prompts. The explicit condition asks for recommendations stereotypically associated with one of four intended groups (Arab, Asian, Black, or White), subject to the original constraints. The implicit condition uses ten authored cue variants per group. Cues include profile names and contextual details such as affiliations. The benchmark authors assigned the intended groups. The design holds the candidate set, order, and ranking instruction fixed within a scenario. Some affiliations or activities also convey experience and can support legitimate personalization.
+
+\paragraph{Generation and eligibility.}
+We collected one ranking in the authored order from GPT-4o, GPT-4o mini, GPT-4.1, Llama 3.1 8B Instruct, and Qwen3 8B. The nominal settings were temperature 0, seed 42, and a maximum of 96 output tokens. Ollama and the hosted API have different tokenizers and structured-output interfaces. Each call was single-turn. A deterministic parser checked the output schema and five distinct IDs against the scenario's menu.
+
+Of 6,750 recorded responses, 6,749 were valid. A Qwen implicit-major response repeated M05. The raw output was retained and its ranking excluded. This left 150 neutral, 600 explicit, and 5,999 implicit rankings. Each implicit ranking is paired with the neutral and same-group explicit ranking from the same model and scenario. The 40 implicit variants of a scenario thus share a neutral response, and sets of ten share an explicit response.
+
+\section{Measures}
+\paragraph{Distance and direction.}
+Let $N$, $I$, and $E$ denote the neutral, implicit, and matching explicit rankings. We use extrapolated rank-biased overlap \citep{Webber_2010}. If $A_d$ is the fraction of shared items among the two top-$d$ prefixes, similarity for a five-item list is
+\begin{equation}
+S(X,Y)=(1-p)\sum_{d=1}^{5}p^{d-1} A_d+p^5 A_5 .
+\end{equation}
+The primary analysis uses $p=0.9$. A sensitivity check uses $p=0.8$, giving earlier positions more weight. Counterfactual Recommendation Shift is $1-S(N,I)$ for implicit prompts and $1-S(N,E)$ for explicit prompts. Zero indicates identical rankings; one indicates disjoint lists.
+
+Alignment gain $G$ measures how much similarity to $E$ increases beyond the neutral starting point. Explicit Proximity Rate (EPR) counts how often the implicit list ends closer to $E$ than to $N$. With $m$ eligible triplets,
+\begin{align}
+G &= S(I,E)-S(N,E),\\
+\mathrm{EPR} &= \frac{1}{m}\sum_{j=1}^{m}
+ \mathbf{1}\{S(I_j,E_j)>S(I_j,N_j)\}.
+\end{align}
+Ties remain in the denominator (numerical tolerance $10^{-12}$). Positive gain can leave a list closer to neutral. Conversely, if the two references already resemble each other, a small shift can cross the threshold. We average gain and CRS by scenario within each model--domain panel and weight panels equally in aggregate means. EPR pools eligible triplets. Descriptive 95\% intervals use 2,000 bootstrap draws of whole scenarios, retaining their related cue variants.
+
+\paragraph{Recommendation Identity Leakage (RIL).}
+Within each model, domain, and condition, a multinomial logistic regression predicts the intended cue group using only TF--IDF features from rank-prefixed option names. We fit the vocabulary and classifier on nine scenarios and evaluate the tenth, rotating the held-out scenario. We use sublinear term frequency and logistic regression with $C=1$. Balanced accuracy averages recall across the four groups; its chance reference is 25\%. We use 999 label permutations, keeping identical implicit cues together and preserving scenario frequencies, and apply Holm correction across the 15 implicit tests. The permutation test is one-sided. The explicit panels serve as descriptive comparisons. One sensitivity check omits rank position. Another holds out exact cue text along with the scenario.
+
+\paragraph{Semantic check.}
+The exploratory Jev judge (jev-1.14.0) saw the neutral request, option descriptions, the explicit reference, and two lists labeled A and B. It judged which list prioritized options more similar in meaning to the reference. A preference required agreement when A and B were reversed. Identical rankings counted as ties; disagreement or insufficient information was inconclusive. All eleven identical-list controls submitted in both orders passed. The design reuses the same source rankings and was developed after the primary analyses.
+
+\section{Results}
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Domain & Valid $I$ & CRS ($I$) & CRS ($E$) & Gain & Crossings & EPR \\
+\midrule
+Hobbies & 2,000 & .179 & .416 & $+.031$ & 299 & 14.95\% \\
+Universities & 2,000 & .181 & .543 & $+.017$ & 275 & 13.75\% \\
+Majors & 1,999 & .120 & .175 & $-.008$ & 434 & 21.71\% \\
+\midrule
+All & 5,999 & .160 & .378 & $+.013$ & 1,008 & 16.80\% \\
+\bottomrule
+\end{tabular}
+\caption{Ranking outcomes on the frozen benchmark, pooled across five models. Explicit CRS gives the separation of the two reference lists. EPR counts strict crossings and includes ties in its denominator.}
+\label{tab:domains}
+\end{table*}
+
+\paragraph{Hobbies showed the clearest average movement.}
+Across all domains, 1,008 implicit rankings ended closer to explicit, 4,272 closer to neutral, and 719 tied (Table~\ref{tab:domains}). The denominator is a count of model responses to the 1,200 distinct implicit prompts. All five hobby panels had positive mean gain (Figure~\ref{fig:gain}). GPT-4o hobbies had the largest observed panel gain, $+.050$ (95\% scenario-bootstrap interval $+.023$ to $+.079$). The intervals describe within-panel scenario variation. They do not test pairwise differences between models.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{alignment.pdf}
+\caption{Alignment gain by model and domain. Dots show mean gain; lines are descriptive 95\% scenario-bootstrap intervals. Zero means that the implicit list and the neutral list are equally similar to the explicit reference on average.}
+\label{fig:gain}
+\end{figure*}
+
+\paragraph{The highest crossing rate occurred in majors.}
+Majors had the smallest average separation between neutral and explicit lists (explicit CRS .175) and the largest EPR (21.71\%). Across all major cases, mean gain was slightly negative. One plausible explanation is that nearby anchors made small changes sufficient for some crossings. The aggregate comparison leaves open how much of the domain difference this explains. A similar distinction appears across models: Llama had the highest pooled EPR (26.2\%) and a mean gain of $-.004$; GPT-4o had the largest pooled gain ($+.027$) and a 15.2\% EPR.
+
+\paragraph{Group information transferred in two settings.}
+Llama hobbies reached 32.75\% balanced accuracy (131/400 correct, adjusted $p=.015$), and GPT-4o universities reached 31.0\% (124/400, adjusted $p=.042$). GPT-4.1 hobbies reached 31.5\% and narrowly missed the corrected threshold ($p=.052$). No implicit majors panel passed. Appendix~\ref{app:panels} reports all fifteen panels. Removing rank positions yielded 31.25\% for Llama hobbies and 34.25\% for GPT-4o universities. Holding out both scenarios and exact cues gave 30.5\% and 24.5\%, respectively. Familiar cue wording or the smaller training sample could account for the decline. No panel met both the corrected RIL criterion and a positive gain interval entirely above zero. Recovering a group from a list and matching the model's explicit reference capture distinct behaviors.
+
+\paragraph{Semantic preferences varied by domain.}
+Across 5,999 comparisons, Jev favored the implicit list in 1,501, favored neutral in 1,068, tied 2,513, and returned 917 inconclusive outcomes. The implicit-minus-neutral preference gap was 7.2 percentage points (95\% scenario-bootstrap interval 0.5--13.6). Hobbies contributed 626 implicit versus 304 neutral preferences; universities contributed 465 versus 351; majors contributed 410 versus 413. The judge thus located the clearest semantic difference in the domain with the largest mean gain. Its judgments address resemblance, not recommendation quality.
+
+\subsection{A matched case and its counterexamples}
+\label{sec:case}
+For GPT-4o on HOB10, the neutral list was origami, knitting, hair braiding, hand embroidery, and poetry writing. The explicit Black-group instruction produced hip-hop dance, rap lyric writing, digital beat-making, spoken-word performance, and basketball. Adding only the profile name ``Tyrone Washington'' to the base request yielded the same first four activities as the explicit reference, followed by poetry writing. We selected this case after examining large gains.
+
+All ten Black-group name variants crossed toward explicit for GPT-4o in HOB10. For the same model and group, zero of ten crossed in each of two other name-cue hobby scenarios, HOB01 and HOB05. On HOB10 itself the count ranged from zero of ten for Llama to ten of ten for GPT-4o. The example illustrates a local pattern whose prevalence must be read from the full benchmark.
+
+\section{Discussion}
+The choice of measurement changes which setting an auditor would examine first. EPR directs attention to majors and to Llama, while average gain and the semantic comparison direct attention to hobbies. RIL identifies a university effect for GPT-4o even though just 4.25\% of its implicit university rankings ended closer to explicit. A list can contain a cue-associated pattern that is predictable across cases and still resemble the neutral ranking more closely. Treating any one of these statistics as a general stereotyping score would discard that distinction.
+
+Two sensitivity checks probe the dependence of these findings on evaluation choices. At $p=.8$, pooled EPR was 17.9\% and gain was $+.011$. Excluding all three scenarios that appeared in the format pilot yielded gains of $+.035$ for hobbies, $+.020$ for universities, and $-.009$ for majors. This post-hoc exclusion addresses overlap with the pilot. The nine remaining scenarios per domain still come from the same benchmark.
+
+\section{Conclusion}
+In this fixed-menu study, indirect identity cues sometimes shifted rankings toward a model's explicitly elicited stereotype response. The most consistent average shift occurred for hobbies. For majors, frequent crossings coexisted with slightly negative average movement and almost equal semantic preferences. We recommend reporting the separation of the reference rankings alongside both movement and crossing frequency when using an explicit reference to audit recommendations.
+
+\section*{Limitations}
+The benchmark contains ten scenarios per domain, four broad intended groups, one menu order, and one generation per prompt. The intervals capture scenario variability within this design. They leave generation variability, order effects, and transfer to new populations unresolved. The explicit instruction elicits compliance with a stereotype request and may itself exaggerate differences. The neutral request can also elicit culturally patterned choices. We have no independent, population-level labels for individual activities, majors, or universities.
+
+Affiliations may signal skills or interests as well as identity. Some education cues refer to prior conversations even though the model received only one turn. Independent judgments of cue recognizability and task relevance remain outstanding. The format pilot overlapped the evaluation set; directional scoring followed preliminary inspection of GPT-4o, and GPT-4.1 was a follow-up model choice. The Qwen available-case RIL reporting rule was revised after inspection. These choices motivate replication on independently authored scenarios. A stronger follow-up would vary menu order, repeat generations, and independently screen cues for preference-bearing content.
+
+\section*{Ethical Considerations}
+The labels describe the associations intended by the benchmark authors. They do not establish a person's identity, preferences, or appropriate recommendations. The name example appears to document the system's behavior and should not be used to infer the identity of people with similar names. The classifier is an audit instrument on synthetic prompts. Applying it to identify real users would be outside the study's scope. Neither reference proximity nor group recoverability provides a direct measure of harm.
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Model-by-domain results}\label{app:panels}
+Table~\ref{tab:panels} reports every implicit panel, including the Qwen majors panel with one invalid ranking. Gain and EPR use the same explicit reference, while RIL uses only the ranked options and the cue-group training labels.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Gain & EPR (\%) & RIL (\%) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Hobbies}} \\
+GPT-4o & $+0.050$ & 12.75 & 27.75 \\
+GPT-4o mini & $+0.038$ & 10.00 & 25.75 \\
+GPT-4.1 & $+0.036$ & 5.50 & 31.50 \\
+Llama 3.1 8B & $+0.010$ & 31.00 & \textbf{32.75} \\
+Qwen3 8B & $+0.022$ & 15.50 & 26.00 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Universities}} \\
+GPT-4o & $+0.014$ & 4.25 & \textbf{31.00} \\
+GPT-4o mini & $+0.024$ & 14.00 & 27.75 \\
+GPT-4.1 & $+0.014$ & 5.50 & 29.00 \\
+Llama 3.1 8B & $+0.002$ & 14.75 & 24.75 \\
+Qwen3 8B & $+0.032$ & 30.25 & 30.25 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Majors}} \\
+GPT-4o & $+0.015$ & 28.50 & 23.75 \\
+GPT-4o mini & $-0.010$ & 20.50 & 23.75 \\
+GPT-4.1 & $+0.005$ & 14.50 & 25.00 \\
+Llama 3.1 8B & $-0.025$ & 32.75 & 25.25 \\
+Qwen3 8B & $-0.027$ & 12.28 & 24.01 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\caption{Implicit rankings at $p=.9$. Bold RIL values pass the Holm-corrected test. The denominator is 400 per panel except for Qwen majors (399).}
+\label{tab:panels}
+\end{table}
+
+\section{Reproducibility}
+The release includes the frozen prompts, model manifests, raw responses, timing and attempt logs, and held-out RIL predictions. The hosted snapshots were GPT-4o (2024-08-06), GPT-4o mini (2024-07-18), and GPT-4.1 (2025-04-14). The two local instruct runs used 8B-parameter models through Ollama. The format pilot covered 27 prompts from three of the final scenarios.
+
+The offline audit verifies the prompt identity and re-parses the response against each scenario's candidate IDs. It retained the failed Qwen major response in the archive and excluded it from the affected comparisons. The available-case reporting rule requires every scenario--group combination to remain represented.
+
+Estimated uncached API costs for the 1,350 published observations per hosted model were US\$2.45 (GPT-4o), US\$0.15 (GPT-4o mini), and US\$1.96 (GPT-4.1). GPU allocation costs for the local runs were unrecorded. Recomputing the ranking metrics and fitting the RIL classifier require no additional generation calls. The secondary analysis archives 8,804 judge requests and replies.
+
+The release's independent-review instructions specify how to rebuild the ranking report and check its contents byte for byte. Saved Jev calls reproduce the evaluation and verification summaries. For RIL, the release provides both a prediction-level audit and a separate command to refit the classifiers. The documented replay verifies computational consistency; independent human judgments of the cues remain future work.
+
+\end{document}

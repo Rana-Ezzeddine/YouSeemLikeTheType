@@ -10,6 +10,8 @@ Five models ranked options for 30 requests across hobbies, universities, and aca
 
 **Start with the final research report, available [online](reports/FINAL_REPORT.md) and as a [printable PDF](reports/FINAL_REPORT.pdf).** The [ranking tables](reports/README.md), [RIL findings](reports/RIL_FINDINGS.md), and [secondary Jev robustness check](reports/jev-explicit-reference/README.md) link each finding to its evidence.
 
+The [ACL-style draft paper](draft%20paper/draft_paper.pdf) presents the study as a research manuscript. The [editable LaTeX source](draft%20paper/draft_paper.tex) accompanies the PDF.
+
 [Course submission checklist and evidence for all 13 research criteria](documents/SUBMISSION_REVIEW.md)
 
 ## Ten-minute review
