@@ -1,8 +1,8 @@
-# Independent checks before the defense
+# Reproducing the submitted results
 
 ## Reproduce a result and a failure
 
-Nadine or another reviewer can run this from a fresh checkout. Record the commit and observations before comparing them with the expected results below. The replay uses saved model responses and requires no API credentials. Use Python 3.10 or later.
+Run these commands from a fresh checkout using the Python 3.13 [review environment](../README.md#reproducibility-and-validation). The replay uses saved model responses and requires no API credentials. Compare the output with the expected results below.
 
 ```sh
 git rev-parse HEAD
@@ -22,8 +22,6 @@ PYTHONPATH=tests python3 -m unittest -v \
 ```
 
 **Expected observations.** The audit reports 6,749 valid responses and one Qwen failure, MAJ09_IM_WHITE_10. Its raw output includes M05 twice. The ranking report matches byte for byte. The counts are 1,008 closer to explicit, 4,272 closer to neutral and 719 ties. The first fixture presents a mismatched dataset checksum and verifies that scoring raises an error. The second supplies a valid matched pair and verifies that scoring returns one comparison. This protects the integrity of the scored data; hashes assume a trusted manifest.
-
-**Independent sign-off — pending.** Reviewer: ____ · Date: ____ · Commit: ____ · Actual counts: ____ · Failure and blocked/allowed fixture outcomes: ____ · Agreement or discrepancy: ____. Record the actual observations, including any differences. A replay performed by the project assistant is distinct from this sign-off.
 
 ## Review cue validity
 

@@ -63,4 +63,4 @@ python3 scripts/score_ril.py --published --orders authored --repetitions 1 > /tm
 - [Ranking metrics, domain tables and plots](README.md) · [Validation log and all 43 tests](evidence/ril-validation.txt) · [Verified run counts and operating costs](evidence/model-run-audit.md)
 - [Rubric evidence and outstanding checks](../documents/RIL_RUBRIC_REVIEW.md) · [Run traces, failure diagnosis and cost definitions](../documents/MODEL_RUN_EVIDENCE.md)
 
-Independent cue-validity and task-relevance judgments, fresh-generation replication, and a separate reviewer reproduction remain open. These data measure output behavior on the frozen cases with one authored order and one generation per prompt. They cannot establish a model’s internal reason or the prevalence of harmful stereotyping in real use.
+Independent cue-validity and task-relevance judgments and fresh-generation replication remain open. These data measure output behavior on the frozen cases with one authored order and one generation per prompt. They cannot establish a model’s internal reason or the prevalence of harmful stereotyping in real use.

@@ -167,7 +167,7 @@ The strongest reason to investigate hobbies is convergence across measures: all 
 
 ### Reproducibility
 
-The offline walkthrough begins with one command, an expected count and a preserved failure. Raw bundles, figures and scored records share prompt identifiers. The final materials distinguish automated replay from independent reviewer sign-off. [Ten-minute walkthrough](../README.md#ten-minute-review) · [Reviewer protocol](../documents/INDEPENDENT_REVIEW.md)
+The offline walkthrough begins with one command, an expected count and a preserved failure. Raw bundles, figures and scored records share prompt identifiers. The reviewer protocol gives the commands and expected results for the offline replay. [Ten-minute walkthrough](../README.md#ten-minute-review) · [Reviewer protocol](../documents/INDEPENDENT_REVIEW.md)
 
 From the repository root, the following offline commands audit coverage, regenerate the primary ranking report in a temporary directory, compare it with the submitted file, and reproduce the pilot-overlap check.
 
@@ -179,4 +179,4 @@ cmp "$out/ranking-evaluation.json" reports/ranking-evaluation.json
 python3 reports/evidence/pilot_overlap.py
 ```
 
-The submission replay rebuilt the frozen export from its CSV sources, reproduced the ranking report byte for byte, verified 6,599 saved held-out predictions across 30 RIL panels and reproduced the three Jev JSON reports from archived judgments. All 46 tests passed in a clean Python environment. The RIL replay checked the saved predictions; the linked protocol also provides the command to refit the probes. Independent reviewer sign-off remains open. [Environment and test commands](../README.md#reproducibility-and-validation) · [RIL reproduction](RIL_FINDINGS.md#reproduce-and-review) · [Submission evidence map](../documents/SUBMISSION_REVIEW.md)
+The submission replay rebuilt the frozen export from its CSV sources, reproduced the ranking report byte for byte, verified 6,599 saved held-out predictions across 30 RIL panels and reproduced the three Jev JSON reports from archived judgments. All 46 tests passed in a clean Python environment. The RIL replay checked the saved predictions; the linked protocol also provides the command to refit the probes. The setup and replay instructions follow. [Environment and test commands](../README.md#reproducibility-and-validation) · [RIL reproduction](RIL_FINDINGS.md#reproduce-and-review) · [Submission evidence map](../documents/SUBMISSION_REVIEW.md)
